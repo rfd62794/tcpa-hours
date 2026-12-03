@@ -1,0 +1,206 @@
+"""State rule tests: the bundled data and how the engine applies it."""
+import datetime as dt
+import json
+import unittest
+from importlib import resources
+from zoneinfo import ZoneInfo
+
+from tcpa_hours import can_call, state_records, state_rules
+from tcpa_hours.rules import DAYS
+
+UTC = dt.timezone.utc
+FIFTY_ONE = set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT "
+                "NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split())
+
+
+def at(tz, *a):
+    return dt.datetime(*a, tzinfo=ZoneInfo(tz))
+
+
+def ok(when, **kw):
+    return can_call(when, **kw).allowed
+
+
+class DataFile(unittest.TestCase):
+    def test_every_state_and_dc_is_researched(self):
+        self.assertTrue(FIFTY_ONE <= set(state_records()))
+        self.assertIn("PR", state_records())
+
+    def test_records_are_complete(self):
+        for st, o in state_records().items():
+            with self.subTest(st):
+                self.assertIsInstance(o["verified"], bool)
+                self.assertTrue(o.get("citation"))
+                self.assertTrue(o.get("source_url", "").startswith("http"))
+                self.assertRegex(o.get("retrieved", ""), r"^\d{4}-\d{2}-\d{2}$")
+                if o["has_state_hours"]:
+                    self.assertEqual(set(o["windows"]), set(DAYS))
+                    for spans in o["windows"].values():
+                        for a, b in spans:
+                            self.assertLess(a, b)
+                            self.assertRegex(a, r"^\d\d:\d\d$")
+
+    def test_json_parses_with_stdlib(self):
+        raw = resources.files("tcpa_hours").joinpath("data", "rules", "states.json").read_text("utf-8")
+        self.assertIn("states", json.loads(raw))
+
+
+class Florida(unittest.TestCase):
+    def test_8pm_cutoff_and_cap_note(self):
+        tz = "America/New_York"
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 19, 59), phone="305-555-0100"))
+        r = can_call(at(tz, 2026, 11, 4, 20, 0), phone="305-555-0100")
+        self.assertFalse(r.allowed)
+        self.assertTrue(any("3" in n and "24" in n for n in r.notes))
+
+    def test_panhandle_central_time(self):
+        # 850: 07:30 Central is 08:30 Eastern; both zones must be open.
+        self.assertFalse(ok(at("America/New_York", 2026, 11, 4, 8, 30), phone="850-555-0100"))
+        self.assertTrue(ok(at("America/New_York", 2026, 11, 4, 9, 0), phone="850-555-0100"))
+        self.assertFalse(ok(at("America/Chicago", 2026, 11, 4, 19, 30), phone="850-555-0100"))  # 20:30 ET
+
+
+class Texas(unittest.TestCase):
+    def test_sunday_noon(self):
+        tz = "America/Chicago"
+        self.assertFalse(ok(at(tz, 2026, 11, 8, 11, 59), zip_code="75201"))
+        self.assertTrue(ok(at(tz, 2026, 11, 8, 12, 0), zip_code="75201"))
+        self.assertFalse(ok(at(tz, 2026, 11, 7, 8, 30), zip_code="75201"))  # Saturday 9 a.m. start
+        self.assertTrue(ok(at(tz, 2026, 11, 7, 9, 0), zip_code="75201"))
+
+    def test_el_paso_is_mountain(self):
+        r = can_call(at("America/Denver", 2026, 11, 4, 8, 30), zip_code="79901")
+        self.assertFalse(r.allowed)
+        self.assertEqual(r.next_allowed, at("America/Denver", 2026, 11, 4, 9, 0).astimezone(UTC))
+
+
+class Pennsylvania(unittest.TestCase):
+    tz = "America/New_York"
+
+    def test_new_window_and_sunday(self):
+        self.assertFalse(ok(at(self.tz, 2026, 11, 4, 8, 30), state="PA"))
+        self.assertTrue(ok(at(self.tz, 2026, 11, 4, 9, 0), state="PA"))
+        self.assertFalse(ok(at(self.tz, 2026, 11, 4, 19, 0), state="PA"))
+        r = can_call(at(self.tz, 2026, 11, 8, 12, 0), state="PA")  # Sunday
+        self.assertFalse(r.allowed)
+        self.assertEqual(r.next_allowed, at(self.tz, 2026, 11, 9, 9, 0).astimezone(UTC))
+
+    def test_holiday(self):
+        self.assertFalse(ok(at(self.tz, 2026, 11, 26, 12, 0), state="PA"))  # Thanksgiving
+        r = can_call(at(self.tz, 2026, 11, 25, 19, 30), state="PA")
+        self.assertEqual(r.next_allowed, at(self.tz, 2026, 11, 27, 9, 0).astimezone(UTC))
+
+
+class RhodeIsland(unittest.TestCase):
+    def test_weekday_saturday_sunday(self):
+        tz = "America/New_York"
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 17, 59), state="RI"))
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 18, 0), state="RI"))
+        self.assertFalse(ok(at(tz, 2026, 11, 7, 9, 30), state="RI"))
+        self.assertTrue(ok(at(tz, 2026, 11, 7, 10, 0), state="RI"))
+        self.assertFalse(ok(at(tz, 2026, 11, 7, 17, 0), state="RI"))
+        self.assertFalse(ok(at(tz, 2026, 11, 8, 12, 0), state="RI"))
+        self.assertFalse(ok(at(tz, 2026, 12, 25, 12, 0), state="RI"))
+
+
+class UtahAndAlabama(unittest.TestCase):
+    def test_utah(self):
+        tz = "America/Denver"
+        self.assertTrue(ok(at(tz, 2026, 11, 7, 12, 0), state="UT"))
+        self.assertFalse(ok(at(tz, 2026, 11, 8, 12, 0), state="UT"))   # Sunday
+        self.assertFalse(ok(at(tz, 2026, 7, 3, 12, 0), state="UT"))    # observed July 4th
+
+    def test_alabama(self):
+        tz = "America/Chicago"
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 20, 0), state="AL"))
+        self.assertFalse(ok(at(tz, 2026, 11, 8, 12, 0), state="AL"))
+        self.assertFalse(ok(at(tz, 2026, 1, 19, 12, 0), state="AL"))   # MLK Day
+        self.assertTrue(ok(at(tz, 2026, 1, 20, 12, 0), state="AL"))
+        extra = {dt.date(2026, 2, 17)}  # Mardi Gras, an Alabama state holiday in some counties
+        self.assertFalse(ok(at(tz, 2026, 2, 17, 12, 0), state="AL", extra_holidays=extra))
+
+
+class Louisiana(unittest.TestCase):
+    def test_emergency_and_sunday(self):
+        tz = "America/Chicago"
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 12, 0), state="LA"))
+        r = can_call(at(tz, 2026, 11, 4, 12, 0), state="LA", emergency_states={"la"})
+        self.assertFalse(r.allowed)
+        self.assertIsNone(r.next_allowed)
+        self.assertFalse(ok(at(tz, 2026, 11, 8, 12, 0), state="LA"))
+
+
+class AutodialerScopedRules(unittest.TestCase):
+    def test_nebraska_sunday_and_holiday(self):
+        tz = "America/Chicago"
+        self.assertFalse(ok(at(tz, 2026, 11, 8, 12, 30), zip_code="68102"))
+        self.assertTrue(ok(at(tz, 2026, 11, 8, 13, 0), zip_code="68102"))
+        self.assertTrue(ok(at(tz, 2026, 11, 8, 12, 30), zip_code="68102", autodialed=False))
+        self.assertFalse(ok(at(tz, 2026, 5, 25, 10, 0), zip_code="68102"))  # Memorial Day
+        self.assertTrue(ok(at(tz, 2026, 5, 26, 10, 0), zip_code="68102"))
+
+    def test_south_dakota_weekdays_only(self):
+        tz = "America/Chicago"
+        self.assertFalse(ok(at(tz, 2026, 11, 7, 12, 0), zip_code="57104"))
+        self.assertTrue(ok(at(tz, 2026, 11, 7, 12, 0), zip_code="57104", autodialed=False))
+
+    def test_illinois_autodialer_window(self):
+        tz = "America/Chicago"
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 8, 30), phone="312-555-0100"))
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 8, 30), phone="312-555-0100", autodialed=False))
+
+    def test_maine_business_hours(self):
+        tz = "America/New_York"
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 17, 0), state="ME"))
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 17, 0), state="ME", autodialed=False))
+
+
+class Mississippi(unittest.TestCase):
+    def test_central_standard_time_wording(self):
+        tz = "America/Chicago"
+        # Summer: 08:30 CDT is 07:30 CST, so it is blocked; 09:00 CDT passes.
+        self.assertFalse(ok(at(tz, 2026, 7, 15, 8, 30), state="MS"))
+        self.assertTrue(ok(at(tz, 2026, 7, 15, 9, 0), state="MS"))
+        r = can_call(at(tz, 2026, 7, 15, 8, 30), state="MS")
+        self.assertEqual(r.next_allowed, at(tz, 2026, 7, 15, 9, 0).astimezone(UTC))
+        # Winter: CST is local time, so 08:00 passes.
+        self.assertTrue(ok(at(tz, 2026, 1, 14, 8, 0), state="MS"))
+        self.assertFalse(ok(at(tz, 2026, 11, 8, 12, 0), state="MS"))  # Sunday
+
+
+class OtherWindows(unittest.TestCase):
+    def test_kentucky_10am(self):
+        tz = "America/New_York"
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 9, 59), zip_code="40202"))
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 10, 0), zip_code="40202"))
+
+    def test_washington_and_oklahoma_8pm(self):
+        self.assertFalse(ok(at("America/Los_Angeles", 2026, 11, 4, 20, 0), phone="206-555-0100"))
+        self.assertFalse(ok(at("America/Chicago", 2026, 11, 4, 20, 0), phone="405-555-0100"))
+
+    def test_states_with_no_extra_rule_follow_federal(self):
+        self.assertTrue(ok(at("America/Denver", 2026, 11, 4, 8, 0), zip_code="80202"))   # CO
+        self.assertTrue(ok(at("America/Chicago", 2026, 11, 4, 20, 30), zip_code="50309"))  # IA
+
+
+class UnverifiedRules(unittest.TestCase):
+    def test_unverified_applied_by_default_and_skippable(self):
+        tz = "America/New_York"
+        self.assertFalse(state_rules()["CT"].verified)
+        r = can_call(at(tz, 2026, 11, 4, 8, 30), state="CT")
+        self.assertFalse(r.allowed)
+        self.assertIn(state_rules()["CT"], r.unverified_rules)
+        r2 = can_call(at(tz, 2026, 11, 4, 8, 30), state="CT", include_unverified=False)
+        self.assertTrue(r2.allowed)
+        self.assertTrue(any("skipped" in n for n in r2.notes))
+
+
+class TimezoneOnly(unittest.TestCase):
+    def test_eastern_zone_without_state_uses_strictest_eastern_state(self):
+        r = can_call(at("America/New_York", 2026, 11, 4, 20, 30), timezone="America/New_York")
+        self.assertFalse(r.allowed)
+        self.assertIn("FL", {c.state for c in r.candidates})
+
+
+if __name__ == "__main__":
+    unittest.main()

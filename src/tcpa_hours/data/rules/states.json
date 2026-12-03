@@ -1,0 +1,2712 @@
+{
+  "retrieved": "2026-11-04",
+  "states": [
+    {
+      "has_state_hours": false,
+      "citation": "AS 45.50.475; AS 45.63.045 (checked; no hours provision)",
+      "source_url": "https://law.justia.com/codes/alaska/title-45/chapter-63/section-45-63-045/",
+      "source_type": "secondary",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "telephone solicitations",
+      "verified": false,
+      "notes": "No state calling-hours/day rule found. AS 45.50.475 (DNC, automated-message ban) and AS 45.63.045 (registered telephonic seller disclosures; no ringing repeatedly to annoy) contain no time-of-day limits, per Justia copies; official akleg.gov text not read. Trellus summary also reports no state window. Federal 8am-9pm applies.",
+      "jurisdiction": "AK",
+      "name": "Alaska",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Ala. Admin. Code r. 770-X-5-.17(1)(b) (automated) and (2)(b) (live)",
+      "source_url": "https://admincode.legislature.state.al.us/api/rule/770-X-5-.17",
+      "source_type": "regulation",
+      "quote": "No solicitation calls are allowed on Sundays or holidays. On the days that calls are allowed, none will be placed prior to 8 a.m. or after 8 p.m.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": []
+      },
+      "holidays_banned": true,
+      "holiday_list_basis": "Rule says only 'holidays' (undefined). Most likely Alabama state holidays, Ala. Code § 1-3-8 (unverified interpretation).",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Live and automated solicitation calls to consumers in Alabama (Alabama Public Service Commission telephone rule)",
+      "verified": true,
+      "notes": "Same sentence appears in both (1)(b) automated and (2)(b) live subsections. Rule does not define 'holidays' and does not state a time zone (assume called party's local time; Alabama is Central). Secondary sources (ClickPoint, Readymode) interpret holidays as Alabama state holidays under Ala. Code § 1-3-8, which includes e.g. Mardi Gras (some counties), Confederate Memorial Day, Jefferson Davis' Birthday; their lists disagree, so build the holiday calendar from Ala. Code § 1-3-8 directly. Ala. Code ch. 8-19C (state DNC act) has no hours provision.",
+      "jurisdiction": "AL",
+      "name": "Alabama",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": false,
+      "citation": "Ark. Code Ann. § 4-99-405(3) (incorporates 16 C.F.R. § 310.4); § 5-63-204 checked",
+      "source_url": "https://codes.findlaw.com/ar/title-4-business-and-commercial-law/ar-code-sect-4-99-405/",
+      "source_type": "secondary",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "telephone solicitations",
+      "verified": false,
+      "notes": "No Arkansas-specific hours/day rule found. § 4-99-405(3) makes it a state violation to make solicitation calls violating the FTC Telemarketing Sales Rule 16 CFR 310.4 as of March 1, 2003 (TSR 310.4(c) is the 8am-9pm rule), so the federal window is state-enforceable. § 5-63-204 (automated recorded-message solicitation ban) has no hours. Read via FindLaw/Justia, not official Arkansas code.",
+      "jurisdiction": "AR",
+      "name": "Arkansas",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": false,
+      "citation": "A.R.S. § 44-1278(B)(6)",
+      "source_url": "https://www.azleg.gov/ars/44/01278.htm",
+      "source_type": "statute",
+      "quote": "Initiate an outbound call except as provided in 47 Code of Federal Regulations, section 64.1200 or 16 Code of Federal Regulations section 310.4.",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "telephone solicitations by sellers/solicitors in Arizona",
+      "verified": true,
+      "notes": "No Arizona-specific window. But A.R.S. 44-1278(B)(6) makes any call violating 47 CFR 64.1200 or 16 CFR 310.4 (which include the 8am-9pm rule) an unlawful practice under state consumer fraud law (§ 44-1522), so the federal window is also state-enforceable. Applies to sellers/solicitors conducting telephone solicitation in Arizona.",
+      "jurisdiction": "AZ",
+      "name": "Arizona",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Cal. Pub. Util. Code § 2872(c)",
+      "source_url": "https://california.public.law/codes/public_utilities_code_section_2872",
+      "source_type": "secondary",
+      "quote": "A person shall not operate an automatic dialing-announcing device in this state to place a call [that is received by a telephone in this state] during the hours between 9 p.m. and 9 a.m. California time.",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Automatic dialing-announcing device (ADAD, prerecorded message) calls only; no state hours rule for live calls",
+      "verified": false,
+      "notes": "Time is California (Pacific) time, not called party's local time per se. Bracketed words paraphrased by fetch tool; official leginfo page failed to load (read via california.public.law mirror). Exemptions in § 2872(d)-(f): schools, tax-exempt orgs to members, cable/utilities for installation/repairs, emergency warnings, public agencies, and devices that do not randomly/sequentially dial used only for established business contacts/customers or requested calls. Live calls: federal 8am-9pm only.",
+      "jurisdiction": "CA",
+      "name": "California",
+      "retrieved": "2026-11-04",
+      "autodialer_only": true
+    },
+    {
+      "has_state_hours": false,
+      "citation": "C.R.S. § 6-1-304; §§ 6-1-901 to -908 (checked)",
+      "source_url": "https://law.justia.com/codes/colorado/2022/title-6/article-1/part-3/section-6-1-304/",
+      "source_type": "secondary",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "commercial telephone sellers / telephone solicitations",
+      "verified": false,
+      "notes": "No state calling-hours/day rule found. C.R.S. 6-1-304 (unlawful telemarketing practices, 2022 Justia copy) has no time limits; Colorado No-Call Act (6-1-901 et seq.) concerns list scrubbing. Official leg.colorado.gov text not read. Federal applies.",
+      "jurisdiction": "CO",
+      "name": "Colorado",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Conn. Gen. Stat. § 42-288a(c)",
+      "source_url": "https://law.counselstack.com/statute/ct/42-288a",
+      "source_type": "secondary",
+      "quote": "A telephonic sales call that is made to any consumer residential, mobile or telephonic paging device telephone number that is not otherwise prohibited by this section shall be limited to being conducted between the hours of nine o'clock a.m. and eight o'clock p.m. local time.",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephonic sales calls (incl. texts per 2023 amendments) to consumer residential, mobile or paging numbers",
+      "verified": false,
+      "notes": "Official cga.ct.gov blocked (robots); text read from CounselStack mirror citing amendments through P.A. 24-75. 'Local time' is not further specified (presumably called party's). Definitions moved to § 42-284 by P.A. 23-98 (not read). § 42-288a(n) exempts certain telecom company calls to existing customers. No state-of-emergency ban found in the text.",
+      "jurisdiction": "CT",
+      "name": "Connecticut",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "D.C. Code § 22-3226.08(3)",
+      "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/22-3226.08",
+      "source_type": "statute",
+      "quote": "It is an abusive telemarketing act or practice and violation of this subchapter for a seller or telephone solicitor to engage in the following conduct: ... (3) Engage in telephone solicitation to a consumer's residence at any time before 8:00 a.m. and after 9:00 p.m., local time at the place of the consumer called.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitation to a consumer's residence by sellers/telephone solicitors (Telephone Fraud subchapter)",
+      "verified": true,
+      "notes": "Same window as federal. Statute literally says 'before 8:00 a.m. and after 9:00 p.m.' (read as 'or'). § 22-3226.08(1) also bars letting the phone ring more than 15 times. D.C. Code § 34-1701 (autodialer ban) has no hours.",
+      "jurisdiction": "DC",
+      "name": "District of Columbia",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": false,
+      "citation": "6 Del. C. ch. 25A (§§ 2501A-2513A) (checked)",
+      "source_url": "https://delcode.delaware.gov/title6/c025a/index.html",
+      "source_type": "statute",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "telemarketing",
+      "verified": true,
+      "notes": "Delaware Telemarketing Registration and Fraud Prevention Act read on official delcode.delaware.gov: no time-of-day, day-of-week or holiday restriction. § 2507A(a)(3) bars calling a customer for 10 years after being told not to (not a frequency cap). Federal applies.",
+      "jurisdiction": "DE",
+      "name": "Delaware",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Fla. Stat. § 501.616(6)(a)-(b)",
+      "source_url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html",
+      "source_type": "statute",
+      "quote": "(6) A commercial telephone seller or salesperson may not make any of the following types of phone calls, including calls made through automated dialing or recorded messages: (a) A commercial telephone solicitation phone call before 8 a.m. or after 8 p.m. local time in the called person's time zone. (b) More than three commercial telephone solicitation phone calls from any number to a person over a 24-hour period on the same subject matter or issue, regardless of the phone number used to make the call.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": "More than 3 commercial telephone solicitation calls to a person in 24 hours on the same subject matter or issue prohibited (from any number)",
+      "applies_to": "Commercial telephone solicitation calls by commercial telephone sellers/salespersons (Florida Telemarketing Act, Part IV ch. 501), live or automated",
+      "verified": true,
+      "notes": "Part IV has many exemptions in § 501.604 (not read here; e.g., certain licensed/regulated businesses, existing-customer and some retail contexts). No state-of-emergency ban found in 501.616 or 501.059. One secondary source (leadgen-economy) claims Florida bans calls on 9 state holidays; no such text appears in 501.616 or 501.059 - treat as unsupported.",
+      "jurisdiction": "FL",
+      "name": "Florida",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "O.C.G.A. § 46-5-23(a)(2)(B)",
+      "source_url": "https://law.justia.com/codes/georgia/title-46/chapter-5/article-2/part-1/section-46-5-23",
+      "source_type": "secondary",
+      "quote": "It shall be unlawful for any person to use, to employ or direct another person to use, or to contract for the use of ADAD equipment for the purpose of advertising or offering for sale, lease, rental, or as a gift any goods, services, or property, either real or personal, primarily for personal, family, or household use or for the purpose of conducting polls or soliciting information where: ... (B) Such use is other than between the hours of 8:00 A. M. and 9:00 P. M.;",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "ADAD (automatic dialing + prerecorded message) calls for consumer sales or polls only; no state rule for live calls",
+      "verified": false,
+      "notes": "Same window as federal. Read via Justia (2025 Code); official Georgia code (Lexis) not read. Conditions (A)-(H) appear to be alternative triggers (each makes use unlawful), but the conjunction was not confirmed. No time zone stated. Exemptions in § 46-5-23(b) (nonprofits, prior purchases/business relationship, debt collection). Live calls: federal only.",
+      "jurisdiction": "GA",
+      "name": "Georgia",
+      "retrieved": "2026-11-04",
+      "autodialer_only": true
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Haw. Rev. Stat. § 481P-3(8)",
+      "source_url": "https://www.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0481P/HRS_0481P-0003.htm",
+      "source_type": "statute",
+      "quote": "It is an abusive telemarketing act or practice and a violation of this chapter for any seller or telephone solicitor to engage in the following conduct: ... (8) Initiate an outbound telephone call to a consumer's residence at any time other than between 8:00 a.m. and 9:00 p.m. local time at the location of the consumer called.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Outbound telemarketing calls to a consumer's residence by sellers/telephone solicitors (HRS ch. 481P)",
+      "verified": true,
+      "notes": "Same window as federal. § 481P-3(5) bars ringing more than 10 times; (6) bars repeated/continuous annoying calls (no numeric cap). Chapter 481P exemptions not reviewed.",
+      "jurisdiction": "HI",
+      "name": "Hawaii",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": false,
+      "citation": "Iowa Code § 476.57; ch. 714D (checked)",
+      "source_url": "https://www.legis.iowa.gov/docs/code/714D.pdf",
+      "source_type": "statute",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "telephone solicitations",
+      "verified": true,
+      "notes": "Read on official legis.iowa.gov: ch. 714D (current) and § 476.57 (ADAD, 2016 edition) contain no time-of-day/day/holiday restriction. Federal applies.",
+      "jurisdiction": "IA",
+      "name": "Iowa",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": false,
+      "citation": "Idaho Code §§ 48-1003, 48-1003C (Idaho Telephone Solicitation Act, ch. 48-10) (checked)",
+      "source_url": "https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH10/SECT48-1003/",
+      "source_type": "statute",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "telephone solicitations",
+      "verified": true,
+      "notes": "Read on official legislature.idaho.gov: § 48-1003 (unlawful acts) and § 48-1003C (ADAD disclosures) contain no time-of-day, day or holiday restriction. Federal applies.",
+      "jurisdiction": "ID",
+      "name": "Idaho",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "815 ILCS 413/15(a) (live solicitation); 815 ILCS 305/15(a) (autodialer)",
+      "source_url": "https://ilga.gov/Documents/legislation/ilcs/documents/081504130K15.htm",
+      "source_type": "statute",
+      "quote": "815 ILCS 413/15(a): \"No person shall solicit the sale of goods or services in this State by placing a telephone call during the hours between 9 p.m. and 8 a.m.\" | 815 ILCS 305/15(a): \"No person shall operate an autodialer in this State to place a telephone call during the hours between 9 p.m. and 9 a.m.\"",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Live sales solicitation calls: 8am-9pm. Autodialer (Automatic Telephone Dialers Act; autodialer = equipment that dials and plays a recorded message) calls: 9am-9pm",
+      "verified": true,
+      "notes": "windows reflect the live-call rule (8:00-21:00, same as federal). For autodialer/prerecorded calls use 09:00-21:00 every day (815 ILCS 305/15(a), read at https://ilga.gov/ftp/ILCS/Ch%200815/Act%200305/081503050K15.html). Neither statute names a time zone; 'in this State' suggests Illinois (Central) time. 413/15(b) requires honoring removal requests (no numeric cap).",
+      "jurisdiction": "IL",
+      "name": "Illinois",
+      "retrieved": "2026-11-04",
+      "autodialer_windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ]
+      }
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Ind. Code § 24-5-14-8(b)",
+      "source_url": "https://getpocketlaw.com/law/state_indiana/section-24-5-14-8-time-restrictions_accd70bb2ae4",
+      "source_type": "secondary",
+      "quote": "A caller may not use an automatic dialing-announcing device for commercial telephone solicitation so that a subscriber receives a telephone call before 9 a.m. or after 8 p.m.",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "ADAD (automatic dialing-announcing device) commercial telephone solicitation only; no state hours for live calls",
+      "verified": false,
+      "notes": "§ 24-5-14-8(a): 'This section does not apply to messages described in section 5(a) of this chapter' (school/employer messages, prior consent or current business relationship messages, per secondary summaries). Text read via getpocketlaw/legalfix mirrors; official iga.in.gov not read. Measured at time the subscriber receives the call (subscriber local). Indiana separately restricts ADAD use generally (§ 24-5-14-5). Live calls: federal only.",
+      "jurisdiction": "IN",
+      "name": "Indiana",
+      "retrieved": "2026-11-04",
+      "autodialer_only": true
+    },
+    {
+      "has_state_hours": false,
+      "citation": "K.S.A. 50-670 (checked)",
+      "source_url": "https://www.ksrevisor.gov/statutes/chapters/ch50/050_006_0070.html",
+      "source_type": "statute",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "unsolicited consumer telephone calls",
+      "verified": true,
+      "notes": "Read on official ksrevisor.gov: K.S.A. 50-670 (consumer telephone calls) sets no calling hours or day limits (only disconnect/answer timing). Federal applies. Some vendor charts claim Kansas hours; none found in statute.",
+      "jurisdiction": "KS",
+      "name": "Kansas",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "KRS 367.46955(16)",
+      "source_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48885",
+      "source_type": "statute",
+      "quote": "It is a prohibited telephone solicitation act or practice and a violation of KRS 367.46951 to 367.46999 for any person making a telephone solicitation through telecommunications services or interconnected Voice over Internet Protocol or VoIP service to engage in the following conduct: ... (16) Making telephone solicitations to a person's residence at any time other than between 10 a.m. - 9 p.m. local time, at the called person's location;",
+      "windows": {
+        "mon": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "10:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations to a person's residence (Kentucky telemarketing act, KRS 367.46951-.46999)",
+      "verified": true,
+      "notes": "Stricter start (10am) than federal. (13) bars repeated/continuous annoying calls (no numeric cap). Definitions/exemptions in KRS 367.46951 (not reviewed).",
+      "jurisdiction": "KY",
+      "name": "Kentucky",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "La. R.S. 45:811(2)-(3); La. R.S. 45:844.31(A)",
+      "source_url": "https://www.legis.la.gov/legis/Law.aspx?d=100115",
+      "source_type": "statute",
+      "quote": "R.S. 45:811: \"It shall be unlawful for any person to use, to employ or direct another person to use or to contract for the use of ADAD equipment or to use a live operator to make calls for the purpose of advertising or offering for sale, lease, rental, or as a gift any goods, services, or property either real or personal, primarily for personal, family, or household use or for the purpose of conducting polls or soliciting information when: ... (2) Such use is other than between the hours of 8:00 a.m. and 8:00 p.m., Monday through Saturday. (3) Such use is on days declared to be a state holiday, or Sundays.\" | R.S. 45:844.31(A): \"During a state of emergency as declared by the governor, no telephonic solicitor shall engage in telephonic solicitation except for the following reasons: ...\"",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": []
+      },
+      "holidays_banned": true,
+      "holiday_list_basis": "'days declared to be a state holiday' - Louisiana legal holidays, La. R.S. 1:55 (includes Mardi Gras, Good Friday, etc.; some are parish-optional). Statute does not cite 1:55 directly.",
+      "emergency_banned": true,
+      "frequency_cap": null,
+      "applies_to": "45:811: ADAD and live-operator consumer sales/poll calls. 45:844.31: telephonic solicitation to residential subscribers by telephonic solicitors doing business in Louisiana",
+      "verified": true,
+      "notes": "Emergency ban (45:844.31, https://legis.la.gov/Legis/Law.aspx?d=207496) is tied to a governor-declared state of emergency and is not textually limited to the affected area (vendors often apply it only to affected parishes; text reads statewide). Emergency-ban exceptions: express request, existing debt/contract, existing or recent business relationship, certain nonprofits, market research/polling, political activity, face-to-face appointment calls. 45:811 lists conditions (1)-(9) after 'when:' with no and/or; read as independent triggers. No time zone stated.",
+      "jurisdiction": "LA",
+      "name": "Louisiana",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "M.G.L. c. 159C, § 3(ii)",
+      "source_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter159C/Section3",
+      "source_type": "statute",
+      "quote": "A telephone solicitor shall not make or cause to be made an unsolicited telephonic sales call to a consumer: ... (ii) to be received between the hours of 8:00 p.m. and 8:00 a.m., local time, at the consumer's location;",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Unsolicited telephonic sales calls to consumers (c. 159C; 'unsolicited' excludes calls with consent / established business relationship per c. 159C § 1, not re-read here)",
+      "verified": true,
+      "notes": "AG regulations 940 CMR 18.00 not reviewed (vendors cite them for the same window).",
+      "jurisdiction": "MA",
+      "name": "Massachusetts",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Md. Code, Com. Law § 14-4502(c)(1)-(2) (Stop the Spam Calls Act of 2023)",
+      "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=14-4502&enactments=false",
+      "source_type": "statute",
+      "quote": "A person may not make or cause to be made a telephone solicitation [including calls made through automated dialing or a recorded message]: (1) To a called party during the hours between 8 p.m. and 8 a.m. in the called party's time zone; (2) More than three times to the same called party during a 24-hour period on the same subject matter or issue, regardless of the number used to make the call;",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": "More than 3 telephone solicitations to the same called party in 24 hours on the same subject matter or issue prohibited",
+      "applies_to": "Telephone solicitations (live, automated or recorded), effective Jan 1, 2024",
+      "verified": true,
+      "notes": "Bracketed text and the tail of (2) paraphrased by the fetch tool; core operative phrases quoted. Definitions/exemptions in § 14-4501 not reviewed.",
+      "jurisdiction": "MD",
+      "name": "Maryland",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "10 M.R.S. § 1498(3)",
+      "source_url": "https://www.mainelegislature.org/LEGIS/STATUTES/10/title10sec1498.html",
+      "source_type": "statute",
+      "quote": "A person may not use an automated telephone calling device to make solicitation calls to any telephone number in the State except weekdays between 9 a.m. and 5 p.m., according to the time in this State, and may not complete more than one solicitation call to any telephone number during each 8-hour period.",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "17:00"
+          ]
+        ],
+        "sat": [],
+        "sun": []
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": "Automated solicitation calls: no more than 1 completed call per telephone number in each 8-hour period",
+      "applies_to": "Automated telephone calling device (dial + recorded message, incl. fax) solicitation calls only; no state hours for live calls",
+      "verified": true,
+      "notes": "Maine (Eastern) time. § 1498(2) separately prohibits automated solicitation calls to residential, cellular/paging, unlisted, emergency numbers etc., with exceptions in § 1498(6) (order status, recipient-initiated inquiries, government/school, prior written consent, etc.), so these hours mainly govern exempt/permitted automated calls. Live calls: federal only.",
+      "jurisdiction": "ME",
+      "name": "Maine",
+      "retrieved": "2026-11-04",
+      "autodialer_only": true
+    },
+    {
+      "has_state_hours": true,
+      "citation": "MCL 750.540e(1)(f)",
+      "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-750-540e",
+      "source_type": "statute",
+      "quote": "A person who maliciously uses any service provided by a telecommunications service provider with intent to terrorize, frighten, intimidate, threaten, harass, molest, or annoy another person or to disturb the peace and quiet of another person by doing any of the following is guilty of a misdemeanor: ... (f) Making an unsolicited commercial telephone call that is received between the hours of 9 p.m. and 9 a.m. As used in this subdivision, \"an unsolicited commercial telephone call\" means a call made by a person or recording device, on behalf of a person, corporation, or other entity, soliciting business or contributions.",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Unsolicited commercial calls (live or recorded) soliciting business or contributions",
+      "verified": true,
+      "notes": "Criminal 'malicious use' statute: requires malice and intent to harass/annoy/disturb peace, so its reach to ordinary telemarketing is debatable, but compliance vendors uniformly treat it as a 9am-9pm curfew. The Michigan Home Solicitation Sales Act telephone provisions (MCL 445.111-445.111e) contain no hours. Time measured when received (called party's local). The hours sit in a criminal statute about calls made to harass; applied here anyway as the cautious choice.",
+      "jurisdiction": "MI",
+      "name": "Michigan",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Minn. Stat. § 325E.30 (with exemptions in § 325E.27(b))",
+      "source_url": "https://www.revisor.mn.gov/statutes/cite/325E.30",
+      "source_type": "statute",
+      "quote": "325E.30 TIME OF DAY LIMIT. A caller shall not use an automatic dialing-announcing device nor make any commercial telephone solicitation before 9:00 a.m. or after 9:00 p.m.",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "ADAD calls and any commercial telephone solicitation (live or automated)",
+      "verified": true,
+      "notes": "§ 325E.27(b): 'This section and section 325E.30 do not apply to (1) messages from school districts to students, parents, or employees, (2) messages to subscribers with whom the caller has a current business or personal relationship, or (3) messages advising employees of work schedules.' No time zone stated.",
+      "jurisdiction": "MN",
+      "name": "Minnesota",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "RSMo § 407.1076(5)",
+      "source_url": "https://www.revisor.mo.gov/main/OneSection.aspx?section=407.1076",
+      "source_type": "statute",
+      "quote": "It is an unlawful telemarketing act or practice for any seller or telemarketer to engage in the following conduct: ... (5) Engage in telemarketing to a consumer's residence at any time other than between 8:00 a.m. and 9:00 p.m. local time at the called consumer's location;",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telemarketing to a consumer's residence by sellers/telemarketers",
+      "verified": true,
+      "notes": "Same window as federal. No day-of-week rule.",
+      "jurisdiction": "MO",
+      "name": "Missouri",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Miss. Code Ann. § 77-3-723(1); § 77-3-603(a)",
+      "source_url": "https://law.justia.com/codes/mississippi/title-77/chapter-3/article-15/section-77-3-723/",
+      "source_type": "statute",
+      "quote": "§ 77-3-723(1): \"Such calls may only be made between the hours of 8:00 a. m. and 8:00 p. m. Central Standard Time. No telephone solicitations may be made on a Sunday.\" | § 77-3-603(a): \"Make calls between the hours of 8:00 a.m. and 9:00 p.m., Central Standard Time, Monday through Friday, and between the hours of 8:00 a.m. and 9:00 p.m. on Saturdays (no calls shall be made on Sundays);\"",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": []
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "§ 77-3-723: 'authorized telephone solicitations' to consumers in Mississippi under the Mississippi Telephone Solicitation Act. § 77-3-603: unsolicited telephonic sales calls to residential numbers",
+      "verified": true,
+      "notes": "Windows use the stricter § 77-3-723 (8am-8pm, Mon-Sat). Statute says 'Central Standard Time' literally, which during daylight time would be 9am-9pm CDT if read literally; most practitioners read it as Central local time - flag for counsel. Text read from Justia 2025 Code and confirmed in official 2024 H.B. 1350 text (billstatus.ls.state.ms.us), which amended § 77-3-723 only as to the definition of authorized solicitation and left hours/Sunday unchanged. Holidays: former PSC rule (39 Miss. Admin. Code Pt. I, R. 1:28) banning legal-holiday calls was reportedly repealed after H.B. 1225 (2023) moved enforcement to the AG (dnc.com blog, June 2024, unverified); older vendor charts still list MS holiday bans. Charitable solicitations: § 79-11-524 limits to 9am-9pm Mon-Sat, no Sundays. Library: the window is checked in the called party's local time AND in fixed UTC-6 (Central Standard Time), so during daylight time the effective window is 9:00-20:00 CDT. Pass a custom rule set if counsel reads it as local time only.",
+      "jurisdiction": "MS",
+      "name": "Mississippi",
+      "retrieved": "2026-11-04",
+      "also_check_timezone": "Etc/GMT+6"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Mont. Code Ann. § 30-14-1412(1)(d)",
+      "source_url": "https://mca.legmt.gov/bills/2013/mca/30/14/30-14-1412.htm",
+      "source_type": "statute",
+      "quote": "It is an abusive telemarketing act or practice and a violation of this part for any seller or telemarketer to engage in the following conduct: ... (d) engage in telemarketing to a person's residence at any time other than between 8 a.m. and 9 p.m. local time at the called person's location;",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telemarketing to a person's residence by sellers/telemarketers (Montana Telemarketing Registration and Fraud Prevention Act)",
+      "verified": true,
+      "notes": "Same window as federal. Read on official mca.legmt.gov 2013 edition; current edition not separately confirmed (Trellus cites the same text). (1)(b)-(c) bar repeated annoying calls and calls after a do-not-call request (no numeric cap).",
+      "jurisdiction": "MT",
+      "name": "Montana",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "N.C. Gen. Stat. § 75-102(f)",
+      "source_url": "https://ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_75/Article_4.html",
+      "source_type": "statute",
+      "quote": "No telephone solicitor shall make a telephone solicitation before 8:00 A.M. or after 9:00 P.M.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "All telephone solicitations (voice or text) by telephone solicitors",
+      "verified": true,
+      "notes": "Same as federal. Subsection (f) is not subject to the G.S. 75-103 do-not-call exemptions (EBR, consent, nonprofit, etc.), so it applies even to EBR calls. Statute does not state time zone; assume called party's.",
+      "jurisdiction": "NC",
+      "name": "North Carolina",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "N.D. Cent. Code § 51-28-05",
+      "source_url": "https://ndlegis.gov/cencode/t51c28.pdf",
+      "source_type": "statute",
+      "quote": "A caller may not use an automatic dialing-announcing device nor make any telephone solicitation ... before eight a.m. or after nine p.m. at the telephone subscriber's location.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations and ADAD calls",
+      "verified": true,
+      "notes": "Same as federal. Exempt per 51-28-02: public safety emergency messages, school district messages, messages to subscribers with a current business relationship, employee work-schedule messages. 'Telephone solicitation' (51-28-01(8)) excludes calls with prior express written request/consent, established personal or business relationship, certain charity volunteer calls, polls, face-to-face follow-ups, political calls. Middle of quote elided by fetch tool.",
+      "jurisdiction": "ND",
+      "name": "North Dakota",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "291 Neb. Admin. Code ch. 11, § 003.01 (Neb. PSC rules under the Automatic Dialing-Announcing Devices Act, Neb. Rev. Stat. § 86-236 et seq.)",
+      "source_url": "https://psc.nebraska.gov/sites/default/files/doc/administration/Updated_RRs/2024_Updates/Chapter%2011%20-%20Auto-dialing%20Announcing%20Devices%20Rules%20and%20Regulations_1.pdf",
+      "source_type": "regulation",
+      "quote": "HOURS. A person may only make a telephone solicitation or unsolicited advertisement using an automatic dialing-announcing device to a residential telephone line between the hours of 8:00 AM and 9:00 PM, Monday through Saturday, and between the hours of 1:00 PM and 9:00 PM, Sunday and legal holidays. All times indicated are local times of the party called.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "13:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "Not banned; legal holidays get the reduced Sunday window 13:00-21:00. 'Legal holiday' is not defined in the chapter.",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Only telephone solicitations/unsolicited advertisements made with an automatic dialing-announcing device (device that dials and plays a recorded message) to residential lines. Live-agent calls: federal baseline only.",
+      "verified": true,
+      "notes": "Official PSC PDF (last issue date Feb 27, 2018). 'Telephone solicitation' excludes calls with prior express invitation/permission and calls to persons with an established business relationship (001.02F). § 004.02 imposes the same windows (Mon-Sat 8-9, Sun/holidays 1-9) on non-solicitation ADAD calls. HOLIDAY WINDOW: on legal holidays allowed 13:00-21:00 (schema has no holiday-window field). One vendor chart listed NE as holiday no-call; the official rule does not ban, it shortens.",
+      "jurisdiction": "NE",
+      "name": "Nebraska",
+      "retrieved": "2026-11-04",
+      "autodialer_only": true,
+      "holiday_windows": [
+        [
+          "13:00",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "has_state_hours": false,
+      "citation": "RSA ch. 359-E (no hours provision); RSA 359-E:8, II incorporates FTC Telemarketing Sales Rule",
+      "source_url": "https://gencourt.state.nh.us/rsa/html/XXXI/359-E/359-E-mrg.htm",
+      "source_type": "statute",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "n/a",
+      "verified": true,
+      "notes": "Read the full RSA 359-E on the official General Court site: no time-of-day or day-of-week restriction. RSA 359-E:8, II requires certain telemarketers to comply with the FTC Telemarketing Sales Rule (16 C.F.R. part 310) for calls within NH, which itself carries the 8am-9pm window (16 CFR 310.4(c)) - i.e., federal hours by incorporation, nothing stricter.",
+      "jurisdiction": "NH",
+      "name": "New Hampshire",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "N.J.S.A. 56:8-128(d) (as amended by P.L.2023, c.58); N.J.A.C. 13:45D-4.1(a)(2)",
+      "source_url": "https://pub.njleg.gov/Bills/2022/PL23/58_.HTM",
+      "source_type": "statute",
+      "quote": "A telemarketer shall not make or cause to be made any unsolicited telemarketing sales call to any customer between the hours of 9:00 p.m. and 8:00 a.m., local time, at the customer's location.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Unsolicited telemarketing sales calls to NJ customers",
+      "verified": true,
+      "notes": "Same window as federal. Official text read in P.L.2023, c.58 (approved May 15, 2023; effective first day of seventh month after enactment). Subsection f exempts follow-up contact the customer requested by phone or via the telemarketer's website. Regulation N.J.A.C. 13:45D-4.1(a)(2) (read via Cornell LII) is consistent: 'Between the hours of 9:00 P.M. and 8:00 A.M., local time of the customer'. 'Unsolicited' excludes established business relationship calls under N.J.S.A. 56:8-119 definitions (not re-read).",
+      "jurisdiction": "NJ",
+      "name": "New Jersey",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "NMSA 1978, § 57-12-22(B)(5)",
+      "source_url": "https://www.nmlegis.gov/Sessions/20%20Regular/bills/house/HB0078.HTML",
+      "source_type": "statute",
+      "quote": "It is unlawful under the Unfair Practices Act for a person to make a telephone solicitation for a purchase of goods or services: ... (5) that are received before 9:00 a.m. or after 9:00 p.m.;",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations for a purchase of goods or services (live or automated)",
+      "verified": true,
+      "notes": "Existing statutory text confirmed on official nmlegis.gov in 2020 HB 78 (which amended other parts of 57-12-22 but left (B)(5) unchanged); current text also matches Justia 2021. No Sunday/holiday rule. 'Telephone solicitation' (57-12-22(D)(4)) excludes calls with prior express invitation/permission, established business relationship, political/poll calls, and licensed real estate brokers. Statute does not specify whose time zone; assume called party's.",
+      "jurisdiction": "NM",
+      "name": "New Mexico",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "NRS 598.0918(3); see also NRS 597.814(2)(a) (autodialers)",
+      "source_url": "https://www.leg.state.nv.us/NRS/NRS-598.html",
+      "source_type": "statute",
+      "quote": "A person engages in a “deceptive trade practice” if, during a solicitation by telephone or text message or during a sales presentation, he or she: ... 3. Solicits a person by telephone at his or her residence between 8 p.m. and 9 a.m.;",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Any solicitation by telephone of a person at their residence (deceptive trade practice); NRS 597.814 separately bars autodialer/prerecorded calls received in Nevada between 8 p.m. and 9 a.m.",
+      "verified": true,
+      "notes": "NRS 598.0918 read on official leg.state.nv.us (history: 2001, 659; A 2003, 2875; 2021, 1345). No day-of-week or holiday rule. 'At his or her residence' wording: unclear whether it reaches calls to a mobile phone outside the home; conservative reading is to apply it to all NV consumers. NRS 597.814(2)(a) (read via Justia 2022, not official) bars ADAD calls 'received by a telephone located in this State during the period between 8 p.m. and 9 a.m.' with an exception for preexisting business relationships (597.814(3)). NRS 598.0918(2) also bars repeated/continuous solicitation a reasonable person finds annoying/harassing (no numeric cap).",
+      "jurisdiction": "NV",
+      "name": "Nevada",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "N.Y. Gen. Bus. Law § 399-z(2) (hours) and § 399-z(5-a) (state of emergency)",
+      "source_url": "https://www.nysenate.gov/legislation/laws/GBS/399-Z",
+      "source_type": "statute",
+      "quote": "No telemarketer or seller shall engage in telemarketing at any time other than between 8:00 A.M. and 9:00 P.M. ... [5-a: no unsolicited telemarketing sales call to a customer] in a county, city, town or village under a declared state of emergency or disaster emergency as described in sections twenty-four or twenty-eight of the executive law",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": true,
+      "frequency_cap": null,
+      "applies_to": "Telemarketing by telemarketers/sellers (hours, measured at customer's location, waivable by customer's express consent); emergency ban covers unsolicited telemarketing sales calls by telemarketers doing business in NY",
+      "verified": true,
+      "notes": "Hours same as federal; the emergency ban is the stricter rule. Emergency scope is the specific county/city/town/village covered by a declaration under Exec. Law § 24 (local) or § 28 (state disaster emergency) - library needs a feed of active declarations. 'Unsolicited' excludes established business relationship calls (399-z(1)(k)). Full verbatim text of 5-a was only partially quoted by the fetch tool; bracketed part is paraphrase.",
+      "jurisdiction": "NY",
+      "name": "New York",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": false,
+      "citation": "Ohio Rev. Code ch. 4719 (Telephone Solicitation Sales Act) - no hours provision found",
+      "source_url": "https://codes.ohio.gov/ohio-revised-code/chapter-4719",
+      "source_type": "statute",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "n/a",
+      "verified": true,
+      "notes": "Reviewed section list and text of ORC ch. 4719 on official codes.ohio.gov: no time-of-day/day-of-week restriction. Did not exhaustively review Ohio Admin. Code 109:4-3 (Consumer Sales Practices rules); no secondary source cited an Ohio hours rule. Federal baseline applies.",
+      "jurisdiction": "OH",
+      "name": "Ohio",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Okla. Stat. tit. 15, § 775C.4(A)(1)-(2) (Telephone Solicitation Act of 2022, HB 3168)",
+      "source_url": "https://law.justia.com/codes/oklahoma/title-15/section-15-775c-4/",
+      "source_type": "secondary",
+      "quote": "(A)(1): \"before 8 a.m. or after 8 p.m. local time in the called person's time zone\"; (A)(2): \"More than three commercial telephone solicitation phone calls from any number to a person over a twenty-four-hour period\" on \"the same subject matter or issue\"",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": "3 commercial telephone solicitation calls from any number to a person per 24 hours on the same subject matter or issue",
+      "applies_to": "Commercial telephone solicitation calls (live or automated/recorded) to persons in Oklahoma",
+      "verified": false,
+      "notes": "Official sources (oklegislature.gov enrolled HB 3168, oscn.net) blocked to the fetch tool (robots). Text read on Justia 2023 Oklahoma Statutes; DNC.com-style vendor chart (Readymode) agrees (8am-8pm, 3/24h). Effective Nov 1, 2022. Justia excerpt shows no consent/EBR carve-out within 775C.4 itself; definitional exclusions in § 775C.3 not checked.",
+      "jurisdiction": "OK",
+      "name": "Oklahoma",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "ORS 646.563(1)(b); ORS 646A.372(5) (as amended by Or. Laws 2025, ch. 580 / HB 3865, eff. Jan 1, 2026)",
+      "source_url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2025orlaw0580.pdf",
+      "source_type": "statute",
+      "quote": "ORS 646.563(1)(b): \"The person initiates a telephone solicitation outside the hours of 8 a.m. to 8 p.m.\" ... \"initiates a solicitation more than three separate times to a party within a 24-hour period\"; ORS 646A.372(5)(a): \"may use the device to call a subscriber only between the hours of 8 a.m. and 8 p.m.\" and \"may not call the subscriber more than three times in 24 hours.\"",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": "3 solicitations to a party per 24 hours (ORS 646.563); ADAD: 3 calls to a subscriber per 24 hours (ORS 646A.372(5)(a))",
+      "applies_to": "Telephone solicitations (calls and texts) to Oregon parties; separate parallel rule for automatic dialing and announcing devices",
+      "verified": true,
+      "notes": "New as of Jan 1, 2026 (approved July 24, 2025). Before that, ADAD hours were 9am-9pm and there was no general hours rule. Exemptions: established business relationship (transaction within prior 18 months) for 646.563(1)(b); for ADAD rule: EBR, responding to subscriber's message, certain debt collectors, public safety/law enforcement, schools. Caller may rely on mobile area code to determine whether party is in Oregon. No Sunday/holiday rule. Quotes are excerpts of longer sentences.",
+      "jurisdiction": "OR",
+      "name": "Oregon",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "73 P.S. § 2245(a)(1), (a)(10) (Telemarketer Registration Act § 5, as amended by 2026 SB 992)",
+      "source_url": "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0992/PN1649",
+      "source_type": "statute",
+      "quote": "(a)(1): \"initiating or causing to be initiated a telephone solicitation on a Sunday or after 7 p.m. or before 9 a.m.\"; (a)(10): \"Initiating or causing to be initiated a telephone solicitation or message on a legal holiday.\"",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "19:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "19:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "19:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "19:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "19:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "19:00"
+          ]
+        ],
+        "sun": []
+      },
+      "holidays_banned": true,
+      "holiday_list_basis": "'Legal holiday' not defined in the Act; presumably Pennsylvania legal holidays under 44 P.S. § 11 (not confirmed in this research).",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations (calls and messages/texts) to PA consumers",
+      "verified": true,
+      "notes": "BIG CHANGE: SB 992 (PN 1649, Act 47 of 2026) signed July 20, 2026; 'shall take effect in 90 days' = ~Oct 18, 2026, so in force now. Old rule was 8am-9pm with a holiday ban and no Sunday ban. 'Telephone solicitation' excludes calls with prior express written consent, established business relationship within past 12 months, existing debt/contract calls, certain tax-exempt orgs and political calls - so the hours rule does not reach those. Older secondary sources (Trellus said 9-7 and no Sundays; Readymode said 8-9 with holiday ban) are partly outdated. Time zone not stated; assume called party's. Spot-checked 2026-11-04 by the maintainer: Sunday ban, 9am-7pm and holiday ban read in bill text PN 1649 (palegis.us); enactment July 20, 2026 and effective date Oct 19, 2026 per consumerfinancialserviceslawmonitor.com (Sept 2026). Enrolled Act text not read directly.",
+      "jurisdiction": "PA",
+      "name": "Pennsylvania",
+      "retrieved": "2026-11-04",
+      "effective": "2026-10-19"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "P.R. Ley Núm. 210 de 28 de agosto de 2003, Art. 5(5) (Ley para la protección del consumidor contra el telemercadeo / 'No Llame')",
+      "source_url": "https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2/0210-2003.pdf",
+      "source_type": "statute",
+      "quote": "Hacer una solicitación telefónica a una residencia a cualquier hora que no sea entre 9:00 a.m. y 9:00 p.m., hora local, en el lugar de la persona llamada",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations to residences (telemarketing involving a party in Puerto Rico)",
+      "verified": true,
+      "notes": "Read the act on the official OGP (Oficina de Gerencia y Presupuesto) legal library. Original 2003 text; later amendments not checked. No Sunday/holiday rule. Art. 7 exemptions shown relate to recordkeeping (Art. 6), not necessarily the hours rule. 'A una residencia' - mobile coverage unclear.",
+      "jurisdiction": "PR",
+      "name": "Puerto Rico",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "R.I. Gen. Laws § 5-61-3.6(a); § 5-61-2(2) (definition of 'hours of operation')",
+      "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE5/5-61/5-61-2.htm",
+      "source_type": "statute",
+      "quote": "§ 5-61-3.6(a): \"No salesperson or telephonic seller shall make or cause to be made any unsolicited telephonic sales calls to any residential, mobile, or telephonic-paging-device telephone number except during hours of operation, as defined in § 5-61-2(2).\" § 5-61-2(2): \"“Hours of operation” means Monday through Friday, except a state or federal holiday, nine o’clock (9:00 a.m.) to six o’clock (6:00 p.m.); Saturday ten o’clock (10:00 a.m.) to five o’clock (5:00 p.m.).\"",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "18:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "18:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "18:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "18:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "18:00"
+          ]
+        ],
+        "sat": [
+          [
+            "10:00",
+            "17:00"
+          ]
+        ],
+        "sun": []
+      },
+      "holidays_banned": true,
+      "holiday_list_basis": "'state or federal holiday' (undefined in chapter); RI state holidays are listed in R.I. Gen. Laws § 25-1-1 (not re-read). Literal text excludes holidays only from the Mon-Fri window; a Saturday holiday is not expressly excluded.",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Unsolicited telephonic sales calls by salespersons/telephonic sellers to residential, mobile and pager numbers",
+      "verified": true,
+      "notes": "Sunday: no hours defined = no calls. 'Telephonic seller' exclusions (5-61-2(10)) include solicitations to prior purchasers from the seller, supervised financial institutions, cable, PUC-regulated utilities, securities, licensees acting under their license, newspapers/magazines, etc. Misdemeanor, up to $500 per violation.",
+      "jurisdiction": "RI",
+      "name": "Rhode Island",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "S.C. Code Ann. § 37-21-30",
+      "source_url": "https://www.scstatehouse.gov/code/t37c021.php",
+      "source_type": "statute",
+      "quote": "A telephone solicitor may not initiate, or cause to be initiated, a telephone solicitation at any time other than between 8:00 a.m. and 9:00 p.m. local time at the consumer's location unless the telephone solicitor has obtained the prior written consent of the consumer.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations (calls, texts, media messages) to SC residences or to wireless numbers with an SC area code",
+      "verified": true,
+      "notes": "Same as federal; prior written consent waives. No Sunday/religious holiday rule found in current code (contrary to some recollections). 'Telephone solicitation' (37-21-20(6)) excludes EBR, prior express written permission, personal relationship, Title 38 insurance licensees, TCPA-compliant political calls; the text says those exclusions do not apply for § 37-21-70 but is silent re § 37-21-30 - treat EBR calls as possibly outside the hours rule. Quote assembled from three fetched fragments.",
+      "jurisdiction": "SC",
+      "name": "South Carolina",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "S.D. Codified Laws § 37-30-28",
+      "source_url": "https://sdlegislature.gov/api/Statutes/37-30-28.html",
+      "source_type": "statute",
+      "quote": "No person may use an automated telephone dialing system to make a telephone solicitation to any telephone number in the state except weekdays between 9 a.m. and 9 p.m., according to the time in this state.",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [],
+        "sun": []
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "ONLY telephone solicitations made with an automated telephone dialing system. Non-ATDS calls: federal baseline only.",
+      "verified": true,
+      "notes": "'Weekdays' only: no ATDS solicitations Saturday or Sunday. Time is 'according to the time in this state' (SD spans Central and Mountain zones; use the called number's local time). Device must disconnect within 20 seconds. Class 2 misdemeanor. Source SL 1991, ch 322, § 7. Definitions/exemptions in 37-30-21 et seq. not checked.",
+      "jurisdiction": "SD",
+      "name": "South Dakota",
+      "retrieved": "2026-11-04",
+      "autodialer_only": true
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Tenn. Code Ann. § 65-4-402 (as substituted by Pub. Ch. 126 (2023)); Tenn. Comp. R. & Regs. 1220-04-11-.02(1)",
+      "source_url": "https://www.tn.gov/content/dam/tn/publicutility/documents/1220-04-11.20100405.pdf",
+      "source_type": "regulation",
+      "quote": "Rule 1220-04-11-.02(1): \"No telephone solicitor shall place a telephone call to a residential telephone subscriber at any time other than between the hours of 8:00 a.m. to 9:00 p.m. (local time at the called party's location) without the residential telephone subscriber's prior express invitation or permission.\" Statute: \"Without the permission of the residential subscriber, a person or entity who makes a telephone or text message solicitation shall not call or text the subscriber at any time other than between the hours of eight o'clock a.m. (8:00 a.m.) to nine o'clock p.m. (9:00 p.m.), prevailing time.\"",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone and text solicitations to residential subscribers",
+      "verified": true,
+      "notes": "Same as federal. Rule read on official tn.gov (TPUC); statute text read via LegiScan copy of Pub. Ch. 126 (SB 868/HB 805, eff. July 1, 2023), not the official code site. Exclusions from 'telephone solicitation' include prior express invitation/permission, existing customers, certain tax-exempt orgs, isolated calls.",
+      "jurisdiction": "TN",
+      "name": "Tennessee",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Tex. Bus. & Com. Code § 301.051(b)(2)",
+      "source_url": "https://capitol.texas.gov/tlodocs/88R/billtext/html/HB04403I.htm",
+      "source_type": "statute",
+      "quote": "[the telephone solicitor makes the call] after 12 noon and before 9 p.m. on a Sunday or after 9 a.m. and before 9 p.m. on a weekday or a Saturday",
+      "windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "12:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Consumer calls by telephone solicitors",
+      "verified": true,
+      "notes": "Current text confirmed as the existing (struck) language shown in 2023 HB 4403 on capitol.texas.gov (that bill proposed 10am-6pm weekdays/Sat but was only introduced; Texas State Law Library FAQ confirms 9-9 / Sunday noon-9 is current). statutes.capitol.texas.gov itself could not be rendered by the fetch tool. § 301.051(a) exempts calls made in response to the consumer's express request, calls primarily about an existing debt/contract not yet completed, and calls to consumers with a prior or existing business relationship. Statute wording 'after ... and before' - treat 09:00 and 21:00 as boundaries.",
+      "jurisdiction": "TX",
+      "name": "Texas",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Utah Code Ann. § 13-25a-103(3)",
+      "source_url": "https://le.utah.gov/xcode/Title13/Chapter25A/C13-25a-S103_2022050420220504.html",
+      "source_type": "statute",
+      "quote": "A person may not make a telephone solicitation to a residential telephone or cellular telephone without prior express consent during any of the following times: (a) between the hours of 9 p.m. and 8 a.m. local time; (b) on a Sunday; or (c) on a legal holiday.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": []
+      },
+      "holidays_banned": true,
+      "holiday_list_basis": "'Legal holiday' not defined in ch. 13-25a; Utah's legal holidays are listed in Utah Code § 63G-1-301 (includes Pioneer Day July 24, Human Rights Day/MLK, Washington-Lincoln Day, Juneteenth, etc.) - not re-read in this research.",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations to residential or cellular telephones",
+      "verified": true,
+      "notes": "Prior express consent waives all three restrictions. Because (3) uses 'telephone solicitation' (not 'unsolicited telephone call'), an established business relationship does NOT by itself exempt the call. § 13-25a-111 exempts certain licensed/registered persons from § 13-25a-103 (scope not detailed). Version effective 5/4/2022.",
+      "jurisdiction": "UT",
+      "name": "Utah",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Va. Code Ann. § 59.1-511",
+      "source_url": "https://law.lis.virginia.gov/vacode/59.1-511",
+      "source_type": "statute",
+      "quote": "No telephone solicitor shall initiate, or cause to be initiated, a telephone solicitation call at any time other than between 8:00 a.m. and 9:00 p.m. local time at the contacted person's location, unless the telephone solicitor has obtained the prior consent of the contacted person.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitation calls (Virginia Telephone Privacy Protection Act)",
+      "verified": true,
+      "notes": "Same as federal; prior consent waives. Fetched quote rendered as 'telephone solicitation' then 'at any time...' - exact word 'call' after 'solicitation' not confirmed. Recent (2025, eff. 2026) VTPPA amendments extended the Act to texts; hours unchanged on current official code.",
+      "jurisdiction": "VA",
+      "name": "Virginia",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": false,
+      "citation": "9 V.S.A. § 2464a et seq. (no hours provision found)",
+      "source_url": "https://legislature.vermont.gov/statutes/section/09/063/02464a",
+      "source_type": "statute",
+      "quote": "",
+      "windows": null,
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "n/a",
+      "verified": true,
+      "notes": "9 V.S.A. § 2464a (Prohibited telephone solicitations) read on official legislature.vermont.gov: no time-of-day or day restriction. Sibling sections (2464b-2464e) not individually read; secondary sources (Trellus) also report federal hours only.",
+      "jurisdiction": "VT",
+      "name": "Vermont",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "RCW 80.36.390 (hours subsection, numbered (8) in current code; HB 1103 (2025) would renumber to (7))",
+      "source_url": "https://lawfilesext.leg.wa.gov/Law/RCW/RCW%20%2080%20%20TITLE/RCW%20%2080%20.%2036%20%20CHAPTER/RCW%20%2080%20.%2036%20.390.htm",
+      "source_type": "statute",
+      "quote": "A telephone solicitor shall not place calls to any person which will be received before 8:00 a.m. or after 8:00 p.m. at the call recipient's local time.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations (unsolicited calls by commercial or nonprofit organizations to encourage purchases or solicit donations)",
+      "verified": true,
+      "notes": "Excluded from 'telephone solicitation': calls responding to the called party's request/inquiry (incl. item purchased within prior 12 months), nonprofit or membership/labor org calls to own members, polling, business-to-business. Last amended 2023 c 103 s 3. Pending 2025 HB 1103 keeps the 8-8 window.",
+      "jurisdiction": "WA",
+      "name": "Washington",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Wis. Admin. Code ATCP 127.16(3)",
+      "source_url": "https://regulations.justia.com/states/wisconsin/atcp/atcp-90-139/chapter-atcp-127/subchapter-ii/section-atcp-127-16",
+      "source_type": "secondary",
+      "quote": "[A seller or salesperson may not:] Initiate a telephone solicitation to a consumer before 8:00 AM or after 9:00 PM without the prior consent of the consumer. ... Time, for purposes of this section, is the local time at the place where the consumer resides.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telephone solicitations to consumers under DATCP direct-marketing rules (ATCP 127 subch. II)",
+      "verified": false,
+      "notes": "Same as federal. Official docs.legis.wisconsin.gov rule pages are robots-blocked/partially rendered for the fetch tool; text read on Justia Regulations. A 2024 Wisconsin Legislative Council issue brief on unsolicited calls mentions only the federal 8am-9pm rule, so confirm 127.16(3) is current. Bracketed lead-in is paraphrase. Wis. Stat. § 100.52 (no-call list) has no hours rule.",
+      "jurisdiction": "WI",
+      "name": "Wisconsin",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "W. Va. Code § 46A-6F-601(a)(4)",
+      "source_url": "https://code.wvlegislature.gov/pdf/46a-6F-601/",
+      "source_type": "statute",
+      "quote": "Engage in telemarketing to a person's residence at any time other than between eight a.m. and nine p.m. local time, Monday through Sunday, at the called person's location",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "21:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Telemarketing to a person's residence (abusive act or practice)",
+      "verified": true,
+      "notes": "Same as federal. 2024-2026 mini-TCPA bills (e.g., HB 2356 (2025), HB 4909 (2026) proposing 8am-8pm and a 3-calls/24h cap) were introduced only; HB 4909's last action is referral to Judiciary on Jan 29, 2026. Watch for future enactment.",
+      "jurisdiction": "WV",
+      "name": "West Virginia",
+      "retrieved": "2026-11-04"
+    },
+    {
+      "has_state_hours": true,
+      "citation": "Wyo. Stat. Ann. § 40-12-302(d)",
+      "source_url": "https://wyoleg.gov/2003/enroll/hb0053.pdf",
+      "source_type": "statute",
+      "quote": "No telephone solicitor shall initiate any unsolicited telephonic sales call to a consumer before the hour of 8 a.m. or after 8 p.m. local time at the consumer's location.",
+      "windows": {
+        "mon": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "20:00"
+          ]
+        ]
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Unsolicited telephonic sales calls by telephone solicitors (not merchants) to consumers",
+      "verified": true,
+      "notes": "Confirmed in official 2003 enrolled act (HB 53) on wyoleg.gov; Justia 2021 shows identical current text. 'Unsolicited' definition in § 40-12-301 (not read) likely excludes consumer-requested/EBR calls.",
+      "jurisdiction": "WY",
+      "name": "Wyoming",
+      "retrieved": "2026-11-04"
+    }
+  ]
+}

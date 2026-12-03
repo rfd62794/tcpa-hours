@@ -1,0 +1,16 @@
+{
+  "jurisdiction": "US",
+  "name": "Federal TCPA",
+  "citation": "47 CFR 64.1200(c)(1)",
+  "source_url": "https://www.govinfo.gov/content/pkg/CFR-2021-title47-vol3/pdf/CFR-2021-title47-vol3-sec64-1200.pdf",
+  "retrieved": "2026-11-04",
+  "verified": true,
+  "quote": "No person or entity shall initiate any telephone solicitation to: (1) Any residential telephone subscriber before the hour of 8 a.m. or after 9 p.m. (local time at the called party's location)",
+  "windows": {
+    "mon": [["08:00", "21:00"]], "tue": [["08:00", "21:00"]], "wed": [["08:00", "21:00"]],
+    "thu": [["08:00", "21:00"]], "fri": [["08:00", "21:00"]], "sat": [["08:00", "21:00"]],
+    "sun": [["08:00", "21:00"]]
+  },
+  "applies_to": "telephone solicitations (calls encouraging the purchase or rental of, or investment in, property, goods, or services) to residential subscribers; 47 CFR 64.1200(e) extends this to wireless numbers",
+  "notes": "End is treated as exclusive: a call at exactly 21:00:00 is not cleared. The FTC Telemarketing Sales Rule (16 CFR 310.4(c)) sets the same 8 a.m. to 9 p.m. window for telemarketing it covers; its text was not re-checked for this release."
+}
