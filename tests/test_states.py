@@ -116,8 +116,9 @@ class UtahAndAlabama(unittest.TestCase):
         self.assertFalse(ok(at(tz, 2026, 11, 8, 12, 0), state="AL"))
         self.assertFalse(ok(at(tz, 2026, 1, 19, 12, 0), state="AL"))   # MLK Day
         self.assertTrue(ok(at(tz, 2026, 1, 20, 12, 0), state="AL"))
-        extra = {dt.date(2026, 2, 17)}  # Mardi Gras, an Alabama state holiday in some counties
-        self.assertFalse(ok(at(tz, 2026, 2, 17, 12, 0), state="AL", extra_holidays=extra))
+        # Mardi Gras is now in the bundled list (Baldwin and Mobile Counties only).
+        self.assertFalse(ok(at(tz, 2026, 2, 17, 12, 0), state="AL"))
+        self.assertTrue(ok(at(tz, 2026, 2, 17, 12, 0), state="AL", local_holidays=False))
 
 
 class Louisiana(unittest.TestCase):
@@ -185,12 +186,12 @@ class OtherWindows(unittest.TestCase):
 
 class UnverifiedRules(unittest.TestCase):
     def test_unverified_applied_by_default_and_skippable(self):
-        tz = "America/New_York"
-        self.assertFalse(state_rules()["CT"].verified)
-        r = can_call(at(tz, 2026, 11, 4, 8, 30), state="CT")
+        tz = "America/Chicago"
+        self.assertFalse(state_rules()["OK"].verified)
+        r = can_call(at(tz, 2026, 11, 4, 20, 30), state="OK")
         self.assertFalse(r.allowed)
-        self.assertIn(state_rules()["CT"], r.unverified_rules)
-        r2 = can_call(at(tz, 2026, 11, 4, 8, 30), state="CT", include_unverified=False)
+        self.assertIn(state_rules()["OK"], r.unverified_rules)
+        r2 = can_call(at(tz, 2026, 11, 4, 20, 30), state="OK", include_unverified=False)
         self.assertTrue(r2.allowed)
         self.assertTrue(any("skipped" in n for n in r2.notes))
 

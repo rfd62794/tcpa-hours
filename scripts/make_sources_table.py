@@ -74,5 +74,36 @@ for o in states:
         f"| {o['jurisdiction']} ({esc(o['name'])}) | {esc(summary(o))} | {esc(o.get('citation'))} | "
         f"[link]({o.get('source_url')}) | {'Yes' if o.get('verified') else '**No**'} | {o.get('retrieved', '')} |"
     )
+hol = json.load(open(os.path.join(ROOT, "src", "tcpa_hours", "data", "holidays.json"), encoding="utf-8"))
+lines += [
+    "",
+    "## State holiday lists",
+    "",
+    "Generated from `src/tcpa_hours/data/holidays.json`. Federal holidays are always added on top.",
+    "",
+    "| State | Holidays beyond the federal list | Citation | Source | Verified | Retrieved |",
+    "|---|---|---|---|---|---|",
+]
+import sys  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from tcpa_hours.holidays import _dates_for, federal_holidays  # noqa: E402
+
+
+def beyond_federal(h):
+    """True if the holiday falls on a non-federal date in any year 2026-2033."""
+    for y in range(2026, 2034):
+        base = _dates_for(h, y, "none")
+        if base and base[0] not in federal_holidays(y):
+            return True
+    return False
+
+
+for st, r in sorted(hol["states"].items()):
+    extra = [h["name"] + (" (local)" if h.get("local") else "") for h in r["holidays"]
+             if beyond_federal(h)]
+    lines.append(
+        f"| {st} ({esc(r['name'])}) | {esc(', '.join(extra)) or 'none'} | {esc(r['citation'])} | "
+        f"[link]({r['source_url']}) | {'Yes' if r.get('verified') else '**No**'} | {r['retrieved']} |"
+    )
 open(os.path.join(ROOT, "SOURCES.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print(len(states) + 1, "rows")

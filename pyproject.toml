@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tcpa-hours"
-version = "0.1.0"
+version = "0.2.0"
 description = "Check whether a telemarketing call to a US lead is inside federal and state calling hours right now."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -18,4 +18,4 @@ classifiers = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-tcpa_hours = ["data/*.csv", "data/*.csv.gz", "data/rules/*.json"]
+tcpa_hours = ["data/*.csv", "data/*.csv.gz", "data/*.json", "data/rules/*.json"]

@@ -52,7 +52,8 @@ r.notes          # ["Florida also caps call frequency: ..."]
 | `autodialed=True` | Assume an autodialer or prerecorded message, which brings in autodialer-only rules (CA, GA, IN, ME, NE, SD) and Illinois's later 9 a.m. start. Pass `False` for hand-dialed, live-agent calls. |
 | `include_unverified=True` | Apply state rules that could not be confirmed in an official source. `False` skips them and says so in `notes`. |
 | `emergency_states` | States under a declared emergency right now (LA and NY bar calls then). The library cannot know this by itself. |
-| `extra_holidays` | Extra `date`s to treat as holidays, for states whose holiday list is wider than the federal one. |
+| `extra_holidays` | Extra `date`s to treat as holidays on top of the bundled lists (company closures, a day a court adds). |
+| `local_holidays=True` | Count holidays that only some counties or parishes keep (Mardi Gras in AL and LA). `False` leaves them out. |
 
 Toll-free and other non-geographic numbers, unknown ZIPs, military mail codes and non-US area
 codes yield no candidates, and then the call is never cleared.
@@ -62,6 +63,7 @@ codes yield no candidates, and then the call is never cleared.
 ```bash
 python -m tcpa_hours --phone 208-555-0100 --zip 83814 --at 2026-11-04T15:30Z
 python -m tcpa_hours --state PA --json
+python -m tcpa_hours --list-holidays LA --year 2027   # the days the checker treats as holidays
 ```
 
 Exit code 0 means allowed, 1 means not allowed.
@@ -83,20 +85,32 @@ can review it or swap it.
 - **Emergency bans:** LA, NY
 - **Same as federal or nothing extra:** the rest
 
+### State holidays
+
+Six states ban or shorten holiday calls: AL, LA, PA, RI and UT (no calls) and NE (autodialed
+calls 1 to 9 p.m.). For each one the library carries the state's own legal holiday list in
+`src/tcpa_hours/data/holidays.json`, with the statute or state page it came from. A day counts
+as a holiday if it is on the federal list or the state's list, on both its actual and observed
+date. Examples beyond the federal days: Mardi Gras and Confederate Memorial Day (AL), Good
+Friday and All Saints' Day (LA), Arbor Day (NE), Flag Day and Election Day (PA), Victory Day
+(RI), Pioneer Day (UT). `--list-holidays` prints any year's list.
+
 ### Unverified rules
 
-These came from unofficial copies (Justia and similar) because the official site would not load
-for the research, or are "no rule found" results that could not be confirmed:
-**CA, CT, GA, IN, OK, WI** (have rules) and **AK, AR, CO** (no rule found). They are applied by
-default. Confirm them before relying on them.
+**GA, IN, OK** (have rules) and **CO** (no rule found) could not be checked against an official
+source, because the state sites refuse automated reads. They are applied by default. Confirm
+them before relying on them; the notes in `states.json` say what was and was not read. CA, CT,
+WI, AK and AR were confirmed on Dec 3, 2026 against the state agency pages linked in SOURCES.md.
 
 ### Readings worth a lawyer's look
 
 - **Mississippi** says "Central Standard Time". The library checks the window in local time
   *and* in fixed UTC-6, so during daylight time the effective window is 9 a.m. to 8 p.m. CDT.
-- **Holidays.** States that ban holiday calls rarely list the days. The library blocks the 11
-  federal holidays, on both the actual and observed date. Add state-only days (for example
-  Alabama's Mardi Gras or Confederate Memorial Day) with `extra_holidays`.
+- **Holidays.** The calling statutes say "holiday" without a list, so the library uses each
+  state's general legal holiday list plus the federal one. Points to check: Alabama's list comes
+  from the State Personnel Department's calendar (the code section was not read); Nebraska's is
+  the courts' nonjudicial-day list; Pennsylvania's Saturday-afternoon half-holiday is not treated
+  as a holiday; Utah's list changes again on Jan 1, 2027 and should be rechecked then.
 - **Louisiana's** emergency ban is not limited to the affected parishes in its text, so the
   library treats it as statewide. **New York's** ban is by county or town; pass `NY` only if
   you want the cautious statewide reading.
@@ -111,7 +125,8 @@ default. Confirm them before relying on them.
 - Frequency caps are reported in `notes` but not enforced, because they depend on your call log.
 - Do Not Call lists, consent records, reassigned numbers and caller ID rules are out of scope.
 - Debt collection calls follow different rules (FDCPA / Reg F) and are not covered.
-- Rules are not versioned by date yet; a rule applies to every `at` you pass.
+- Calling-hour rules are not versioned by date yet; a rule applies to every `at` you pass.
+  (Holiday entries do carry start dates, such as Utah's Good Friday from May 2026.)
 
 ## Location data
 
