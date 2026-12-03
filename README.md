@@ -147,4 +147,5 @@ Python 3.9+. On Windows, install `tzdata` so `zoneinfo` has a time zone database
 
 ## License
 
-Not chosen yet. Bundled data keeps its own licenses (see THIRD_PARTY_NOTICES.md).
+MIT (see [LICENSE](LICENSE)). The bundled phone and ZIP data keep their own licenses,
+Apache 2.0 and MIT; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
