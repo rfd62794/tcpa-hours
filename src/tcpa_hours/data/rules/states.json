@@ -1,11 +1,11 @@
 {
-  "retrieved": "2026-11-04",
+  "retrieved": "2026-12-03",
   "states": [
     {
       "has_state_hours": false,
-      "citation": "AS 45.50.475; AS 45.63.045 (checked; no hours provision)",
-      "source_url": "https://law.justia.com/codes/alaska/title-45/chapter-63/section-45-63-045/",
-      "source_type": "secondary",
+      "citation": "AS 45.63 (Telephonic Solicitation Act); AS 45.50.475; Alaska Dept. of Law telemarketing page (no state hours provision)",
+      "source_url": "https://www.law.alaska.gov/department/civil/consumer/cp_telemarketing.html",
+      "source_type": "agency",
       "quote": "",
       "windows": null,
       "holidays_banned": false,
@@ -13,11 +13,11 @@
       "emergency_banned": false,
       "frequency_cap": null,
       "applies_to": "telephone solicitations",
-      "verified": false,
-      "notes": "No state calling-hours/day rule found. AS 45.50.475 (DNC, automated-message ban) and AS 45.63.045 (registered telephonic seller disclosures; no ringing repeatedly to annoy) contain no time-of-day limits, per Justia copies; official akleg.gov text not read. Trellus summary also reports no state window. Federal 8am-9pm applies.",
+      "verified": true,
+      "notes": "Confirmed 2026-12-03 on the Alaska Department of Law consumer protection telemarketing page: its only hours statement (\"A telemarketer may only call between 8:00 a.m. and 9:00 p.m.\") is given as the FTC rule; its summary of Alaska law (AS 45.63, AS 45.50.475, 9 AAC 14) has no hours, Sunday or holiday limit. Statute text on akleg.gov would not load. Federal 8am-9pm applies.",
       "jurisdiction": "AK",
       "name": "Alaska",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-03"
     },
     {
       "has_state_hours": true,
@@ -77,9 +77,9 @@
     },
     {
       "has_state_hours": false,
-      "citation": "Ark. Code Ann. § 4-99-405(3) (incorporates 16 C.F.R. § 310.4); § 5-63-204 checked",
-      "source_url": "https://codes.findlaw.com/ar/title-4-business-and-commercial-law/ar-code-sect-4-99-405/",
-      "source_type": "secondary",
+      "citation": "Ark. Code Ann. § 4-99-405(3) (incorporates 16 C.F.R. § 310.4); Arkansas Attorney General Do Not Call page (no state hours provision)",
+      "source_url": "https://arkansasag.gov/divisions/public-protection/technology/do-not-call-telemarketing/",
+      "source_type": "agency",
       "quote": "",
       "windows": null,
       "holidays_banned": false,
@@ -87,11 +87,11 @@
       "emergency_banned": false,
       "frequency_cap": null,
       "applies_to": "telephone solicitations",
-      "verified": false,
-      "notes": "No Arkansas-specific hours/day rule found. § 4-99-405(3) makes it a state violation to make solicitation calls violating the FTC Telemarketing Sales Rule 16 CFR 310.4 as of March 1, 2003 (TSR 310.4(c) is the 8am-9pm rule), so the federal window is state-enforceable. § 5-63-204 (automated recorded-message solicitation ban) has no hours. Read via FindLaw/Justia, not official Arkansas code.",
+      "verified": true,
+      "notes": "Confirmed 2026-12-03 on the Arkansas Attorney General's Do Not Call/Telemarketing page (modified 2024-11-16): it gives only the FTC 8 a.m.-9 p.m. rule, and its 'Arkansas Law' section has no hours. Act 677 of 2019 (spoofing/robocall penalties) adds none. § 4-99-405(3) makes the FTC rule state-enforceable (read via FindLaw 2026-11-04). Federal 8am-9pm applies.",
       "jurisdiction": "AR",
       "name": "Arkansas",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-03"
     },
     {
       "has_state_hours": false,
@@ -113,10 +113,10 @@
     },
     {
       "has_state_hours": true,
-      "citation": "Cal. Pub. Util. Code § 2872(c)",
-      "source_url": "https://california.public.law/codes/public_utilities_code_section_2872",
-      "source_type": "secondary",
-      "quote": "A person shall not operate an automatic dialing-announcing device in this state to place a call [that is received by a telephone in this state] during the hours between 9 p.m. and 9 a.m. California time.",
+      "citation": "Cal. Pub. Util. Code § 2872(c); CPUC robocall (ADAD) guidance",
+      "source_url": "https://www.cpuc.ca.gov/regulatory-services/enforcement-and-citations/utility-enforcement-branch/automatic-dial-around-devices---robocalls",
+      "source_type": "agency",
+      "quote": "CPUC: \"ADADs can be used between the hours of 9 a.m. and 9 p.m. California time.\"",
       "windows": {
         "mon": [
           [
@@ -166,11 +166,11 @@
       "emergency_banned": false,
       "frequency_cap": null,
       "applies_to": "Automatic dialing-announcing device (ADAD, prerecorded message) calls only; no state hours rule for live calls",
-      "verified": false,
-      "notes": "Time is California (Pacific) time, not called party's local time per se. Bracketed words paraphrased by fetch tool; official leginfo page failed to load (read via california.public.law mirror). Exemptions in § 2872(d)-(f): schools, tax-exempt orgs to members, cable/utilities for installation/repairs, emergency warnings, public agencies, and devices that do not randomly/sequentially dial used only for established business contacts/customers or requested calls. Live calls: federal 8am-9pm only.",
+      "verified": true,
+      "notes": "Confirmed 2026-12-03 on the California Public Utilities Commission's ADAD page, which cites Pub. Util. Code §§ 2871-2876. Senate Energy, Utilities and Communications Committee analysis of AB 2905 (June 2024) also describes § 2872 as restricting ADADs to outside 9 p.m.-9 a.m. California time; the bill did not change the hours. The official leginfo statute page would not load for this research. Window is California (Pacific) time. Exemptions in § 2872 (schools, member calls by tax-exempt orgs, utilities, emergency warnings, public agencies, some established-customer calls) are not modeled. Live calls: federal 8am-9pm only. Earlier text was read on a california.public.law mirror (2026-11-04).",
       "jurisdiction": "CA",
       "name": "California",
-      "retrieved": "2026-11-04",
+      "retrieved": "2026-12-03",
       "autodialer_only": true
     },
     {
@@ -186,16 +186,16 @@
       "frequency_cap": null,
       "applies_to": "commercial telephone sellers / telephone solicitations",
       "verified": false,
-      "notes": "No state calling-hours/day rule found. C.R.S. 6-1-304 (unlawful telemarketing practices, 2022 Justia copy) has no time limits; Colorado No-Call Act (6-1-901 et seq.) concerns list scrubbing. Official leg.colorado.gov text not read. Federal applies.",
+      "notes": "No state calling-hours/day rule found. C.R.S. 6-1-304 (unlawful telemarketing practices, 2022 Justia copy) has no time limits; Colorado No-Call Act (6-1-901 et seq.) concerns list scrubbing. Official leg.colorado.gov text not read. Federal applies. 2026-12-03 recheck: official C.R.S. 2024 Title 6 PDF read through § 6-1-304 (no hours); Legislative Council Issue Brief 20-25 (Nov 2020) and the AG's 2026 telemarketing registration form mention no state hours; §§ 6-1-901 to -908 and the PUC no-call rules (4 CCR 723-2) still not read, so this stays unverified.",
       "jurisdiction": "CO",
       "name": "Colorado",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-03"
     },
     {
       "has_state_hours": true,
-      "citation": "Conn. Gen. Stat. § 42-288a(c)",
-      "source_url": "https://law.counselstack.com/statute/ct/42-288a",
-      "source_type": "secondary",
+      "citation": "Conn. Gen. Stat. § 42-288a(c) (as amended by P.A. 23-98, § 13); CT Dept. of Consumer Protection FAQ",
+      "source_url": "https://portal.ct.gov/dcp/knowledge-base/articles/consumer-topics/telemarketing/faqs/when-can-telemarketers-call-me",
+      "source_type": "agency",
       "quote": "A telephonic sales call that is made to any consumer residential, mobile or telephonic paging device telephone number that is not otherwise prohibited by this section shall be limited to being conducted between the hours of nine o'clock a.m. and eight o'clock p.m. local time.",
       "windows": {
         "mon": [
@@ -246,11 +246,11 @@
       "emergency_banned": false,
       "frequency_cap": null,
       "applies_to": "Telephonic sales calls (incl. texts per 2023 amendments) to consumer residential, mobile or paging numbers",
-      "verified": false,
-      "notes": "Official cga.ct.gov blocked (robots); text read from CounselStack mirror citing amendments through P.A. 24-75. 'Local time' is not further specified (presumably called party's). Definitions moved to § 42-284 by P.A. 23-98 (not read). § 42-288a(n) exempts certain telecom company calls to existing customers. No state-of-emergency ban found in the text.",
+      "verified": true,
+      "notes": "Confirmed 2026-12-03 on the Connecticut Department of Consumer Protection FAQ (dated Jan 29, 2026): \"Telemarketers may only call during the 'waking hours' of 9:00 AM to 8:00 PM in your local time zone.\" The FAQ cites no section; the statute text on cga.ct.gov would not load for this research, and the 9-to-8 wording of § 42-288a(c) was read on a CounselStack mirror on 2026-11-04. P.A. 23-98 (eff. Oct 1, 2023) moved definitions to § 42-284 and added text messages. § 42-288a(n) exempts certain telecom calls to existing customers. No Sunday, holiday or emergency rule found.",
       "jurisdiction": "CT",
       "name": "Connecticut",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-03"
     },
     {
       "has_state_hours": true,
@@ -448,10 +448,10 @@
       "frequency_cap": null,
       "applies_to": "ADAD (automatic dialing + prerecorded message) calls for consumer sales or polls only; no state rule for live calls",
       "verified": false,
-      "notes": "Same window as federal. Read via Justia (2025 Code); official Georgia code (Lexis) not read. Conditions (A)-(H) appear to be alternative triggers (each makes use unlawful), but the conjunction was not confirmed. No time zone stated. Exemptions in § 46-5-23(b) (nonprofits, prior purchases/business relationship, debt collection). Live calls: federal only.",
+      "notes": "Same window as federal. Read via Justia (2025 Code); official Georgia code (Lexis) not read. Conditions (A)-(H) appear to be alternative triggers (each makes use unlawful), but the conjunction was not confirmed. No time zone stated. Exemptions in § 46-5-23(b) (nonprofits, prior purchases/business relationship, debt collection). Live calls: federal only. 2026-12-03 recheck: the Georgia PSC consumer page gives live solicitors 8 a.m.-9 p.m. but cites nothing; PSC Rule 515-12-1-.32 (ADAD equipment) appears to bar ADAD calls between 9 p.m. and 8 a.m., but its page would not load, so the wording is not confirmed. Same window as federal either way.",
       "jurisdiction": "GA",
       "name": "Georgia",
-      "retrieved": "2026-11-04",
+      "retrieved": "2026-12-03",
       "autodialer_only": true
     },
     {
@@ -712,10 +712,10 @@
       "frequency_cap": null,
       "applies_to": "ADAD (automatic dialing-announcing device) commercial telephone solicitation only; no state hours for live calls",
       "verified": false,
-      "notes": "§ 24-5-14-8(a): 'This section does not apply to messages described in section 5(a) of this chapter' (school/employer messages, prior consent or current business relationship messages, per secondary summaries). Text read via getpocketlaw/legalfix mirrors; official iga.in.gov not read. Measured at time the subscriber receives the call (subscriber local). Indiana separately restricts ADAD use generally (§ 24-5-14-5). Live calls: federal only.",
+      "notes": "§ 24-5-14-8(a): 'This section does not apply to messages described in section 5(a) of this chapter' (school/employer messages, prior consent or current business relationship messages, per secondary summaries). Text read via getpocketlaw/legalfix mirrors; official iga.in.gov not read. Measured at time the subscriber receives the call (subscriber local). Indiana separately restricts ADAD use generally (§ 24-5-14-5). Live calls: federal only. 2026-12-03 recheck: iga.in.gov serves the code only through JavaScript and the AG's 2016 political-calls FAQ does not state the hours, so this stays unverified.",
       "jurisdiction": "IN",
       "name": "Indiana",
-      "retrieved": "2026-11-04",
+      "retrieved": "2026-12-03",
       "autodialer_only": true
     },
     {
@@ -1854,10 +1854,10 @@
       "frequency_cap": "3 commercial telephone solicitation calls from any number to a person per 24 hours on the same subject matter or issue",
       "applies_to": "Commercial telephone solicitation calls (live or automated/recorded) to persons in Oklahoma",
       "verified": false,
-      "notes": "Official sources (oklegislature.gov enrolled HB 3168, oscn.net) blocked to the fetch tool (robots). Text read on Justia 2023 Oklahoma Statutes; DNC.com-style vendor chart (Readymode) agrees (8am-8pm, 3/24h). Effective Nov 1, 2022. Justia excerpt shows no consent/EBR carve-out within 775C.4 itself; definitional exclusions in § 775C.3 not checked.",
+      "notes": "Official sources (oklegislature.gov enrolled HB 3168, oscn.net) blocked to the fetch tool (robots). Text read on Justia 2023 Oklahoma Statutes; DNC.com-style vendor chart (Readymode) agrees (8am-8pm, 3/24h). Effective Nov 1, 2022. Justia excerpt shows no consent/EBR carve-out within 775C.4 itself; definitional exclusions in § 775C.3 not checked. 2026-12-03 recheck: the Attorney General's posted statute PDF covers only the older Commercial Telephone Solicitation Act (15 O.S. 775A); oklegislature.gov and oscn.net still refuse automated reads. Still unverified.",
       "jurisdiction": "OK",
       "name": "Oklahoma",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-03"
     },
     {
       "has_state_hours": true,
@@ -2527,9 +2527,9 @@
     },
     {
       "has_state_hours": true,
-      "citation": "Wis. Admin. Code ATCP 127.16(3)",
-      "source_url": "https://regulations.justia.com/states/wisconsin/atcp/atcp-90-139/chapter-atcp-127/subchapter-ii/section-atcp-127-16",
-      "source_type": "secondary",
+      "citation": "Wis. Admin. Code ATCP 127.16(3); Wisconsin DATCP Telemarketing Sales Rule page",
+      "source_url": "https://datcp.wi.gov/Pages/Programs_Services/WIDoNotCallLaw.aspx",
+      "source_type": "agency",
       "quote": "[A seller or salesperson may not:] Initiate a telephone solicitation to a consumer before 8:00 AM or after 9:00 PM without the prior consent of the consumer. ... Time, for purposes of this section, is the local time at the place where the consumer resides.",
       "windows": {
         "mon": [
@@ -2580,11 +2580,11 @@
       "emergency_banned": false,
       "frequency_cap": null,
       "applies_to": "Telephone solicitations to consumers under DATCP direct-marketing rules (ATCP 127 subch. II)",
-      "verified": false,
-      "notes": "Same as federal. Official docs.legis.wisconsin.gov rule pages are robots-blocked/partially rendered for the fetch tool; text read on Justia Regulations. A 2024 Wisconsin Legislative Council issue brief on unsolicited calls mentions only the federal 8am-9pm rule, so confirm 127.16(3) is current. Bracketed lead-in is paraphrase. Wis. Stat. § 100.52 (no-call list) has no hours rule.",
+      "verified": true,
+      "notes": "Confirmed 2026-12-03 on the Wisconsin Department of Agriculture, Trade and Consumer Protection page for the Wisconsin Telemarketing Sales Rule (ATCP 127): \"Prohibits calls before 8 AM or after 9 PM.\" The rule text on docs.legis.wisconsin.gov would not load for this research; the subsection number and the 'local time where the consumer resides' sentence come from a Justia copy read 2026-11-04. Same as federal.",
       "jurisdiction": "WI",
       "name": "Wisconsin",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-03"
     },
     {
       "has_state_hours": true,

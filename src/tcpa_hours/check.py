@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from zoneinfo import ZoneInfo
 
 from . import location as loc
-from .holidays import is_holiday
+from .holidays import holiday_label, is_holiday
 from .rules import Rule, federal_rule, state_rules
 
 UTC = _dt.timezone.utc
@@ -59,12 +59,13 @@ def _rules_for(state: str | None, include_unverified: bool, autodialed: bool) ->
 
 def _evaluate(at: _dt.datetime, cand: loc.Candidate, rules: list[Rule],
               emergency_states: frozenset[str], extra_holidays: frozenset[_dt.date],
-              autodialed: bool = True) -> list[Violation]:
+              autodialed: bool = True, local_holidays: bool = True) -> list[Violation]:
     local = at.astimezone(ZoneInfo(cand.timezone))
     out = []
     where = f"{cand.state or '??'} ({cand.timezone}, from {cand.source})"
+    today_is_holiday = is_holiday(local.date(), extra_holidays, cand.state, local_holidays)
     for rule in rules:
-        holiday = rule.holiday_windows is not None and is_holiday(local.date(), extra_holidays)
+        holiday = rule.holiday_windows is not None and today_is_holiday
         if not rule.allows(local, holiday, autodialed):
             out.append(Violation(cand, rule, f"{local:%a %H:%M} local time in {where} is outside "
                                              f"the calling hours of {rule.citation or rule.name}"))
@@ -74,8 +75,10 @@ def _evaluate(at: _dt.datetime, cand: loc.Candidate, rules: list[Rule],
                 out.append(Violation(cand, rule, f"{fixed:%a %H:%M} in {rule.also_check_timezone} is outside "
                                                  f"the calling hours of {rule.citation or rule.name}, "
                                                  f"which names a fixed standard time"))
-        if rule.holidays_banned and is_holiday(local.date(), extra_holidays):
-            out.append(Violation(cand, rule, f"{local:%Y-%m-%d} is a holiday in {where}; "
+        if rule.holidays_banned and today_is_holiday:
+            label = ("a holiday you listed" if local.date() in extra_holidays
+                     else holiday_label(local.date(), cand.state, local_holidays))
+            out.append(Violation(cand, rule, f"{local:%Y-%m-%d} is a holiday ({label}) in {where}; "
                                              f"{rule.citation or rule.name} bars calls on holidays"))
         if rule.emergency_banned and cand.state in emergency_states:
             out.append(Violation(cand, rule, f"{cand.state} is under a declared emergency; "
@@ -83,7 +86,8 @@ def _evaluate(at: _dt.datetime, cand: loc.Candidate, rules: list[Rule],
     return out
 
 
-def _next_allowed(at, cands, rules_by_cand, emergency_states, extra_holidays, horizon_days, autodialed):
+def _next_allowed(at, cands, rules_by_cand, emergency_states, extra_holidays, horizon_days, autodialed,
+                  local_holidays=True):
     """Earliest instant >= at allowed for all candidates.
 
     The allowed set is an intersection of local-time windows, so it always opens
@@ -98,11 +102,13 @@ def _next_allowed(at, cands, rules_by_cand, emergency_states, extra_holidays, ho
                 day0 = at.astimezone(zone).date()
                 for offset in range(horizon_days + 1):
                     day = day0 + _dt.timedelta(days=offset)
-                    holiday = rule.holiday_windows is not None and is_holiday(day, extra_holidays)
+                    holiday = (rule.holiday_windows is not None
+                               and is_holiday(day, extra_holidays, cand.state, local_holidays))
                     for start in rule.window_starts(day.weekday(), holiday, autodialed):
                         instants.add(_dt.datetime.combine(day, start, tzinfo=zone).astimezone(UTC))
     for t in sorted(i for i in instants if i >= at):
-        if all(not _evaluate(t, c, rules_by_cand[c], emergency_states, extra_holidays, autodialed)
+        if all(not _evaluate(t, c, rules_by_cand[c], emergency_states, extra_holidays, autodialed,
+                             local_holidays)
                for c in cands):
             return t
     return None
@@ -120,6 +126,7 @@ def can_call(
     autodialed: bool = True,
     emergency_states: set[str] | frozenset[str] = frozenset(),
     extra_holidays: set[_dt.date] | frozenset[_dt.date] = frozenset(),
+    local_holidays: bool = True,
     find_next: bool = True,
     horizon_days: int = 10,
 ) -> CallCheck:
@@ -134,7 +141,10 @@ def can_call(
     the cautious choice). ``autodialed=False`` skips state rules that only reach
     autodialed or prerecorded calls; the default assumes they apply. ``emergency_states`` lists states currently under a
     declared emergency, since this library cannot know that by itself.
-    ``extra_holidays`` adds state-specific holiday dates to the federal list.
+    Holidays are the federal ones plus the bundled list for states whose rules name
+    holidays (AL, LA, NE, PA, RI, UT); ``extra_holidays`` adds more dates.
+    ``local_holidays=False`` leaves out days only some counties or parishes keep
+    (Mardi Gras in Alabama and Louisiana).
     """
     if at is None:
         at = _dt.datetime.now(UTC)
@@ -182,7 +192,7 @@ def can_call(
     rules_by_cand = {c: _rules_for(c.state, include_unverified, autodialed) for c in cands}
     violations = []
     for c in cands:
-        violations += _evaluate(at, c, rules_by_cand[c], emergency, holidays, autodialed)
+        violations += _evaluate(at, c, rules_by_cand[c], emergency, holidays, autodialed, local_holidays)
 
     applied: list[Rule] = []
     for rules in rules_by_cand.values():
@@ -206,5 +216,5 @@ def can_call(
     elif find_next and not (emergency & {c.state for c in cands
                                           if any(r.emergency_banned for r in rules_by_cand[c])}):
         result.next_allowed = _next_allowed(at, cands, rules_by_cand, emergency, holidays,
-                                            horizon_days, autodialed)
+                                            horizon_days, autodialed, local_holidays)
     return result
