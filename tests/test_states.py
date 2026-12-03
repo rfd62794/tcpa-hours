@@ -194,9 +194,10 @@ class UnverifiedRules(unittest.TestCase):
 
     def test_agent_read_rules_are_labeled(self):
         agent = {st for st, o in state_records().items() if o.get("verified_by") == "agent_reading"}
-        self.assertEqual(agent, {"CO", "IN", "OK"})
-        for st in agent:
-            self.assertIn("Robert's approval", state_records()[st]["notes"])
+        # CO and IN were re-read in official sources this pass; OK's 775C.4 still
+        # rests on Nova's reading (Justia / Westlaw official; OSCN was blocked).
+        self.assertEqual(agent, {"OK"})
+        self.assertIn("Nova", state_records()["OK"]["notes"])
 
     def test_unverified_applied_by_default_and_skippable(self):
         # No bundled rule is unverified now, so mark Oklahoma's as unverified for this test.
@@ -214,6 +215,53 @@ class UnverifiedRules(unittest.TestCase):
         r2 = can_call(at(tz, 2026, 11, 4, 20, 30), state="OK", include_unverified=False)
         self.assertTrue(r2.allowed)
         self.assertTrue(any("skipped" in n for n in r2.notes))
+
+
+
+class FourStateHours(unittest.TestCase):
+    """Nova's Dec 3 encodings for CO, GA, IN and OK, checked against the statutes."""
+
+    def test_colorado_follows_federal(self):
+        tz = "America/Denver"
+        self.assertIsNone(state_rules().get("CO"))
+        self.assertFalse(state_records()["CO"]["has_state_hours"])
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 8, 0), state="CO"))
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 20, 30), state="CO"))
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 21, 0), state="CO"))
+
+    def test_georgia_adad_matches_federal_window(self):
+        tz = "America/New_York"
+        self.assertTrue(state_rules()["GA"].autodialer_only)
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 8, 0), state="GA"))
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 21, 0), state="GA"))
+        # Live calls skip the ADAD-only state rule and still follow federal 8-9.
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 8, 0), state="GA", autodialed=False))
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 21, 0), state="GA", autodialed=False))
+
+    def test_indiana_live_federal_recorded_9_to_8(self):
+        # Pin the zone: state="IN" alone also tests Central-time counties.
+        tz = "America/Indiana/Indianapolis"
+        kw = dict(state="IN", timezone=tz)
+        self.assertTrue(state_rules()["IN"].autodialer_only)
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 8, 30), **kw))  # ADAD default
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 9, 0), **kw))
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 20, 0), **kw))
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 8, 0), autodialed=False, **kw))
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 20, 30), autodialed=False, **kw))
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 21, 0), autodialed=False, **kw))
+
+    def test_oklahoma_live_8_to_8_adad_9_to_8_and_cap_note(self):
+        tz = "America/Chicago"
+        r = can_call(at(tz, 2026, 11, 4, 19, 59), state="OK")
+        self.assertTrue(r.allowed)
+        self.assertTrue(any("3" in n and "24" in n for n in r.notes))
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 20, 0), state="OK"))
+        # Default autodialed=True uses the 9 a.m.-8 p.m. ADAD intersection.
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 8, 30), state="OK"))
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 9, 0), state="OK"))
+        # Live commercial solicitation stays 8 a.m.-8 p.m.
+        self.assertTrue(ok(at(tz, 2026, 11, 4, 8, 0), state="OK", autodialed=False))
+        self.assertFalse(ok(at(tz, 2026, 11, 4, 20, 0), state="OK", autodialed=False))
 
 
 class TimezoneOnly(unittest.TestCase):
