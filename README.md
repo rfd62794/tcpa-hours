@@ -97,10 +97,10 @@ Friday and All Saints' Day (LA), Arbor Day (NE), Flag Day and Election Day (PA),
 
 ### Unverified rules
 
-**GA, IN, OK** (have rules) and **CO** (no rule found) could not be checked against an official
+**IN, OK** (have rules) and **CO** (no rule found) could not be checked against an official
 source, because the state sites refuse automated reads. They are applied by default. Confirm
 them before relying on them; the notes in `states.json` say what was and was not read. CA, CT,
-WI, AK and AR were confirmed on Dec 3, 2026 against the state agency pages linked in SOURCES.md.
+GA, WI, AK and AR were confirmed on Dec 3, 2026 against the state agency sources linked in SOURCES.md.
 
 ### Readings worth a lawyer's look
 

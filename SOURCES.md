@@ -18,7 +18,7 @@ Not legal advice. Laws change; recheck before relying on any row.
 | DC (District of Columbia) | Every day 8am-9pm | D.C. Code § 22-3226.08(3) | [link](https://code.dccouncil.gov/us/dc/council/code/sections/22-3226.08) | Yes | 2026-11-04 |
 | DE (Delaware) | None beyond federal | 6 Del. C. ch. 25A (§§ 2501A-2513A) (checked) | [link](https://delcode.delaware.gov/title6/c025a/index.html) | Yes | 2026-11-04 |
 | FL (Florida) | Every day 8am-8pm (frequency cap (info only)) | Fla. Stat. § 501.616(6)(a)-(b) | [link](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html) | Yes | 2026-11-04 |
-| GA (Georgia) | Every day 8am-9pm (autodialed/prerecorded calls only) | O.C.G.A. § 46-5-23(a)(2)(B) | [link](https://law.justia.com/codes/georgia/title-46/chapter-5/article-2/part-1/section-46-5-23) | **No** | 2026-12-03 |
+| GA (Georgia) | Every day 8am-9pm (autodialed/prerecorded calls only) | O.C.G.A. § 46-5-23(a)(2)(B); Ga. Comp. R. & Regs. 515-12-1-.32 (Georgia PSC consumer handbook, 2010) | [link](https://dlg.usg.edu/record/dlg_ggpd_s-ga-bp800-b-pm1-b2010-bc6-belec-p-btext) | Yes | 2026-12-03 |
 | HI (Hawaii) | Every day 8am-9pm | Haw. Rev. Stat. § 481P-3(8) | [link](https://www.capitol.hawaii.gov/hrscurrent/Vol11_Ch0476-0490/HRS0481P/HRS_0481P-0003.htm) | Yes | 2026-11-04 |
 | IA (Iowa) | None beyond federal | Iowa Code § 476.57; ch. 714D (checked) | [link](https://www.legis.iowa.gov/docs/code/714D.pdf) | Yes | 2026-11-04 |
 | ID (Idaho) | None beyond federal | Idaho Code §§ 48-1003, 48-1003C (Idaho Telephone Solicitation Act, ch. 48-10) (checked) | [link](https://legislature.idaho.gov/statutesrules/idstat/Title48/T48CH10/SECT48-1003/) | Yes | 2026-11-04 |
