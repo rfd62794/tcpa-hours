@@ -185,6 +185,10 @@ class OtherWindows(unittest.TestCase):
 
 
 class UnverifiedRules(unittest.TestCase):
+    def test_which_rules_are_still_unverified(self):
+        # Changing this list means a rule was confirmed (or lost its source): update README too.
+        self.assertEqual({st for st, o in state_records().items() if not o["verified"]}, {"CO", "IN", "OK"})
+
     def test_unverified_applied_by_default_and_skippable(self):
         tz = "America/Chicago"
         self.assertFalse(state_rules()["OK"].verified)
