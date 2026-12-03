@@ -51,6 +51,12 @@ def summary(o):
     return out + (" (" + "; ".join(extras) + ")" if extras else "")
 
 
+def verified_label(o):
+    if not o.get("verified"):
+        return "**No**"
+    return "Yes (agent read)" if o.get("verified_by") == "agent_reading" else "Yes"
+
+
 def esc(s):
     return (s or "").replace("|", "\\|").replace("\n", " ")
 
@@ -62,6 +68,7 @@ lines = [
     "",
     "Generated from `src/tcpa_hours/data/rules/*.json` by `scripts/make_sources_table.py`.",
     "\"Verified\" means the rule was read in an official source (legislature, official code, agency).",
+    "\"Yes (agent read)\" means another AI agent reported reading it and the owner accepted that reading; see the row's notes in states.json.",
     "\"No\" means it came from an unofficial copy or could not be confirmed; treat those rows as leads to check.",
     "Not legal advice. Laws change; recheck before relying on any row.",
     "",
@@ -72,7 +79,7 @@ lines = [
 for o in states:
     lines.append(
         f"| {o['jurisdiction']} ({esc(o['name'])}) | {esc(summary(o))} | {esc(o.get('citation'))} | "
-        f"[link]({o.get('source_url')}) | {'Yes' if o.get('verified') else '**No**'} | {o.get('retrieved', '')} |"
+        f"[link]({o.get('source_url')}) | {verified_label(o)} | {o.get('retrieved', '')} |"
     )
 hol = json.load(open(os.path.join(ROOT, "src", "tcpa_hours", "data", "holidays.json"), encoding="utf-8"))
 lines += [

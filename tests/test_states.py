@@ -5,6 +5,9 @@ import unittest
 from importlib import resources
 from zoneinfo import ZoneInfo
 
+import dataclasses
+from unittest import mock
+
 from tcpa_hours import can_call, state_records, state_rules
 from tcpa_hours.rules import DAYS
 
@@ -187,14 +190,27 @@ class OtherWindows(unittest.TestCase):
 class UnverifiedRules(unittest.TestCase):
     def test_which_rules_are_still_unverified(self):
         # Changing this list means a rule was confirmed (or lost its source): update README too.
-        self.assertEqual({st for st, o in state_records().items() if not o["verified"]}, {"CO", "IN", "OK"})
+        self.assertEqual({st for st, o in state_records().items() if not o["verified"]}, set())
+
+    def test_agent_read_rules_are_labeled(self):
+        agent = {st for st, o in state_records().items() if o.get("verified_by") == "agent_reading"}
+        self.assertEqual(agent, {"CO", "IN", "OK"})
+        for st in agent:
+            self.assertIn("Robert's approval", state_records()[st]["notes"])
 
     def test_unverified_applied_by_default_and_skippable(self):
+        # No bundled rule is unverified now, so mark Oklahoma's as unverified for this test.
+        rules = dict(state_rules())
+        rules["OK"] = dataclasses.replace(rules["OK"], verified=False)
+        with mock.patch("tcpa_hours.check.state_rules", return_value=rules):
+            self._check(rules)
+
+    def _check(self, rules):
         tz = "America/Chicago"
-        self.assertFalse(state_rules()["OK"].verified)
+        self.assertFalse(rules["OK"].verified)
         r = can_call(at(tz, 2026, 11, 4, 20, 30), state="OK")
         self.assertFalse(r.allowed)
-        self.assertIn(state_rules()["OK"], r.unverified_rules)
+        self.assertIn(rules["OK"], r.unverified_rules)
         r2 = can_call(at(tz, 2026, 11, 4, 20, 30), state="OK", include_unverified=False)
         self.assertTrue(r2.allowed)
         self.assertTrue(any("skipped" in n for n in r2.notes))

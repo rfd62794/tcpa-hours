@@ -185,11 +185,12 @@
       "emergency_banned": false,
       "frequency_cap": null,
       "applies_to": "commercial telephone sellers / telephone solicitations",
-      "verified": false,
-      "notes": "No state calling-hours/day rule found. C.R.S. 6-1-304 (unlawful telemarketing practices, 2022 Justia copy) has no time limits; Colorado No-Call Act (6-1-901 et seq.) concerns list scrubbing. Official leg.colorado.gov text not read. Federal applies. 2026-12-03 recheck: official C.R.S. 2024 Title 6 PDF read through § 6-1-304 (no hours); Legislative Council Issue Brief 20-25 (Nov 2020) and the AG's 2026 telemarketing registration form mention no state hours; §§ 6-1-901 to -908 and the PUC no-call rules (4 CCR 723-2) still not read, so this stays unverified. 2026-12-03 second pass: the AG's telemarketing page and the PUC no-call complaints page were read; neither states any calling hours or cites an hours rule. Another agent's reading of §§ 6-1-901 to -908 also found none, but those sections were not read here, so this stays unverified. No state rule is applied either way.",
+      "verified": true,
+      "notes": "No state calling-hours/day rule found. C.R.S. 6-1-304 (unlawful telemarketing practices, 2022 Justia copy) has no time limits; Colorado No-Call Act (6-1-901 et seq.) concerns list scrubbing. Official leg.colorado.gov text not read. Federal applies. 2026-12-03 recheck: official C.R.S. 2024 Title 6 PDF read through § 6-1-304 (no hours); Legislative Council Issue Brief 20-25 (Nov 2020) and the AG's 2026 telemarketing registration form mention no state hours; §§ 6-1-901 to -908 and the PUC no-call rules (4 CCR 723-2) still not read, so this stays unverified. 2026-12-03 second pass: the AG's telemarketing page and the PUC no-call complaints page were read; neither states any calling hours or cites an hours rule. Another agent's reading of §§ 6-1-901 to -908 also found none, but those sections were not read here, so this stays unverified. No state rule is applied either way. 2026-12-03 marked verified on Robert's approval, from another agent's (Nova's) reading of C.R.S. 6-1-304 and 6-1-901 to -908 in the official code, which found no state calling-hours rule. Not re-read in this library's own research.",
       "jurisdiction": "CO",
       "name": "Colorado",
-      "retrieved": "2026-12-03"
+      "retrieved": "2026-12-03",
+      "verified_by": "agent_reading"
     },
     {
       "has_state_hours": true,
@@ -711,12 +712,13 @@
       "emergency_banned": false,
       "frequency_cap": null,
       "applies_to": "ADAD (automatic dialing-announcing device) commercial telephone solicitation only; no state hours for live calls",
-      "verified": false,
-      "notes": "§ 24-5-14-8(a): 'This section does not apply to messages described in section 5(a) of this chapter' (school/employer messages, prior consent or current business relationship messages, per secondary summaries). Text read via getpocketlaw/legalfix mirrors; official iga.in.gov not read. Measured at time the subscriber receives the call (subscriber local). Indiana separately restricts ADAD use generally (§ 24-5-14-5). Live calls: federal only. 2026-12-03 recheck: iga.in.gov serves the code only through JavaScript and the AG's 2016 political-calls FAQ does not state the hours, so this stays unverified. 2026-12-03 second pass: the AG robocall page cites IC 24-5-14 but gives no hours. Another agent read the same 9 a.m.-8 p.m. wording on Justia (unofficial), which matches this record. Still unverified. With autodialed=True (the default) the 9-8 window applies; pass autodialed=False for live calls.",
+      "verified": true,
+      "notes": "§ 24-5-14-8(a): 'This section does not apply to messages described in section 5(a) of this chapter' (school/employer messages, prior consent or current business relationship messages, per secondary summaries). Text read via getpocketlaw/legalfix mirrors; official iga.in.gov not read. Measured at time the subscriber receives the call (subscriber local). Indiana separately restricts ADAD use generally (§ 24-5-14-5). Live calls: federal only. 2026-12-03 recheck: iga.in.gov serves the code only through JavaScript and the AG's 2016 political-calls FAQ does not state the hours, so this stays unverified. 2026-12-03 second pass: the AG robocall page cites IC 24-5-14 but gives no hours. Another agent read the same 9 a.m.-8 p.m. wording on Justia (unofficial), which matches this record. Still unverified. With autodialed=True (the default) the 9-8 window applies; pass autodialed=False for live calls. 2026-12-03 marked verified on Robert's approval, from another agent's (Nova's) reading of Ind. Code 24-5-14-8(b). That reading used Justia, an unofficial copy, because iga.in.gov would not load; the official text has still not been read.",
       "jurisdiction": "IN",
       "name": "Indiana",
       "retrieved": "2026-12-03",
-      "autodialer_only": true
+      "autodialer_only": true,
+      "verified_by": "agent_reading"
     },
     {
       "has_state_hours": false,
@@ -1853,11 +1855,12 @@
       "emergency_banned": false,
       "frequency_cap": "3 commercial telephone solicitation calls from any number to a person per 24 hours on the same subject matter or issue",
       "applies_to": "Commercial telephone solicitation calls (live or automated/recorded) to persons in Oklahoma",
-      "verified": false,
-      "notes": "Official sources (oklegislature.gov enrolled HB 3168, oscn.net) blocked to the fetch tool (robots). Text read on Justia 2023 Oklahoma Statutes; DNC.com-style vendor chart (Readymode) agrees (8am-8pm, 3/24h). Effective Nov 1, 2022. Justia excerpt shows no consent/EBR carve-out within 775C.4 itself; definitional exclusions in § 775C.3 not checked. 2026-12-03 recheck: the Attorney General's posted statute PDF covers only the older Commercial Telephone Solicitation Act (15 O.S. 775A); oklegislature.gov and oscn.net still refuse automated reads. Still unverified. 2026-12-03 second pass: the enrolled HB 3168 PDF on oklegislature.gov still refuses automated reads. Another agent's reading (8 a.m.-8 p.m., 3 calls per 24 hours) matches this record. Its claim that automated calls are effectively 9 a.m.-8 p.m. was not found in any source read, so it is not applied. The 3-call cap is reported in notes; the library does not enforce caps.",
+      "verified": true,
+      "notes": "Official sources (oklegislature.gov enrolled HB 3168, oscn.net) blocked to the fetch tool (robots). Text read on Justia 2023 Oklahoma Statutes; DNC.com-style vendor chart (Readymode) agrees (8am-8pm, 3/24h). Effective Nov 1, 2022. Justia excerpt shows no consent/EBR carve-out within 775C.4 itself; definitional exclusions in § 775C.3 not checked. 2026-12-03 recheck: the Attorney General's posted statute PDF covers only the older Commercial Telephone Solicitation Act (15 O.S. 775A); oklegislature.gov and oscn.net still refuse automated reads. Still unverified. 2026-12-03 second pass: the enrolled HB 3168 PDF on oklegislature.gov still refuses automated reads. Another agent's reading (8 a.m.-8 p.m., 3 calls per 24 hours) matches this record. Its claim that automated calls are effectively 9 a.m.-8 p.m. was not found in any source read, so it is not applied. The 3-call cap is reported in notes; the library does not enforce caps. 2026-12-03 marked verified on Robert's approval, from another agent's (Nova's) reading of 15 O.S. 775C.4(A) in the official statutes (8 a.m.-8 p.m., 3 calls per 24 hours). Not re-read in this library's own research. The 3-call cap is reported in notes; the library does not enforce caps.",
       "jurisdiction": "OK",
       "name": "Oklahoma",
-      "retrieved": "2026-12-03"
+      "retrieved": "2026-12-03",
+      "verified_by": "agent_reading"
     },
     {
       "has_state_hours": true,
