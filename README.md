@@ -75,9 +75,10 @@ The full table, with the citation, link and retrieval date for every row, is in
 [SOURCES.md](SOURCES.md). Rule data lives in `src/tcpa_hours/data/rules/` as plain JSON, so you
 can review it or swap it.
 
-- **8 a.m. to 8 p.m.:** FL, MA, MD, OK, OR, WA, WY (FL, MD, OK and OR also cap calls at 3 per 24 hours)
+- **8 a.m. to 8 p.m.:** FL, MA, MD, OK, OR, WA, WY (FL, MD, OK and OR also cap calls at 3 per 24 hours;
+  Oklahoma autodialed/recorded calls start at 9 a.m., so 9 to 8)
 - **Later start:** CT 9 to 8, KY 10 to 9, MI 9 to 9, MN 9 to 9, NM 9 to 9, NV 9 to 8, PR 9 to 9;
-  for autodialed calls only, CA 9 to 9, IL 9 to 9, IN 9 to 8
+  for autodialed calls only, CA 9 to 9, IL 9 to 9, IN 9 to 8, OK 9 to 8
 - **Sunday or holiday limits:** AL (no Sundays or holidays, 8 to 8), LA (no Sundays or state
   holidays, 8 to 8), MS (no Sundays, 8 to 8), PA (no Sundays or holidays, 9 to 7, since
   Oct 19, 2026), RI (weekdays 9 to 6, Saturday 10 to 5, no Sundays or holidays), TX (Sunday
@@ -99,11 +100,15 @@ Friday and All Saints' Day (LA), Arbor Day (NE), Flag Day and Election Day (PA),
 ### How each rule was checked
 
 Every state rule is now marked verified, but not all the same way. CA, CT, GA, WI, AK and AR
-were read in state agency sources during this library's own research (Dec 3, 2026). CO, IN and
-OK are marked verified on another AI agent's reading, accepted by the owner: **Indiana's** came
-from an unofficial copy (Justia) because the official code site would not load, and the CO and
-OK statutes were not re-read here. SOURCES.md shows these as "Yes (agent read)". Read those three
-yourself before relying on them.
+were read in state agency sources during this library's own research (Dec 3, 2026). **Colorado**
+(official 2024 CRS Title 6 PDF: no state hours, so federal 8 a.m.-9 p.m. governs) and
+**Indiana** (official 2026 Indiana Code § 24-5-14-8: ADAD commercial solicitation 9 a.m.-8 p.m.;
+live calls federal only) were re-read in official sources on Dec 3 and agree with Nova's
+earlier reading. **Oklahoma's** 8 a.m.-8 p.m. window and 3-call cap in 15 O.S. § 775C.4 remain
+marked verified on Nova's reading (Justia 2025 text, which matches the Official Oklahoma
+Statutes on Westlaw; the OSCN page was blocked this pass). The 9 a.m.-8 p.m. ADAD intersection
+comes from official OSCN text of 15 O.S. § 755.1, read this pass. SOURCES.md shows Oklahoma as
+"Yes (agent read)". Read that row yourself before relying on it.
 
 ### Readings worth a lawyer's look
 
