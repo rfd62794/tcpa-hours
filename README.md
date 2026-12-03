@@ -17,7 +17,8 @@ r.notes          # ["Florida also caps call frequency: ..."]
 
 > **Not legal advice.** This is an engineering aid, not a compliance guarantee. Calling-hour
 > laws change, have exemptions this library does not model, and can be read differently by
-> courts and regulators. Rules marked unverified below came from unofficial copies. Have
+> courts and regulators. Some rules were checked only through another agent's reading (see
+> "How each rule was checked" below). Have
 > counsel review the rule data before you rely on it, and keep your own records.
 
 ## What it does
@@ -95,12 +96,14 @@ date. Examples beyond the federal days: Mardi Gras and Confederate Memorial Day 
 Friday and All Saints' Day (LA), Arbor Day (NE), Flag Day and Election Day (PA), Victory Day
 (RI), Pioneer Day (UT). `--list-holidays` prints any year's list.
 
-### Unverified rules
+### How each rule was checked
 
-**IN, OK** (have rules) and **CO** (no rule found) could not be checked against an official
-source, because the state sites refuse automated reads. They are applied by default. Confirm
-them before relying on them; the notes in `states.json` say what was and was not read. CA, CT,
-GA, WI, AK and AR were confirmed on Dec 3, 2026 against the state agency sources linked in SOURCES.md.
+Every state rule is now marked verified, but not all the same way. CA, CT, GA, WI, AK and AR
+were read in state agency sources during this library's own research (Dec 3, 2026). CO, IN and
+OK are marked verified on another AI agent's reading, accepted by the owner: **Indiana's** came
+from an unofficial copy (Justia) because the official code site would not load, and the CO and
+OK statutes were not re-read here. SOURCES.md shows these as "Yes (agent read)". Read those three
+yourself before relying on them.
 
 ### Readings worth a lawyer's look
 
