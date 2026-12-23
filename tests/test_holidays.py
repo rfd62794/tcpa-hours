@@ -81,6 +81,15 @@ class Lists(unittest.TestCase):
         self.assertNotIn(D(2026, 4, 3), state_holidays("UT", 2026))  # before S.B. 193 took effect
         self.assertIn(D(2026, 6, 15), state_holidays("UT", 2026))   # Fri Jun 19 -> preceding Monday
 
+    def test_utah_juneteenth_rule_changes_in_2027(self):
+        # Through 2026 a Tuesday-Friday June 19 moves back to the preceding Monday.
+        self.assertIn(D(2026, 6, 15), state_holidays("UT", 2026))
+        # From 2027 (H.B. 309) Juneteenth follows the Saturday-Friday / Sunday-Monday rule.
+        self.assertIn(D(2027, 6, 18), state_holiday_names("UT", 2027))   # Sat Jun 19 -> Fri
+        self.assertNotIn(D(2030, 6, 17), state_holidays("UT", 2030))     # Wed Jun 19: no Monday shift
+        self.assertIn(D(2030, 6, 19), state_holidays("UT", 2030))
+        self.assertIn(D(2033, 6, 20), state_holidays("UT", 2033))        # Sun Jun 19 -> Mon
+
     def test_nebraska_arbor_day(self):
         self.assertIn(D(2026, 4, 24), state_holidays("NE", 2026))
         self.assertIn(D(2027, 4, 30), state_holidays("NE", 2027))
