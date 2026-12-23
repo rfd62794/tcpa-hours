@@ -2,7 +2,6 @@
 
 Generated from `src/tcpa_hours/data/rules/*.json` by `scripts/make_sources_table.py`.
 "Verified" means the rule was read in an official source (legislature, official code, agency).
-"Yes (agent read)" means another AI agent reported reading it and the owner accepted that reading; see the row's notes in states.json.
 "No" means it came from an unofficial copy or could not be confirmed; treat those rows as leads to check.
 Not legal advice. Laws change; recheck before relying on any row.
 
@@ -45,7 +44,7 @@ Not legal advice. Laws change; recheck before relying on any row.
 | NV (Nevada) | Every day 9am-8pm | NRS 598.0918(3); see also NRS 597.814(2)(a) (autodialers) | [link](https://www.leg.state.nv.us/NRS/NRS-598.html) | Yes | 2026-11-04 |
 | NY (New York) | Every day 8am-9pm (no calls in declared emergency) | N.Y. Gen. Bus. Law § 399-z(2) (hours) and § 399-z(5-a) (state of emergency) | [link](https://www.nysenate.gov/legislation/laws/GBS/399-Z) | Yes | 2026-11-04 |
 | OH (Ohio) | None beyond federal | Ohio Rev. Code ch. 4719 (Telephone Solicitation Sales Act) - no hours provision found | [link](https://codes.ohio.gov/ohio-revised-code/chapter-4719) | Yes | 2026-11-04 |
-| OK (Oklahoma) | Every day 8am-8pm (autodialed calls 9am-8pm; frequency cap (info only)) | Okla. Stat. tit. 15, § 775C.4(A)(1)-(2) (Telephone Solicitation Act of 2022, HB 3168); 15 O.S. § 755.1(C)(2)(a) (automatic dial announcing devices) | [link](https://law.justia.com/codes/oklahoma/title-15/section-15-775c-4/) | Yes (agent read) | 2026-12-03 |
+| OK (Oklahoma) | Every day 8am-8pm (autodialed calls 9am-8pm; frequency cap (info only)) | 15 O.S. § 775C.4(A)(1)-(2) (Telephone Solicitation Act of 2022, Enrolled H.B. 3168, § 4); 15 O.S. § 755.1(C)(2)(a) (automatic dial announcing devices) | [link](https://oklegislature.gov/cf_pdf/2021-22%20ENR/hB/HB3168%20ENR.PDF) | Yes | 2026-12-23 |
 | OR (Oregon) | Every day 8am-8pm (frequency cap (info only)) | ORS 646.563(1)(b); ORS 646A.372(5) (as amended by Or. Laws 2025, ch. 580 / HB 3865, eff. Jan 1, 2026) | [link](https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2025orlaw0580.pdf) | Yes | 2026-11-04 |
 | PA (Pennsylvania) | Mon-Sat 9am-7pm; Sun no calls (no holidays) | 73 P.S. § 2245(a)(1), (a)(10) (Telemarketer Registration Act § 5, as amended by 2026 SB 992) | [link](https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0992/PN1649) | Yes | 2026-11-04 |
 | PR (Puerto Rico) | Every day 9am-9pm | P.R. Ley Núm. 210 de 28 de agosto de 2003, Art. 5(5) (Ley para la protección del consumidor contra el telemercadeo / 'No Llame') | [link](https://bvirtualogp.pr.gov/ogp/Bvirtual/leyesreferencia/PDF/2/0210-2003.pdf) | Yes | 2026-11-04 |
