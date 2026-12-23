@@ -118,7 +118,8 @@ comes from official OSCN text of 15 O.S. § 755.1, read this pass. SOURCES.md sh
   state's general legal holiday list plus the federal one. Points to check: Alabama's list comes
   from the State Personnel Department's calendar (the code section was not read); Nebraska's is
   the courts' nonjudicial-day list; Pennsylvania's Saturday-afternoon half-holiday is not treated
-  as a holiday; Utah's list changes again on Jan 1, 2027 and should be rechecked then.
+  as a holiday; Utah's Juneteenth moves to the federal-style weekend rule on Jan 1, 2027
+  (H.B. 309), and the library switches rules on that date.
 - **Louisiana's** emergency ban is not limited to the affected parishes in its text, so the
   library treats it as statewide. **New York's** ban is by county or town; pass `NY` only if
   you want the cautious statewide reading.

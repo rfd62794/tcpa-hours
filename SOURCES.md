@@ -73,4 +73,4 @@ Generated from `src/tcpa_hours/data/holidays.json`. Federal holidays are always 
 | NE (Nebraska) | Arbor Day, Day after Thanksgiving | Neb. Rev. Stat. § 25-2221 | [link](https://www.nebraskalegislature.gov/laws/statutes.php?statute=25-2221) | Yes | 2026-12-03 |
 | PA (Pennsylvania) | Good Friday, Flag Day, Election Day | Act of May 31, 1893, P.L. 188, No. 138, §§ 1-2 (Legal Holiday Law) | [link](https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1893/0/0138..PDF) | Yes | 2026-12-03 |
 | RI (Rhode Island) | Rhode Island Independence Day, Victory Day, Election Day | R.I. Gen. Laws § 25-1-1 | [link](https://webserver.rilegislature.gov/Statutes/TITLE25/25-1/25-1-1.htm) | Yes | 2026-12-03 |
-| UT (Utah) | Good Friday, Pioneer Day | Utah Code § 63G-1-301 (eff. 5/6/2026) | [link](https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1-S301_2026050620260506.pdf) | Yes | 2026-12-03 |
+| UT (Utah) | Good Friday, Pioneer Day | Utah Code § 63G-1-301, as amended by S.B. 193 (2026) and H.B. 309 (2026, eff. 1/1/2027) | [link](https://le.utah.gov/Session/2026/bills/enrolled/HB0309.pdf) | Yes | 2026-12-23 |
