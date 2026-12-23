@@ -192,12 +192,8 @@ class UnverifiedRules(unittest.TestCase):
         # Changing this list means a rule was confirmed (or lost its source): update README too.
         self.assertEqual({st for st, o in state_records().items() if not o["verified"]}, set())
 
-    def test_agent_read_rules_are_labeled(self):
-        agent = {st for st, o in state_records().items() if o.get("verified_by") == "agent_reading"}
-        # CO and IN were re-read in official sources this pass; OK's 775C.4 still
-        # rests on Nova's reading (Justia / Westlaw official; OSCN was blocked).
-        self.assertEqual(agent, {"OK"})
-        self.assertIn("Nova", state_records()["OK"]["notes"])
+    def test_no_rule_rests_on_an_agent_reading(self):
+        self.assertFalse([st for st, o in state_records().items() if o.get("verified_by")])
 
     def test_unverified_applied_by_default_and_skippable(self):
         # No bundled rule is unverified now, so mark Oklahoma's as unverified for this test.
@@ -219,7 +215,7 @@ class UnverifiedRules(unittest.TestCase):
 
 
 class FourStateHours(unittest.TestCase):
-    """Nova's Dec 3 encodings for CO, GA, IN and OK, checked against the statutes."""
+    """CO, GA, IN and OK encodings, checked against the statutes."""
 
     def test_colorado_follows_federal(self):
         tz = "America/Denver"

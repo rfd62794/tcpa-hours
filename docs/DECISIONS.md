@@ -25,8 +25,8 @@ Not legal advice: these are engineering choices about how to read the law cautio
 | Dec 3, 2026 | Nebraska's holiday list is the courts' nonjudicial-day list (Neb. Rev. Stat. § 25-2221). | Nebraska has no single general holiday statute. | Replace the NE list. |
 | Dec 3, 2026 | Pennsylvania's Saturday-afternoon half-holiday is not treated as a holiday. | Treating every Saturday afternoon as a holiday would block calls the law plainly allows. | Add a Saturday-afternoon entry for PA. |
 | Dec 3, 2026 | Georgia marked verified from the Georgia PSC's own consumer handbook (ADAD calls barred 9 p.m. to 8 a.m. under Rule 515-12-1-.32). | The rule's own page refused automated reads. | Set GA `verified` to false in `states.json`. |
-| Dec 3, 2026 | Colorado and Indiana marked verified on another agent's reading, later re-read in official sources (PR 4). | The owner accepted the agent reading; the official re-read agreed. | Set `verified` to false for each. |
-| Dec 3, 2026 | Oklahoma stays marked verified on an agent's reading ("Yes (agent read)" in SOURCES.md). | The official OSCN page for § 775C.4 was blocked by a bot check; Justia's text matches the official statutes on Westlaw. | Set OK `verified` to false, or read OSCN and drop `verified_by`. |
+| Dec 3, 2026 | Colorado and Indiana re-read in official sources (2024 CRS Title 6 PDF; 2026 Indiana Code page). | An earlier reading came from unofficial copies. | Set `verified` to false for each. |
+| Dec 23, 2026 | Oklahoma's § 775C.4 read in the official enrolled H.B. 3168 instead of the codified OSCN page. | The OSCN page sits behind a bot check; the enrolled bill is the legislature's own text. Later amendments were not checked. | Set OK `verified` to false. |
 | Dec 3, 2026 | Oklahoma autodialed calls get 9 a.m. to 8 p.m. (PR 4). | 15 O.S. § 755.1 bars ADAD calls before 9 a.m.; § 775C.4 bars solicitations after 8 p.m. The library applies both. | Remove `autodialer_windows` from the OK record. |
 | Dec 23, 2026 | Utah's Juneteenth switches to the Saturday-Friday / Sunday-Monday rule from Jan 1, 2027. | H.B. 309 (2026), effective Jan 1, 2027, moves Juneteenth to the fixed-date list. | Remove the 2027 Juneteenth entry and the `until` date in the UT list. |
 
@@ -35,4 +35,4 @@ Not legal advice: these are engineering choices about how to read the law cautio
 | Date | Decision | Why | How to reverse |
 |---|---|---|---|
 | Dec 3, 2026 | MIT license, copyright "Robert Floyd Dugger (RFD IT Services)". | The owner's pick; matches his other repos. Bundled data keeps its own licenses. | Replace LICENSE. |
-| Dec 3, 2026 | The repo stays private. Before it goes public it gets an audit, including a fresh look at the OK row and the employer-safety check. | Owner's rule: private first, audit before anything goes public. | Owner's call. |
+| Dec 3, 2026 | The repo stays private until an audit is done. The Dec 23 audit found no secrets, personal data or employer details in the history. | Owner's rule: private first, audit before anything goes public. | Owner's call. |

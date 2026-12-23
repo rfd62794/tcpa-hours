@@ -17,8 +17,7 @@ r.notes          # ["Florida also caps call frequency: ..."]
 
 > **Not legal advice.** This is an engineering aid, not a compliance guarantee. Calling-hour
 > laws change, have exemptions this library does not model, and can be read differently by
-> courts and regulators. Some rules were checked only through another agent's reading (see
-> "How each rule was checked" below). Have
+> courts and regulators. Have
 > counsel review the rule data before you rely on it, and keep your own records.
 
 ## What it does
@@ -99,16 +98,12 @@ Friday and All Saints' Day (LA), Arbor Day (NE), Flag Day and Election Day (PA),
 
 ### How each rule was checked
 
-Every state rule is now marked verified, but not all the same way. CA, CT, GA, WI, AK and AR
-were read in state agency sources during this library's own research (Dec 3, 2026). **Colorado**
-(official 2024 CRS Title 6 PDF: no state hours, so federal 8 a.m.-9 p.m. governs) and
-**Indiana** (official 2026 Indiana Code § 24-5-14-8: ADAD commercial solicitation 9 a.m.-8 p.m.;
-live calls federal only) were re-read in official sources on Dec 3 and agree with Nova's
-earlier reading. **Oklahoma's** 8 a.m.-8 p.m. window and 3-call cap in 15 O.S. § 775C.4 remain
-marked verified on Nova's reading (Justia 2025 text, which matches the Official Oklahoma
-Statutes on Westlaw; the OSCN page was blocked this pass). The 9 a.m.-8 p.m. ADAD intersection
-comes from official OSCN text of 15 O.S. § 755.1, read this pass. SOURCES.md shows Oklahoma as
-"Yes (agent read)". Read that row yourself before relying on it.
+Every state rule was read in an official or agency source, linked per row in SOURCES.md.
+Two rows lean partly on unofficial copies of the official text: **Georgia's** statute and PSC
+rule (read on Justia and Cornell LII; the PSC's own consumer handbook states the same hours)
+and **Oklahoma's** § 755.1 autodialer start time (read on OSCN) combined with § 775C.4 (read in
+the enrolled bill, since the codified OSCN page sits behind a bot check). Statutes change, so
+recheck any row before you rely on it.
 
 ### Readings worth a lawyer's look
 

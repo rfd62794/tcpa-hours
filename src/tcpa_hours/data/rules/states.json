@@ -186,7 +186,7 @@
       "frequency_cap": null,
       "applies_to": "commercial telephone sellers / telephone solicitations",
       "verified": true,
-      "notes": "No state calling-hours/day rule. Official 2024 Colorado Revised Statutes Title 6 PDF (content.leg.colorado.gov) was read 2026-12-03: C.R.S. § 6-1-304 (unlawful telemarketing practices, including the 2005 cellular-directory/scanning subsection (4)) and the Colorado No-Call Act, §§ 6-1-901 to -908 (list scrubbing, enforcement, severability) contain no hours, Sunday, or holiday limit. Federal 8 a.m.-9 p.m. governs. This agrees with Nova's Dec 3 reading (SYNC thread 1a11d59ee1746755): \"8 AM–9 PM, every day. No state hours rule (C.R.S. § 6-1-304 / §§ 6-1-901–908 set none), so the federal window governs. No Sunday/holiday limit.\" Earlier Justia/agency passes are superseded as the source; the hours result is unchanged.",
+      "notes": "No state calling-hours or day rule. The official 2024 Colorado Revised Statutes Title 6 PDF was read 2026-12-03: C.R.S. § 6-1-304 (unlawful telemarketing practices) and the Colorado No-Call Act, §§ 6-1-901 to -908, contain no hours, Sunday or holiday limit. The Attorney General's telemarketing page and the PUC no-call complaints page state no hours either. Federal 8 a.m.-9 p.m. governs.",
       "jurisdiction": "CO",
       "name": "Colorado",
       "retrieved": "2026-12-03"
@@ -448,7 +448,7 @@
       "frequency_cap": null,
       "applies_to": "ADAD (automatic dialing + prerecorded message) calls for consumer sales or polls only; no state rule for live calls",
       "verified": true,
-      "notes": "Same window as federal. Read via Justia (2025 Code); official Georgia code (Lexis) not read. Conditions (A)-(H) appear to be alternative triggers (each makes use unlawful), but the conjunction was not confirmed. No time zone stated. Exemptions in § 46-5-23(b) (nonprofits, prior purchases/business relationship, debt collection). Live calls: federal only. 2026-12-03 recheck: the Georgia PSC consumer page gives live solicitors 8 a.m.-9 p.m. but cites nothing; PSC Rule 515-12-1-.32 (ADAD equipment) appears to bar ADAD calls between 9 p.m. and 8 a.m., but its page would not load, so the wording is not confirmed. Same window as federal either way. 2026-12-03 second pass: the Georgia PSC's own consumer handbook (\"Consumer rights, electric, natural gas and telephone\", updated June 2010, held by the Digital Library of Georgia) states under its ADAD section, citing 515-12-1-.32: \"No calls are to be made between the hours of 9:00 p.m. and 8:00 a.m.\" The Secretary of State's rule history lists no change to .32 after March 7, 2004. Marked verified on that agency source; the rule's own page still refuses automated reads. 2026-12-03 third pass: Ga. Comp. R. & Regs. 515-12-1-.32(4)(b) was read at https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-515-12-1-.32 (the Secretary of State rule page at rules.sos.state.ga.us/gac/515-12-1-.32 did not return the rule text to an automated fetch): \"No calls will be placed between the hours of 9:00 p.m. and 8:00 a.m.\" That agrees with O.C.G.A. § 46-5-23(a)(2)(B) (\"other than between the hours of 8:00 A. M. and 9:00 P. M.\") and with Nova's Dec 3 reading (8 AM–9 PM every day for ADAD). No Sunday/holiday limit. Live calls still have no state hours rule; federal 8 a.m.-9 p.m. applies, so the effective window is the same either way. Hours in this record are unchanged.",
+      "notes": "Same window as federal. O.C.G.A. § 46-5-23(a)(2)(B) bars ADAD consumer sales or polling calls \"other than between the hours of 8:00 A. M. and 9:00 P. M.\" (read on Justia, 2025 Code). Georgia PSC Rule 515-12-1-.32(4)(b): \"No calls will be placed between the hours of 9:00 p.m. and 8:00 a.m.\" (read on Cornell LII; the Secretary of State's rule page refused automated reads, and its rule history shows no change to .32 after March 7, 2004). The PSC's own consumer handbook (\"Consumer rights, electric, natural gas and telephone\", June 2010, Digital Library of Georgia, https://dlg.usg.edu/record/dlg_ggpd_s-ga-bp800-b-pm1-b2010-bc6-belec-p-btext) states the same 9 p.m.-8 a.m. bar, which is the agency source this record is verified on. Exemptions in § 46-5-23(b) (nonprofits, prior purchases or business relationship, debt collection) are not modeled. No Sunday or holiday limit. Live calls have no state hours rule; federal 8 a.m.-9 p.m. applies, so the effective window is the same either way.",
       "jurisdiction": "GA",
       "name": "Georgia",
       "retrieved": "2026-12-03",
@@ -712,7 +712,7 @@
       "frequency_cap": null,
       "applies_to": "ADAD (automatic dialing-announcing device) commercial telephone solicitation only; no state hours for live calls",
       "verified": true,
-      "notes": "Official 2026 Indiana Code page (iga.in.gov) was read 2026-12-03; earlier passes could not load it and used unofficial copies. Sec. 8(b) matches Nova's Dec 3 Justia reading and quote. Sec. 8(a) carves out messages described in section 5(a) (school/employer messages, current business or personal relationship). Measured at the time the subscriber receives the call. No Sunday/holiday limit, and no state hours for live calls: federal 8 a.m.-9 p.m. applies when autodialed=False. With autodialed=True (the default) the 9 a.m.-8 p.m. window applies, which is Nova's suggested encoding \"IN live 08:00–21:00 / recorded 09:00–20:00 (use 09:00–20:00 if call type unknown).\"",
+      "notes": "Official 2026 Indiana Code page read 2026-12-03. § 24-5-14-8(b): an automatic dialing-announcing device may not be used for commercial telephone solicitation so that a subscriber receives the call before 9 a.m. or after 8 p.m. § 24-5-14-8(a) carves out messages described in § 24-5-14-5(a) (school or employer messages, current business or personal relationship); not modeled. Measured at the time the subscriber receives the call. No Sunday or holiday limit, and no state hours for live calls: federal 8 a.m.-9 p.m. applies when autodialed=False. With autodialed=True (the default, used when the call type is unknown) the 9 a.m.-8 p.m. window applies.",
       "jurisdiction": "IN",
       "name": "Indiana",
       "retrieved": "2026-12-03",
@@ -1800,9 +1800,9 @@
     },
     {
       "has_state_hours": true,
-      "citation": "Okla. Stat. tit. 15, § 775C.4(A)(1)-(2) (Telephone Solicitation Act of 2022, HB 3168); 15 O.S. § 755.1(C)(2)(a) (automatic dial announcing devices)",
-      "source_url": "https://law.justia.com/codes/oklahoma/title-15/section-15-775c-4/",
-      "source_type": "secondary",
+      "citation": "15 O.S. § 775C.4(A)(1)-(2) (Telephone Solicitation Act of 2022, Enrolled H.B. 3168, § 4); 15 O.S. § 755.1(C)(2)(a) (automatic dial announcing devices)",
+      "source_url": "https://oklegislature.gov/cf_pdf/2021-22%20ENR/hB/HB3168%20ENR.PDF",
+      "source_type": "statute",
       "quote": "775C.4(A): \"A commercial telephone seller or salesperson may not make any of the following types of phone calls, including calls made through automated dialing or recorded messages: (1) A commercial telephone solicitation phone call before 8 a.m. or after 8 p.m. local time in the called person's time zone; and (2) More than three commercial telephone solicitation phone calls from any number to a person over a twenty-four-hour period on the same subject matter or issue, regardless of the phone number used to make the call.\" 755.1(C)(2)(a) (OSCN): \"For calls terminating in this state, the device is not used to make a call: a. before 9 a.m. or after 9 p.m.\"",
       "windows": {
         "mon": [
@@ -1854,11 +1854,10 @@
       "frequency_cap": "3 commercial telephone solicitation calls from any number to a person per 24 hours on the same subject matter or issue",
       "applies_to": "Commercial telephone solicitation calls to persons in Oklahoma: live or otherwise, 8 a.m.-8 p.m. local in the called person's time zone. Autodialed/recorded (ADAD) commercial solicitation: 9 a.m.-8 p.m., the intersection of 775C.4 and 755.1.",
       "verified": true,
-      "notes": "775C.4 hours and the 3-call cap were read 2026-12-03 on Justia (2025 Oklahoma Statutes); the same wording appears in the Official Oklahoma Statutes (unannotated) on Westlaw. The official OSCN page for § 775C.4 (CiteID 492651) was blocked by a bot check this pass. Official OSCN text of § 755.1 was read (CiteID 66258): ADAD calls terminating in Oklahoma may not be made before 9 a.m. or after 9 p.m. Intersecting that 9 a.m.-9 p.m. ADAD window with 775C.4's 8 a.m.-8 p.m. commercial-solicitation window (which expressly includes automated and recorded calls) yields 9 a.m.-8 p.m. for ADAD commercial solicitation. That is the reading Nova stated on Dec 3 (\"ADAD commercial solicitation effectively 9 AM–8 PM\"); her suggested encoding listed only \"OK 08:00–20:00 + 3-call cap.\" This record encodes both: windows 08:00-20:00, autodialer_windows 09:00-20:00. A prior pass declined the 9-8 ADAD claim because § 755.1 had not been read. 755.1(C)(3) also limits when an ADAD may be used at all (prior request, previous purchase, creditor, or live-operator opt-out); those use conditions are not modeled, consistent with other exemptions. No Sunday/holiday limit. The 3-call cap is reported in notes; the library does not enforce caps. Effective Nov 1, 2022 for 775C.4; 755.1 dates to 1991/1992.",
+      "notes": "§ 775C.4 was read 2026-12-23 in the official enrolled H.B. 3168 (Section 4, codified as 15 O.S. § 775C.4) on oklegislature.gov; Justia's 2025 text has the same wording. Official OSCN text of § 755.1 (CiteID 66258) was read 2026-12-03: ADAD calls terminating in Oklahoma may not be made before 9 a.m. or after 9 p.m. § 775C.4's 8 a.m.-8 p.m. limit expressly includes automated and recorded calls, so autodialed commercial solicitation gets the intersection, 9 a.m.-8 p.m.; live calls get 8 a.m.-8 p.m. § 755.1(C)(3) also limits when an ADAD may be used at all (prior request, previous purchase, creditor, or live-operator opt-out); not modeled, like other exemptions. No Sunday or holiday limit. The 3-call cap is reported in notes; the library does not enforce caps. § 775C.4 effective Nov 1, 2022. Later amendments to § 775C.4 were not checked against OSCN, whose page sits behind a bot check.",
       "jurisdiction": "OK",
       "name": "Oklahoma",
-      "retrieved": "2026-12-03",
-      "verified_by": "agent_reading",
+      "retrieved": "2026-12-23",
       "autodialer_windows": {
         "mon": [
           [

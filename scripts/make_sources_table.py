@@ -68,7 +68,6 @@ lines = [
     "",
     "Generated from `src/tcpa_hours/data/rules/*.json` by `scripts/make_sources_table.py`.",
     "\"Verified\" means the rule was read in an official source (legislature, official code, agency).",
-    "\"Yes (agent read)\" means another AI agent reported reading it and the owner accepted that reading; see the row's notes in states.json.",
     "\"No\" means it came from an unofficial copy or could not be confirmed; treat those rows as leads to check.",
     "Not legal advice. Laws change; recheck before relying on any row.",
     "",
