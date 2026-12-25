@@ -80,7 +80,7 @@ can review it or swap it.
   for autodialed calls only, CA 9 to 9, IL 9 to 9, IN 9 to 8, OK 9 to 8
 - **Sunday or holiday limits:** AL (no Sundays or holidays, 8 to 8), LA (no Sundays or state
   holidays, 8 to 8), MS (no Sundays, 8 to 8), PA (no Sundays or holidays, 9 to 7, since
-  Oct 19, 2026), RI (weekdays 9 to 6, Saturday 10 to 5, no Sundays or holidays), TX (Sunday
+  Oct 2026; sources differ on Oct 18 vs Oct 19, see below), RI (weekdays 9 to 6, Saturday 10 to 5, no Sundays or holidays), TX (Sunday
   noon to 9, other days 9 to 9), UT (no Sundays or holidays); for autodialed calls only,
   NE (Sundays and holidays 1 to 9), SD (weekdays only, 9 to 9), ME (weekdays 9 to 5)
 - **Emergency bans:** LA, NY
@@ -119,8 +119,12 @@ recheck any row before you rely on it.
   library treats it as statewide. **New York's** ban is by county or town; pass `NY` only if
   you want the cautious statewide reading.
 - **Michigan's** 9 a.m. rule sits in a statute about harassing calls; it is applied anyway.
-- **Pennsylvania** changed on Oct 19, 2026. The library always applies the current rule,
-  including to dates before that.
+- **Pennsylvania** is recorded as changing on Oct 18, 2026. Sources differ between
+  October 18 and October 19, 2026: Act 47 of 2026 was approved July 20, 2026 and takes
+  effect "in 90 days", which counts to Sunday, October 18, but 1 Pa.C.S. § 1908 omits a
+  last day that falls on a Saturday or Sunday, and some sources give Monday, October 19.
+  The earlier date was chosen as the cautious one. The library always applies the current
+  rule, including to dates before that.
 - **Exemptions** (prior express consent, existing business relationship, nonprofits, debt
   collection) are not modeled. The library assumes every call is a covered solicitation.
 
