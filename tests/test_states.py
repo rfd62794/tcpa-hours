@@ -267,10 +267,6 @@ class TimezoneOnly(unittest.TestCase):
         self.assertIn("FL", {c.state for c in r.candidates})
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class PennsylvaniaEffectiveDate(unittest.TestCase):
     """Act 47 of 2026 was approved July 20, 2026 and takes effect in 90 days."""
 
@@ -287,3 +283,7 @@ class PennsylvaniaEffectiveDate(unittest.TestCase):
         pa = [row for row in rows if row.get("jurisdiction") == "PA"]
         self.assertEqual(len(pa), 1)
         self.assertEqual(pa[0]["effective"], "2026-10-18")
+
+
+if __name__ == "__main__":
+    unittest.main()
