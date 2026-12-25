@@ -2015,11 +2015,11 @@
       "frequency_cap": null,
       "applies_to": "Telephone solicitations (calls and messages/texts) to PA consumers",
       "verified": true,
-      "notes": "BIG CHANGE: SB 992 (PN 1649, Act 47 of 2026) signed July 20, 2026; 'shall take effect in 90 days' = ~Oct 18, 2026, so in force now. Old rule was 8am-9pm with a holiday ban and no Sunday ban. 'Telephone solicitation' excludes calls with prior express written consent, established business relationship within past 12 months, existing debt/contract calls, certain tax-exempt orgs and political calls - so the hours rule does not reach those. Older secondary sources (Trellus said 9-7 and no Sundays; Readymode said 8-9 with holiday ban) are partly outdated. Time zone not stated; assume called party's. Spot-checked 2026-11-04 by the maintainer: Sunday ban, 9am-7pm and holiday ban read in bill text PN 1649 (palegis.us); enactment July 20, 2026 and effective date Oct 19, 2026 per consumerfinancialserviceslawmonitor.com (Sept 2026). Enrolled Act text not read directly.",
+      "notes": "BIG CHANGE: SB 992 (PN 1649, Act 47 of 2026) signed July 20, 2026; 'shall take effect in 90 days' = Oct 18, 2026, so in force now. Old rule was 8am-9pm with a holiday ban and no Sunday ban. 'Telephone solicitation' excludes calls with prior express written consent, established business relationship within past 12 months, existing debt/contract calls, certain tax-exempt orgs and political calls - so the hours rule does not reach those. Older secondary sources (Trellus said 9-7 and no Sundays; Readymode said 8-9 with holiday ban) are partly outdated. Time zone not stated; assume called party's. Spot-checked 2026-11-04 by the maintainer: Sunday ban, 9am-7pm and holiday ban read in bill text PN 1649 (palegis.us); enactment July 20, 2026. A secondary source (consumerfinancialserviceslawmonitor.com, Sept 2026) gave Oct 19, 2026, but the enrolled Act of Jul. 20, 2026, P.L. 532, No. 47 (palegis.us) says 'APPROVED--The 20th day of July, A.D. 2026' and 'This act shall take effect in 90 days'; counting 90 days from July 20 under 1 Pa.C.S. section 1908 (exclude the first day, include the last) gives October 18, 2026.",
       "jurisdiction": "PA",
       "name": "Pennsylvania",
       "retrieved": "2026-11-04",
-      "effective": "2026-10-19"
+      "effective": "2026-10-18"
     },
     {
       "has_state_hours": true,

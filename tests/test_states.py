@@ -269,3 +269,21 @@ class TimezoneOnly(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PennsylvaniaEffectiveDate(unittest.TestCase):
+    """Act 47 of 2026 was approved July 20, 2026 and takes effect in 90 days."""
+
+    def test_pa_effective_date_is_october_18(self):
+        import json
+        from pathlib import Path
+        import tcpa_hours
+
+        data = Path(tcpa_hours.__file__).parent / "data" / "rules" / "states.json"
+        raw = json.loads(data.read_text(encoding="utf-8"))
+        rows = raw if isinstance(raw, list) else raw.get("states", raw)
+        if isinstance(rows, dict):
+            rows = list(rows.values())
+        pa = [row for row in rows if row.get("jurisdiction") == "PA"]
+        self.assertEqual(len(pa), 1)
+        self.assertEqual(pa[0]["effective"], "2026-10-18")
