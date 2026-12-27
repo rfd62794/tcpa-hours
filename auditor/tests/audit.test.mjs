@@ -126,6 +126,21 @@ test('a state column that agrees with the ZIP or area code does not add the stat
   assert.ok(!/could also be/.test(r.findings.find((f) => f.row === miami.row).message));
 });
 
+test('holiday: a day that is a holiday only in some parishes is possible (Mardi Gras in Louisiana)', () => {
+  const row = DATA.holidays.states.LA.dates.find((r) => r[2] === 1 && r[0].startsWith('2026-'));
+  assert.ok(row, 'the holiday data has a parish-only day in 2026');
+  const c = call(Date.parse(row[0] + 'T18:00:00Z'), '5045550101'); // midday Central
+  const r = audit([c]);
+  const f = r.findings.filter((x) => x.category === 'holiday');
+  assert.equal(f.length, 1);
+  assert.equal(f[0].tier, 'possible');
+  assert.equal(f[0].state, 'LA');
+  assert.match(f[0].message, /only in some counties or parishes/);
+  assert.equal(f[0].dollars, null);
+  // with local holidays switched off the day is not a holiday at all
+  assert.equal(audit([c], { localHolidays: false }).findings.filter((x) => x.category === 'holiday').length, 0);
+});
+
 test('inbound calls are never flagged; calls with no location are counted, not checked for hours', () => {
   const inbound = call('2026-06-02T05:30:00Z', '3055550105', { direction: 'in' }); // 1:30 a.m.
   const tollFree = call('2026-06-02T05:30:00Z', '8005550106');

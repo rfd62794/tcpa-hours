@@ -80,6 +80,13 @@ export function createAudit(deps) {
     return out.length === cands.length ? cands : out;
   }
 
+  // Holidays that are a legal holiday only in some counties or parishes of the state
+  // (third field of a date row in the generated holiday data is 1): 'ST|YYYY-MM-DD'.
+  const localOnlyDays = new Set();
+  for (const [st, rec] of Object.entries((data.holidays && data.holidays.states) || {})) {
+    for (const row of rec.dates || []) if (row[2] === 1) localOnlyDays.add(`${st}|${row[0]}`);
+  }
+
   /** Is the hours rule of a jurisdiction confirmed in an official source? */
   function hoursRuleVerified(v) {
     if (typeof v.verified === 'boolean') return v.verified;
@@ -95,7 +102,9 @@ export function createAudit(deps) {
    *
    * A candidate "holds" a category when it has a violation of that kind that does not
    * rest on an assumption. A violation rests on an assumption when its rule covers
-   * autodialed calls only and the dial mode is unknown. Tier likely: every candidate
+   * autodialed calls only and the dial mode is unknown, or when it is a holiday violation
+   * on a day that is a holiday only in some counties or parishes of the state (the file
+   * cannot show which one the number is in). Tier likely: every candidate
    * holds. Otherwise possible. The finding cites the most specific rule violated: one
    * that holds before one that rests on an assumption, a state rule before the federal
    * rule, then the first candidate.
@@ -121,13 +130,15 @@ export function createAudit(deps) {
         for (const v of pc.violations) {
           if (v.kind !== kind) continue;
           candTouched = true;
-          const holds = !(v.autodialerOnly && mode === 'unknown');
+          const localOnly = kind === 'holiday' && localOnlyDays.has(`${v.jurisdiction}|${String(v.localTime || '').slice(0, 10)}`);
+          const dialAssumed = v.autodialerOnly && mode === 'unknown';
+          const holds = !dialAssumed && !localOnly;
           if (holds) candHolds = true;
           if (holds && v.jurisdiction === 'US') candFederal = true;
           const score = (holds ? 2 : 0) + (v.jurisdiction !== 'US' ? 1 : 0);
           if (score > bestScore) {
             bestScore = score;
-            best = { v, candidate: pc.candidate, holds };
+            best = { v, candidate: pc.candidate, holds, localOnly, dialAssumed };
           }
         }
         if (candHolds) holding += 1;
@@ -155,7 +166,10 @@ export function createAudit(deps) {
       if (v.fixedZone) {
         message += ` The rule names a fixed time zone (${v.fixedZone}), where the clock read ${String(v.localTime || '').slice(11) || 'a barred time'}.`;
       }
-      if (!best.holds) {
+      if (best.localOnly) {
+        message += ' This day is a legal holiday only in some counties or parishes of the state, and the file cannot show which one the number is in.';
+      }
+      if (best.dialAssumed) {
         message += ' This rule covers autodialed calls only and the file does not say how the call was dialed.';
       }
       if (clear.length > 0) {
