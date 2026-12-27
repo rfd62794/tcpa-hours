@@ -1,0 +1,59 @@
+{
+  "retrieved": "2026-12-26",
+  "lawyer_reviewed": false,
+  "notes": "Non-hours rules used by the call-log auditor. DRAFT values written from memory on 2026-12-26 and NOT yet read in an official source: every entry is verified=false until an agent reads the cited text and fills in the quote. Not legal advice.",
+  "dnc": {
+    "national": {
+      "grace_days": 31,
+      "citation": "47 CFR 64.1200(c)(2), (c)(2)(i)(D); 16 CFR 310.4(b)(1)(iii)(B), 310.4(b)(3)(iv)",
+      "source_url": "https://www.ecfr.gov/current/title-47/section-64.1200",
+      "quote": "",
+      "verified": false,
+      "notes": "Safe harbor requires using a version of the national registry obtained no more than 31 days before the call."
+    },
+    "internal": {
+      "business_days": 10,
+      "citation": "47 CFR 64.1200(d)(3)",
+      "source_url": "https://www.ecfr.gov/current/title-47/section-64.1200",
+      "quote": "",
+      "verified": false,
+      "notes": "Company-specific do-not-call requests must be honored within a reasonable time, not to exceed 10 business days (30 days before the 2024 amendment took effect)."
+    }
+  },
+  "revocation": {
+    "business_days": 10,
+    "citation": "47 CFR 64.1200(a)(10)",
+    "source_url": "https://www.ecfr.gov/current/title-47/section-64.1200",
+    "quote": "",
+    "verified": false,
+    "effective": "2026-11-25",
+    "notes": "Revocation of consent must be honored within a reasonable time not to exceed 10 business days. Amended by FR Doc. 2026-21821 (published 2026-10-26, effective 2026-11-25); amendatory text not yet read."
+  },
+  "abandonment": {
+    "limit": 0.03,
+    "period_days": 30,
+    "citation": "47 CFR 64.1200(a)(7); 16 CFR 310.4(b)(1)(iv), 310.4(b)(4)(i)",
+    "source_url": "https://www.ecfr.gov/current/title-47/section-64.1200",
+    "quote": "",
+    "verified": false,
+    "notes": "No more than 3 percent of telemarketing calls answered live by a person may be abandoned, measured over a 30-day period for a single calling campaign."
+  },
+  "damages": {
+    "per_call_low": 500,
+    "per_call_high": 1500,
+    "repeat_calls_required": 2,
+    "repeat_window_months": 12,
+    "citation": "47 U.S.C. 227(b)(3), 227(c)(5)",
+    "source_url": "https://www.govinfo.gov/app/details/USCODE-2023-title47/USCODE-2023-title47-chap5-subchapII-partI-sec227",
+    "quote": "",
+    "verified": false,
+    "notes": "$500 per violation, up to three times that if willful or knowing. Section 227(c)(5) reaches a person who received more than one call within any 12-month period in violation of the rules."
+  },
+  "attempt_caps": {
+    "FL": {"max_calls": 3, "window_hours": 24, "autodialed_only": false, "counts": "attempts", "citation": "Fla. Stat. § 501.616(6)(b)", "source_url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html", "verified": false},
+    "MD": {"max_calls": 3, "window_hours": 24, "autodialed_only": false, "counts": "attempts", "citation": "Md. Code, Com. Law § 14-4603", "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=14-4603", "verified": false},
+    "OK": {"max_calls": 3, "window_hours": 24, "autodialed_only": false, "counts": "attempts", "citation": "15 O.S. § 775C.4", "source_url": "https://oklegislature.gov/", "verified": false},
+    "OR": {"max_calls": 3, "window_hours": 24, "autodialed_only": false, "counts": "attempts", "citation": "ORS 646.563; ORS 646A.372(5)(a)", "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors646.html", "verified": false},
+    "ME": {"max_calls": 1, "window_hours": 8, "autodialed_only": true, "counts": "completed", "citation": "10 M.R.S. § 1498", "source_url": "https://www.mainelegislature.org/legis/statutes/10/title10sec1498.html", "verified": false}
+  }
+}
