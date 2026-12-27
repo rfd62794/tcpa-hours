@@ -1,0 +1,10 @@
+
+/* Owner notes, only in the preview build. */
+.owner { margin-block: 16px 0; }
+.owner details { border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 10px 16px; }
+.owner summary { cursor: pointer; }
+.owner h2 { font: 600 1rem var(--font-head); margin: 14px 0 4px; }
+.owner ul, .owner ol { margin: 0; padding-left: 20px; }
+.owner li { margin-bottom: 6px; }
+.owner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+@media (max-width: 700px) { .owner-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -1,0 +1,350 @@
+{
+  "retrieved": "2026-12-27",
+  "lawyer_reviewed": false,
+  "notes": "Non-hours rules used by the call-log auditor. Every entry marked verified=true was read on 2026-12-27 in the official source named in its source_url (eCFR text as of 2026-12-18 for 47 CFR 64.1200, as of 2026-12-01 for 16 CFR 310.4; U.S. Code 2024 edition on govinfo; state legislature sites). Quotes are exact words of the source. 'verified' means the operative words were read, not that a lawyer agrees with the reading: see each entry's notes, and damages.category_map for where a private dollar figure is contested. No entry has been reviewed by a lawyer. Not legal advice.",
+  "dnc": {
+    "national": {
+      "grace_days": 31,
+      "citation": "47 CFR 64.1200(c)(2), (c)(2)(i)(D); 16 CFR 310.4(b)(1)(iii)(B), 310.4(b)(3)(iv)",
+      "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-47.xml?part=64&section=64.1200",
+      "source_url_human": "https://www.ecfr.gov/current/title-47/section-64.1200",
+      "quote": "(c) No person or entity shall initiate any telephone solicitation to: ... (2) A residential telephone subscriber who has registered his or her telephone number on the national do-not-call registry of persons who do not wish to receive telephone solicitations that is maintained by the Federal Government. Such do-not-call registrations must be honored indefinitely, or until the registration is cancelled by the consumer or the telephone number is removed by the database administrator. Any person or entity making telephone solicitations (or on whose behalf telephone solicitations are made) will not be liable for violating this requirement if: (i) It can demonstrate that the violation is the result of error and that as part of its routine business practice, it meets the following standards: ... (D) Accessing the national do-not-call database. It uses a process to prevent telephone solicitations to any telephone number on any list established pursuant to the do-not-call rules, employing a version of the national do-not-call registry obtained from the administrator of the registry no more than 31 days prior to the date any call is made, and maintains records documenting this process.",
+      "ftc_quote": "16 CFR 310.4(b)(1)(iii): \"Initiating any outbound telephone call to a person when: ... (B) That person's telephone number is on the “do-not-call” registry, maintained by the Commission, of persons who do not wish to receive outbound telephone calls to induce the purchase of goods or services unless the seller or telemarketer: (1) Can demonstrate that the seller has obtained the express agreement, in writing, of such person to place calls to that person. ... (2) Can demonstrate that the seller has an established business relationship with such person, and that person has not stated that he or she does not wish to receive outbound telephone calls under paragraph (b)(1)(iii)(A) of this section\". 16 CFR 310.4(b)(3)(iv): \"The seller or a telemarketer uses a process to prevent telemarketing to any telephone number on any list established pursuant to § 310.4(b)(3)(iii) or 310.4(b)(1)(iii)(B), employing a version of the “do-not-call” registry obtained from the Commission no more than thirty-one (31) days prior to the date any call is made, and maintains records documenting this process;\"",
+      "ftc_source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-16.xml?part=310&section=310.4",
+      "applies_to": "Telephone solicitations to residential subscribers (and wireless numbers, per 64.1200(e)) whose number is on the national registry. 'Telephone solicitation' excludes calls with the person's prior express invitation or permission, calls to a person with whom the caller has an established business relationship, and calls by or on behalf of a tax-exempt nonprofit (64.1200(f)(15)).",
+      "retrieved": "2026-12-27",
+      "verified": true,
+      "notes": "The 31 days is NOT a grace period after a consumer registers. The prohibition itself has no grace period; 31 days is one element of a multi-part safe harbor (error + written procedures + training + internal list + registry version obtained no more than 31 days before the call + records), and is measured from the date the caller obtained its registry version, which a call log does not show. Practical consequence usually drawn from it: a number registered fewer than 31 days before the call may not yet be on a compliant caller's list, so the tool should treat calls within 31 days of a registration date as 'possible' at most, and should describe the 31 days as a safe-harbor element. Written permission ((c)(2)(ii)) and personal relationship ((c)(2)(iii)) are separate defences not visible in a log. FTC rule adds an established-business-relationship exception in the prohibition itself; under the FCC rule the EBR exclusion sits in the definition of 'telephone solicitation'."
+    },
+    "internal": {
+      "business_days": 10,
+      "previous_days": 30,
+      "effective": "2025-04-11",
+      "citation": "47 CFR 64.1200(d)(3); 16 CFR 310.4(b)(1)(iii)(A)",
+      "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-47.xml?part=64&section=64.1200",
+      "source_url_human": "https://www.ecfr.gov/current/title-47/section-64.1200",
+      "quote": "Persons or entities making such calls (or on whose behalf such calls are made) must honor a residential subscriber's do-not-call request within a reasonable time from the date such request is made. This period may not exceed ten (10) business days from the receipt of such request.",
+      "ftc_quote": "16 CFR 310.4(b)(1)(iii)(A): \"That person previously has stated that he or she does not wish to receive an outbound telephone call made by or on behalf of the seller whose goods or services are being offered or made on behalf of the charitable organization for which a charitable contribution is being solicited\"",
+      "ftc_source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-16.xml?part=310&section=310.4",
+      "applies_to": "Any call for telemarketing purposes, and artificial or prerecorded-voice calls made under the exemptions in 64.1200(a)(3)(ii)-(v), to a residential telephone subscriber (and wireless numbers per 64.1200(e)). Request must be honored for 5 years (64.1200(d)(6)).",
+      "retrieved": "2026-12-27",
+      "verified": true,
+      "notes": "Compared eCFR versions: the text in force on 2025-04-10 read 'This period may not exceed 30 days from the date of such request'; the text in force from 2025-04-11 reads ten (10) business days (amendment published 89 FR 15762, Mar. 5, 2024, made effective April 11, 2025 by 89 FR 82518, Oct. 11, 2024). For calls dated before 2025-04-11 the tool must use 30 calendar days. 'Reasonable time' means a call inside the 10 business days can still be a violation if the caller could have honored the request sooner; the tool can only flag calls after the outer limit as 'likely'. The clock runs 'from the receipt of such request'; the rule does not define 'business days' (federal holidays, Saturdays) - the tool's counting convention is an assumption. The FTC rule has no fixed number of days: its safe harbor (310.4(b)(3)) turns on procedures and error. 64.1200(d)(5): the request covers the entity making the call or on whose behalf it is made, and affiliates only if the consumer would reasonably expect it. Whether a consumer can sue privately for a (d) violation is contested: see damages.category_map.internal_dnc."
+    }
+  },
+  "revocation": {
+    "business_days": 10,
+    "citation": "47 CFR 64.1200(a)(10), (a)(11), (a)(12), as amended by 91 FR 67214 (Oct. 26, 2026; FR Doc. 2026-21821; FCC 26-67), effective Nov. 25, 2026",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-47.xml?part=64&section=64.1200",
+    "source_url_human": "https://www.ecfr.gov/current/title-47/section-64.1200",
+    "amendment_source_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/html/2026-21821.htm",
+    "quote": "(10) A called party may revoke prior express consent, including prior express written consent, to receive calls or text messages made pursuant to paragraphs (a)(1) through (3) and (c)(2) of this section. Callers may designate any of the following methods as the exclusive means to revoke consent: (i) an automated, interactive voice or key press-activated opt-out mechanism on a call; (ii) replying to an incoming text message with any one of the following standardized words: “stop,” “quit,” “end,” “revoke,” “opt out,” “cancel,” or “unsubscribe”; and/or (iii) pursuant to a website or telephone number designated by the caller to process opt-out requests. The caller must clearly and conspicuously disclose the designated method to revoke consent on the call or in the text. ... Any caller that designates any of the methods identified above as the exclusive means to revoke consent is not required to process revocation requests made by any other means. Callers may interpret a revocation request made in response to an informational call or text message (i.e., a call or text message that does not contain any advertising or telemarketing) as applying only to the specific category of informational robocalls and text messages to which the revocation was directed and not to all communications. Revocation requests made in response to calls or text messages that contain an advertisement or constitute telemarketing revoke consent to all future calls or text messages containing an advertisement or constitute telemarketing from that caller. ... All requests to revoke prior express consent or prior express written consent made in the manner described above must be honored within a reasonable time not to exceed ten business days from receipt of such request. (11) Callers that do not designate an exclusive means to revoke consent pursuant to paragraph (a)(10) of this section must process revocation requests made by any reasonable means. ... All requests to revoke prior express consent or prior express written consent made in the manner described in this paragraph must be honored within a reasonable time not to exceed ten business days from receipt of such request.",
+    "amendment_quote": "E. Effective Date. The revised rule amendments contained herein become effective November 25, 2026. As a result, the rule modification to Sec. 64.1200(a)(10) of the Commission's rules will go into effect at that time and supersede the delayed effective date of the relevant portion of that rule that was previously extended to January 31, 2027.",
+    "effective": "2026-11-25",
+    "applies_to": "Consent to calls and texts 'made pursuant to paragraphs (a)(1) through (3) and (c)(2)': autodialed or artificial/prerecorded-voice calls and texts that need prior express (written) consent, and written permission to call a number on the national do-not-call registry. It is not a rule about all telemarketing: a live, manually dialed sales call to a number that is not on the registry needs no consent under these paragraphs, and a 'stop calling' request there is a company-specific do-not-call request under 64.1200(d)(3) (also 10 business days).",
+    "history": [
+      {
+        "from": "2025-04-11",
+        "to": "2026-11-24",
+        "rule": "2024 rule (89 FR 15762, FR Doc. 2024-04587): revocation 'by using any reasonable method'; the listed methods were 'a reasonable means per se'; 'that consent is considered definitively revoked and the caller may not send additional robocalls and robotexts'; callers 'may not designate an exclusive means to request revocation of consent'; honored 'within a reasonable time not to exceed ten business days from receipt of such request'. Read in the eCFR version dated 2026-11-24. Paragraphs (a)(10)-(11) were '[Reserved]' in the eCFR up to 2025-04-10.",
+        "deadline_business_days": 10
+      },
+      {
+        "from": "2026-11-25",
+        "to": null,
+        "rule": "2026 rule (91 FR 67214): caller may designate one or more of three listed methods as the exclusive means, if clearly and conspicuously disclosed on the call or in the text; otherwise any reasonable means still counts ((a)(11)). Scope of a revocation: informational-category revocations may be read as limited to that category; a revocation made in response to an advertising or telemarketing call or text revokes consent to all future advertising or telemarketing calls and texts from that caller. Deadline unchanged.",
+        "deadline_business_days": 10
+      }
+    ],
+    "retrieved": "2026-12-27",
+    "verified": true,
+    "notes": "What changed on 2026-11-25 (eCFR versions of 2026-11-24 and 2026-11-25 diffed): (1) 'any reasonable method' is no longer mandatory for a caller that designates and discloses an exclusive method; (2) the sentence 'that consent is considered definitively revoked and the caller may not send additional robocalls and robotexts' (the 'revoke all' reading) is gone, replaced by category-limited revocation for informational messages and revoke-all-marketing for marketing messages; (3) the ban on designating an exclusive means is gone; (4) (a)(12) no longer says the confirmation text must be the only further message; (5) unrelated fraud-alert change in (a)(9)(iii)(A). The ten-business-day outer limit did NOT change and has applied since 2025-04-11. For a telemarketing dialer log the practical rule is the same before and after: a marketing call or text placed more than 10 business days after an opt-out is the likely violation. Waivers: the Federal Register document says the 'revoke all' portion had a delayed effective date 'previously extended to January 31, 2027', which the 2026 rule supersedes; the bureau waiver orders themselves were not read, so for calls between 2025-04-11 and 2026-11-24 the tool should not assert that a cross-category ('revoke all') failure was enforceable. Pending: the same document says the FCC seeks comment in a Further Notice on requiring a one-step way to revoke consent to all robocalls, and delegates a non-substantive plain-language rewrite of 64.1200. Limits a log cannot resolve: whether the call needed consent at all (autodialer or prerecorded voice), whether the request used the caller's designated method, when the request was 'received', and 'reasonable time' shorter than 10 business days. The rule does not define 'business days'. A call after revocation is actionable as a call without consent under 227(b) (or under 227(c) for registry numbers); see damages.category_map.revocation. After McLaughlin Chiropractic v. McKesson (U.S. 2025) district courts are not bound by FCC interpretations of the TCPA, so a court may read the statute differently from this rule (case not read here; lawyer to confirm)."
+  },
+  "abandonment": {
+    "limit": 0.03,
+    "period_days": 30,
+    "transfer_seconds": 2,
+    "denominator": "telemarketing calls answered live by a person (not all dials; not calls answered by a machine)",
+    "per_campaign": true,
+    "citation": "47 CFR 64.1200(a)(7); 16 CFR 310.4(b)(1)(iv), 310.4(b)(4)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-47.xml?part=64&section=64.1200",
+    "source_url_human": "https://www.ecfr.gov/current/title-47/section-64.1200",
+    "quote": "(7) Abandon more than three percent of all telemarketing calls that are answered live by a person, as measured over a 30-day period for a single calling campaign. If a single calling campaign exceeds a 30-day period, the abandonment rate shall be calculated separately for each successive 30-day period or portion thereof that such calling campaign continues. A call is “abandoned” if it is not connected to a live sales representative within two (2) seconds of the called person's completed greeting.",
+    "ftc_quote": "16 CFR 310.4(b)(1)(iv): \"Abandoning any outbound telephone call. An outbound telephone call is “abandoned” under this section if a person answers it and the telemarketer does not connect the call to a sales representative within two (2) seconds of the person's completed greeting.\" 16 CFR 310.4(b)(4): \"A seller or telemarketer will not be liable for violating § 310.4(b)(1)(iv) if: (i) The seller or telemarketer employs technology that ensures abandonment of no more than three (3) percent of all calls answered by a person, measured over the duration of a single calling campaign, if less than 30 days, or separately over each successive 30-day period or portion thereof that the campaign continues. (ii) The seller or telemarketer, for each telemarketing call placed, allows the telephone to ring for at least fifteen (15) seconds or four (4) rings before disconnecting an unanswered call; (iii) Whenever a sales representative is not available to speak with the person answering the call within two (2) seconds after the person's completed greeting, the seller or telemarketer promptly plays a recorded message that states the name and telephone number of the seller on whose behalf the call was placed ... (iv) The seller or telemarketer, in accordance with § 310.5(b)-(d), retains records establishing compliance with § 310.4(b)(4)(i)-(iii).\"",
+    "ftc_source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-16.xml?part=310&section=310.4",
+    "ftc_min_ring_seconds": 15,
+    "ftc_min_rings": 4,
+    "applies_to": "Telemarketing calls. FCC rule excludes calls by or on behalf of tax-exempt nonprofit organizations ((a)(7)(iv)); a consented prerecorded telemarketing message that begins within two seconds is not an abandoned call ((a)(7)(ii)).",
+    "retrieved": "2026-12-27",
+    "verified": true,
+    "notes": "The two regimes differ in structure. FCC: abandoning more than 3 percent (of live-answered telemarketing calls, per campaign, per 30-day period) is itself the violation; each abandoned call must also get a prerecorded identification and opt-out message within two seconds ((a)(7)(i)). FTC: every abandoned call is a violation, and the 3 percent figure is one of four cumulative safe-harbor conditions (3 percent, 15 seconds or 4 rings, recorded message, records); 'measured over the duration of a single calling campaign, if less than 30 days, or separately over each successive 30-day period'. The tool needs, per call: campaign identifier, whether a live person answered, and the delay to agent connection; without a live-answer field and a campaign field the rate cannot be computed as the rule defines it, and a rate over all dials or all connects is only an approximation ('possible'). The rules do not say whether the 30-day periods are anchored at campaign start (the natural reading of 'each successive 30-day period') or rolling; the tool should anchor at the first call of the campaign in the log and say so. A campaign whose first call is not in the log may be mis-anchored. Rule is a rate limit: exposure is not naturally per-call, and a private right of action is unclear; see damages.category_map.abandonment."
+  },
+  "damages": {
+    "per_call_low": 500,
+    "per_call_high": 1500,
+    "repeat_calls_required": 2,
+    "repeat_window_months": 12,
+    "citation": "47 U.S.C. 227(b)(3), 227(c)(5)",
+    "source_url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title47/html/USCODE-2024-title47-chap5-subchapII-partI-sec227.htm",
+    "source_url_human": "https://www.govinfo.gov/app/details/USCODE-2024-title47/USCODE-2024-title47-chap5-subchapII-partI-sec227",
+    "quote": "227(b)(3): \"A person or entity may, if otherwise permitted by the laws or rules of court of a State, bring in an appropriate court of that State— (A) an action based on a violation of this subsection or the regulations prescribed under this subsection to enjoin such violation, (B) an action to recover for actual monetary loss from such a violation, or to receive $500 in damages for each such violation, whichever is greater, or (C) both such actions. If the court finds that the defendant willfully or knowingly violated this subsection or the regulations prescribed under this subsection, the court may, in its discretion, increase the amount of the award to an amount equal to not more than 3 times the amount available under subparagraph (B) of this paragraph.\" 227(c)(5): \"A person who has received more than one telephone call within any 12-month period by or on behalf of the same entity in violation of the regulations prescribed under this subsection may, if otherwise permitted by the laws or rules of court of a State bring in an appropriate court of that State— (A) an action based on a violation of the regulations prescribed under this subsection to enjoin such violation, (B) an action to recover for actual monetary loss from such a violation, or to receive up to $500 in damages for each such violation, whichever is greater, or (C) both such actions. It shall be an affirmative defense in any action brought under this paragraph that the defendant has established and implemented, with due care, reasonable practices and procedures to effectively prevent telephone solicitations in violation of the regulations prescribed under this subsection. If the court finds that the defendant willfully or knowingly violated the regulations prescribed under this subsection, the court may, in its discretion, increase the amount of the award to an amount equal to not more than 3 times the amount available under subparagraph (B) of this paragraph.\"",
+    "subsection": {
+      "227(b)(3)": {
+        "per_violation": 500,
+        "amount_wording": "$500 in damages for each such violation",
+        "is_ceiling": false,
+        "treble_max": 1500,
+        "treble_condition": "court finds that the defendant willfully or knowingly violated; increase is in the court's discretion",
+        "repeat_calls_required": 1,
+        "covers": "violations of 227(b) and regulations prescribed under 227(b): autodialed or artificial/prerecorded-voice calls without the required consent"
+      },
+      "227(c)(5)": {
+        "per_violation": 500,
+        "amount_wording": "up to $500 in damages for each such violation",
+        "is_ceiling": true,
+        "treble_max": 1500,
+        "treble_condition": "court finds that the defendant willfully or knowingly violated; increase is in the court's discretion",
+        "repeat_calls_required": 2,
+        "repeat_window_months": 12,
+        "repeat_wording": "more than one telephone call within any 12-month period by or on behalf of the same entity in violation of the regulations prescribed under this subsection",
+        "affirmative_defense": "established and implemented, with due care, reasonable practices and procedures to effectively prevent telephone solicitations in violation of the regulations",
+        "covers": "violations of regulations prescribed under 227(c): do-not-call and related subscriber-privacy rules"
+      }
+    },
+    "category_map": {
+      "calling_hours": {
+        "rule": "47 CFR 64.1200(c)(1)",
+        "subsection": "227(c)(5)",
+        "confidence": "likely",
+        "note": "Paragraph (c) rules are commonly treated as prescribed under 227(c). Needs more than one violating call to the same person by or on behalf of the same entity in any 12-month period; amount is 'up to $500', so $500 is a ceiling per call, not a fixed sum. Applies only to 'telephone solicitation' to a residential (or, per 64.1200(e), wireless) subscriber."
+      },
+      "national_dnc": {
+        "rule": "47 CFR 64.1200(c)(2)",
+        "subsection": "227(c)(5)",
+        "confidence": "likely",
+        "note": "Core 227(c) rule. Same more-than-one-call condition, 'up to $500', safe harbor in (c)(2)(i) and statutory affirmative defense."
+      },
+      "internal_dnc": {
+        "rule": "47 CFR 64.1200(d)",
+        "subsection": "227(c)(5) (contested)",
+        "confidence": "possible",
+        "note": "Contested. Courts have divided on whether 64.1200(d) was prescribed under 227(c) (private action available) or under 227(d) (technical and procedural standards, which has no private right of action). Case law not read on an official page for this file; a lawyer must confirm the position for the buyer's circuit. Show any dollar figure as 'possible'."
+      },
+      "revocation": {
+        "rule": "47 CFR 64.1200(a)(10)-(11) with (a)(1)-(3)",
+        "subsection": "227(b)(3) if the call used an autodialer or an artificial/prerecorded voice; 227(c)(5) if the revoked consent was written permission to call a registry number",
+        "confidence": "possible",
+        "note": "(a)(10) creates no separate damages remedy; the violation is the later call made without consent. Whether 227(b) applies depends on facts a dialer log rarely proves (equipment meeting the statutory autodialer definition as narrowed by Facebook v. Duguid, or a prerecorded/artificial voice). For a live telemarketing call after a stop request the usable theory is internal do-not-call under (d)(3), which is itself contested. Do not present $500-$1,500 per call as likely unless the log shows prerecorded/artificial voice or texts sent by an autodialer."
+      },
+      "abandonment": {
+        "rule": "47 CFR 64.1200(a)(7)",
+        "subsection": "unclear",
+        "confidence": "possible",
+        "note": "The rule is a campaign-level rate limit. It is unclear whether it was prescribed under 227(b) (private action) or another provision, and whether exceeding a rate is a 'violation' per call. Not resolved by the statute or rule text read here. The tool should report the rate and the rule, and should not multiply abandoned calls by $500. Public enforcement: FCC forfeiture; FTC civil penalties under the Telemarketing Sales Rule (per-violation amount is inflation-adjusted and was not read for this file)."
+      },
+      "state_attempt_caps": {
+        "rule": "state statutes in attempt_caps",
+        "subsection": "none (state law)",
+        "confidence": "n/a",
+        "note": "Federal 227 amounts do not apply to state attempt caps. State remedies were not read for this file; do not attach a dollar figure."
+      }
+    },
+    "retrieved": "2026-12-27",
+    "verified": true,
+    "notes": "Amounts and conditions verified in the statute text (U.S. Code 2024 edition, govinfo). Draft error corrected: 227(c)(5) says 'up to $500', not $500; per_call_low=500 is therefore a ceiling for the un-trebled award in 227(c)(5) categories and a fixed statutory amount only under 227(b)(3). per_call_high=1500 is the maximum a court 'may, in its discretion' award on a willful-or-knowing finding. repeat_calls_required=2 applies only to 227(c)(5) ('more than one telephone call within any 12-month period by or on behalf of the same entity'); 227(b)(3) has no such condition. Unsettled points the tool must not resolve by itself: whether damages run from the first or only the second violating call under 227(c)(5); whether one call that breaks two rules yields two awards; whether 'any 12-month period' is rolling (the words suggest any such period). The category_map 'confidence' values are an engineering reading of statute text plus general knowledge of the case law, not verified against court opinions. Both actions are conditioned on 'if otherwise permitted by the laws or rules of court of a State'. Actual monetary loss, if greater, replaces the statutory amount."
+  },
+  "attempt_caps": {
+    "FL": {
+      "max_calls": 3,
+      "window_hours": 24,
+      "autodialed_only": false,
+      "counts": "attempts",
+      "citation": "Fla. Stat. § 501.616(6)(b) (2026 Florida Statutes)",
+      "source_url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html",
+      "quote": "(6) A commercial telephone seller or salesperson may not make any of the following types of phone calls, including calls made through automated dialing or recorded messages: ... (b) More than three commercial telephone solicitation phone calls from any number to a person over a 24-hour period on the same subject matter or issue, regardless of the phone number used to make the call.",
+      "scope": "same subject matter or issue; counted per person called, across all caller numbers",
+      "applies_to": "Commercial telephone sellers and salespersons making commercial telephone solicitation phone calls, live or automated",
+      "retrieved": "2026-12-27",
+      "verified": true,
+      "notes": "Page header reads 'The 2026 Florida Statutes'. The statute counts calls 'made', with no words requiring an answer, so the file counts attempts; that reading is not stated in the text and a lawyer should confirm. 'Over a 24-hour period' is read as rolling. 'Same subject matter or issue' cannot be judged from a log: the tool must assume one campaign or seller equals one subject and say so. Definitions (s. 501.603) and exemptions (s. 501.604) were not read; many sellers are exempt from Part IV. Violation begins at the 4th call."
+    },
+    "MD": {
+      "max_calls": 3,
+      "window_hours": 24,
+      "autodialed_only": false,
+      "counts": "attempts",
+      "citation": "Md. Code, Com. Law § 14-4502(c)(2) (Stop the Spam Calls Act of 2023)",
+      "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=14-4502&enactments=false",
+      "quote": "(c) A person may not make or cause to be made a telephone solicitation, including a call made through automated dialing or a recorded message: ... (2) More than three times to the same called party during a 24–hour period on the same subject matter or issue, regardless of the telephone numbers used to make the call;",
+      "scope": "same subject matter or issue; per called party, across all caller numbers",
+      "applies_to": "Telephone solicitations (defined by reference to Public Utilities Article § 8-205, not read), live or automated. 'Called party' means 'a person who is a regular user of a telephone number that receives a telephone solicitation' (§ 14-4501(b)).",
+      "retrieved": "2026-12-27",
+      "verified": true,
+      "notes": "Draft citation was wrong: § 14-4603 is an unrelated section (Forensic Nurse Examiner Training Grant Program); the cap is § 14-4502(c)(2). Counts solicitations made 'or cause[d] to be made' (attempts; no answer required by the words, lawyer to confirm). The exemptions in § 14-4502(a)(1) are worded 'This subsection does not apply to' and so on their face reach only subsection (a) (the autodialer consent rule), not the cap in (c); whether they limit (c) is a question for a lawyer. Violation begins at the 4th solicitation."
+    },
+    "OK": {
+      "max_calls": 3,
+      "window_hours": 24,
+      "autodialed_only": false,
+      "counts": "attempts",
+      "citation": "15 O.S. § 775C.4(A)(2) (Telephone Solicitation Act of 2022, Enrolled H.B. 3168, § 4)",
+      "source_url": "https://oklegislature.gov/cf_pdf/2021-22%20ENR/hB/HB3168%20ENR.PDF",
+      "quote": "2. More than three commercial telephone solicitation phone calls from any number to a person over a twenty-four-hour period on the same subject matter or issue, regardless of the phone number used to make the call.",
+      "scope": "same subject matter or issue; per person, across all caller numbers",
+      "applies_to": "Commercial telephone sellers and salespersons making commercial telephone solicitation phone calls, 'including calls made through automated dialing or recorded messages'",
+      "retrieved": "2026-12-27",
+      "verified": true,
+      "notes": "Read in the enrolled 2022 bill on the legislature's site, which is the text as enacted, not the current codified section; the official codification (OSCN) is not reachable from this machine, so amendments after 2022 were not checked. Treat as verified as enacted, and have a lawyer confirm it is unamended. Same wording as Florida; same caveats on attempts and 'same subject matter'. Exemptions in the Act not read."
+    },
+    "OR": {
+      "max_calls": 3,
+      "window_hours": 24,
+      "autodialed_only": false,
+      "counts": "attempts",
+      "citation": "ORS 646.563(1)(b); ORS 646A.372(5)(a) (2025 Edition; as amended by Or. Laws 2025, ch. 580)",
+      "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors646.html",
+      "source_url_adad": "https://www.oregonlegislature.gov/bills_laws/ors/ors646A.html",
+      "quote": "A person engages in an unlawful practice if: ... (b) The person initiates a telephone solicitation outside the hours of 8 a.m. to 8 p.m. or initiates a solicitation more than three separate times to a party within a 24-hour period, unless the person has an established business relationship with the party.",
+      "quote_adad": "A caller that uses an automatic dialing and announcing device may use the device to call a subscriber only between the hours of 8 a.m. and 8 p.m. and may not call the subscriber more than three times in 24 hours.",
+      "scope": "no 'same subject matter' limit; per party (telephone customer). Established business relationship (transaction within the preceding 18 months) exempts the caller from 646.563(1)(b).",
+      "ebr_exempt": true,
+      "effective": "2026-01-01",
+      "applies_to": "646.563: telephone solicitations by call or text message (ORS 646.561(4)); excludes business-to-business calls, polling, certain charitable calls, and replies to a party's message. 646A.372(5): callers using an automatic dialing and announcing device; 'call' there 'means an attempt made to contact or a contact made with a subscriber' by call or text (ORS 646A.370(2)); exemptions in 646A.372(5)(b) (established business relationship, debt buyers/FDCPA-regulated, public safety, schools, replies).",
+      "retrieved": "2026-12-27",
+      "verified": true,
+      "notes": "Two parallel caps, both 3 per 24 hours. The general rule counts solicitations 'initiate[d]' (attempts) and is not limited to autodialed calls, so autodialed_only=false. The device rule expressly counts attempts. Text messages count toward both. Not limited to the same subject matter, unlike FL/MD/OK. The effective date 2026-01-01 comes from the existing states.json record for Or. Laws 2025 ch. 580 and was not re-read here; before that date there was no general cap. A log cannot show an established business relationship: flag as 'likely' only if the buyer says there is none."
+    },
+    "ME": {
+      "max_calls": 1,
+      "window_hours": 8,
+      "autodialed_only": true,
+      "counts": "completed",
+      "citation": "10 M.R.S. § 1498(3)",
+      "source_url": "https://www.mainelegislature.org/legis/statutes/10/title10sec1498.html",
+      "quote": "",
+      "unverified_quote": "A person may not use an automated telephone calling device to make solicitation calls to any telephone number in the State except weekdays between 9 a.m. and 5 p.m., according to the time in this State, and may not complete more than one solicitation call to any telephone number during each 8-hour period.",
+      "retrieved": "2026-12-27",
+      "verified": false,
+      "notes": "NOT verified in this pass: www.mainelegislature.org is refused by this machine's network policy on 2026-12-27 and no other reachable official host carries Maine statutes. Values and the unverified_quote are copied from the existing states.json record (read there on 2026-11-04 by another agent), not re-read. As recorded, the cap applies only to an 'automated telephone calling device' (dialing plus recorded message), counts completed calls, and is per telephone number per 8-hour period. Keep any Maine cap finding at 'possible' until re-read."
+    }
+  },
+  "state_opt_out": {
+    "WA": {
+      "citation": "RCW 80.36.390(7)(c)",
+      "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=80.36.390",
+      "quote": "The telephone solicitor shall not make any additional telephone solicitation of the called party at any telephone number that the called party has requested be removed from the solicitor's telephone lists for a period of at least one year",
+      "years": 1,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": true
+    },
+    "CT": {
+      "citation": "Conn. Gen. Stat. § 42-288a(g)(3)",
+      "source_url": "https://www.cga.ct.gov/current/pub/chap_743m.htm",
+      "quote": "refrain from making any additional telephonic sales calls to such consumer at any telephone number associated with such consumer",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": true
+    },
+    "AZ": {
+      "citation": "A.R.S. 44-1278(B)(2)",
+      "source_url": "https://www.azleg.gov/ars/44/01278.htm",
+      "quote": "Initiate an outbound telephone call to a person if that person has previously stated a desire not to receive outbound telephone calls made by or on behalf of the seller whose goods or services are being offered.",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "AK": {
+      "citation": "AS 45.50.475(a)(3)",
+      "source_url": "http://www.akleg.gov/basis/statutes.asp?media=print&secStart=45.50.475&secEnd=45.50.475",
+      "quote": "engages in the telephone solicitation of a customer who has previously communicated to the telephone solicitor, or to the business enterprise or charitable organization for which the person is calling, the customer's desire not to receive telephone solicitations to that number",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "DE": {
+      "citation": "6 Del. C. 2507A(a)(3)",
+      "source_url": "https://delcode.delaware.gov/title6/c025a/index.html",
+      "quote": "Wilfully call or contact any customer by telephone for any purpose connected with or related to the sale or advertising of merchandise for 10 years after having been directed, orally or in writing, by the customer or any person acting on behalf of the customer with said customer's authorization, to cease and desist from said calls or contacts.",
+      "years": 10,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "FL": {
+      "citation": "Fla. Stat. 501.059(5)",
+      "source_url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.059.html",
+      "quote": "A telephone solicitor or other person may not initiate an outbound telephone call, text message, or voicemail transmission to a consumer, business, or donor or potential donor who has previously communicated to the telephone solicitor or other person that he or she does not wish to receive an outbound telephone call, text message, or voicemail transmission",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "KY": {
+      "citation": "KRS 367.46955(14)",
+      "source_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48885",
+      "quote": "Initiating a telephone solicitation call to a person, when that person has stated previously that he or she does not wish to receive solicitation calls from that seller",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "MI": {
+      "citation": "MCL 445.111c(1)(g)",
+      "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-445-111c",
+      "quote": "Make a telephone solicitation to a consumer in this state who has requested that he or she not receive calls from the organization or other person on whose behalf the telephone solicitation is made.",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "MO": {
+      "citation": "RSMo 407.1076(4)",
+      "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=407.1076",
+      "quote": "Knowingly and willfully initiate a telemarketing call to a consumer, or transfer or make available to others for telemarketing purposes a consumer's telephone number when that consumer has stated previously that he or she does not wish to receive solicitation calls by or on behalf of the seller unless such request has been rescinded",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "OR": {
+      "citation": "ORS 646.563(1)(a)",
+      "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors646.html",
+      "quote": "During a telephone solicitation, the called or texted party states a desire not to be called or texted again and the person making the telephone solicitation makes a subsequent telephone solicitation of the called or texted party at that number.",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "SC": {
+      "citation": "S.C. Code 37-21-70(A)",
+      "source_url": "https://www.scstatehouse.gov/code/t37c021.php",
+      "quote": "A person may not initiate, or cause to be initiated, a telephone solicitation directed to a telephone number when a person at that telephone number previously stated a desire not to be contacted again by or on behalf of the person on whose behalf the telephone solicitation is being made.",
+      "years": 5,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "VA": {
+      "citation": "Va. Code 59.1-514(A)",
+      "source_url": "https://law.lis.virginia.gov/vacode/title59.1/chapter51/section59.1-514/",
+      "quote": "No telephone solicitor shall initiate, or cause to be initiated, a telephone solicitation to a telephone number when a person at such telephone number previously has stated that he does not wish to receive a telephone solicitation made by or on behalf of the person on whose behalf the telephone solicitation is being made.",
+      "years": 10,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "WV": {
+      "citation": "W. Va. Code 46A-6F-601(a)(3)",
+      "source_url": "https://code.wvlegislature.gov/46A-6F-601/",
+      "quote": "Initiate an outbound telephone call to a person when that person previously has stated that he or she does not wish to receive an outbound telephone call made by or on behalf of the telemarketer whose goods or services are being offered",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    }
+  }
+}

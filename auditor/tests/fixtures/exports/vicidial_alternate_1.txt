@@ -1,0 +1,5 @@
+call_date|phone_number_dialed|status|campaign_id|vendor_lead_code|source_id|first_name|last_name|length_in_sec
+202603020815|3055550101|NA|TESTCAMP|V501|SRC1|Ann|Example|0
+202603020930|2125550102|SALE|TESTCAMP|V502|SRC1|Bob|Example|184
+202603022145|4045550103|DROP|TESTCAMP|V503|SRC1|Cy|Example|4
+202603031000|7135550104|DNC|TESTCAMP|V504|SRC1|Di|Example|35

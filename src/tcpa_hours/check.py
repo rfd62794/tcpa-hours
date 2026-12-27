@@ -65,6 +65,7 @@ def _evaluate(at: _dt.datetime, cand: loc.Candidate, rules: list[Rule],
     where = f"{cand.state or '??'} ({cand.timezone}, from {cand.source})"
     today_is_holiday = is_holiday(local.date(), extra_holidays, cand.state, local_holidays)
     for rule in rules:
+        rule = rule.on(local.date())
         holiday = rule.holiday_windows is not None and today_is_holiday
         if not rule.allows(local, holiday, autodialed):
             out.append(Violation(cand, rule, f"{local:%a %H:%M} local time in {where} is outside "
@@ -102,9 +103,10 @@ def _next_allowed(at, cands, rules_by_cand, emergency_states, extra_holidays, ho
                 day0 = at.astimezone(zone).date()
                 for offset in range(horizon_days + 1):
                     day = day0 + _dt.timedelta(days=offset)
-                    holiday = (rule.holiday_windows is not None
+                    version = rule.on(day)
+                    holiday = (version.holiday_windows is not None
                                and is_holiday(day, extra_holidays, cand.state, local_holidays))
-                    for start in rule.window_starts(day.weekday(), holiday, autodialed):
+                    for start in version.window_starts(day.weekday(), holiday, autodialed):
                         instants.add(_dt.datetime.combine(day, start, tzinfo=zone).astimezone(UTC))
     for t in sorted(i for i in instants if i >= at):
         if all(not _evaluate(t, c, rules_by_cand[c], emergency_states, extra_holidays, autodialed,

@@ -1,0 +1,7 @@
+Call Date,Phone Number,Status,Status Name,Campaign,List ID,List,User,Call Type,Call Length,Term Reason,Lead ID,First Name,Last Name,State,Postal Code,Called Count,Caller ID Displayed
+2026-03-02 08:01:00,3055550141,NA,No Answer AutoDial,Made Up Solar,2001,March Test,System User,OUTBOUND,0,NONE,7001,Ann,Example,FL,33101,1,8005550160
+2026-03-02 08:02:10,2125550142,AA,Answering Machine Auto,Made Up Solar,2001,March Test,System User,OUTBOUND,14,NONE,7002,Bob,Example,NY,10001,2,8005550160
+2026-03-02 08:03:20,4045550143,NI,Not Interested,Made Up Solar,2001,March Test,Agent One,OUTBOUND,95,CALLER,7003,Cy,Example,GA,30301,1,8005550160
+2026-03-02 08:04:30,7135550144,DNC,Do NOT Call,Made Up Solar,2001,March Test,Agent Two,MANUAL,41,CALLER,7004,Di,Example,TX,77001,3,8005550160
+2026-03-02 08:05:40,6025550145,DROP,Agent Not Available,Made Up Solar,2001,March Test,System User,OUTBOUND,3,ABANDON,7005,Ed,Example,AZ,85001,1,8005550160
+2026-03-02 08:06:50,2065550146,CALLBK,Call Back,Made Up Solar,2001,March Test,Agent One,INBOUND,120,AGENT,7006,Flo,Example,WA,98101,4,8005550160

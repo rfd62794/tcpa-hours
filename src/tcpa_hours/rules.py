@@ -42,7 +42,16 @@ class Rule:
     frequency_cap: str | None = None
     applies_to: str = ""
     notes: str = ""
+    # The rule as it stood before ``previous_before``, for calls made earlier than that date.
+    previous: "Rule | None" = None
+    previous_before: _dt.date | None = None
     extra: dict = field(default_factory=dict, compare=False, hash=False)
+
+    def on(self, day: _dt.date) -> "Rule":
+        """The version of this rule in force on ``day``."""
+        if self.previous is not None and day < self.previous_before:
+            return self.previous
+        return self
 
     def spans(self, weekday: int, holiday: bool = False, autodialed: bool = False):
         if holiday and self.holiday_windows is not None:
@@ -64,6 +73,12 @@ def _week(spec: dict | None) -> dict[int, tuple[tuple[_dt.time, _dt.time], ...]]
 
 
 def _rule_from(obj: dict) -> Rule:
+    prior = obj.get("previous")
+    previous = previous_before = None
+    if prior:
+        base = {k: v for k, v in obj.items() if k not in ("previous", "effective")}
+        previous = _rule_from({**base, **{k: v for k, v in prior.items() if k != "before"}})
+        previous_before = _dt.date.fromisoformat(prior["before"])
     windows = _week(obj.get("windows"))
     return Rule(
         jurisdiction=obj["jurisdiction"],
@@ -84,6 +99,8 @@ def _rule_from(obj: dict) -> Rule:
         frequency_cap=obj.get("frequency_cap"),
         applies_to=obj.get("applies_to", ""),
         notes=obj.get("notes", ""),
+        previous=previous,
+        previous_before=previous_before,
         extra={k: v for k, v in obj.items() if k not in Rule.__dataclass_fields__},
     )
 

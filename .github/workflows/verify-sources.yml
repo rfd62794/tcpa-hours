@@ -1,0 +1,119 @@
+# Nightly re-check of every rule source (scripts/verify_sources.py).
+#
+# This workflow starts running only once this file is merged to the default
+# branch: GitHub ignores schedules on other branches. Until then nothing runs.
+#
+# What it does each night:
+#   1. Restores the previous state from the `verification-log` branch.
+#   2. Runs the check. It never edits the rule data.
+#   3. Commits verification/ (latest.json, snapshots.json, CHANGELOG.md) to the
+#      `verification-log` branch, so the default branch gets no nightly commits.
+#   4. If a stored quote is no longer on its source page (exit code 1), opens
+#      or updates one issue titled "Rule source check: action needed". When a
+#      later run is clean, it comments on that issue and closes it.
+#
+# Uses only `gh`, `git` and the built-in GITHUB_TOKEN. See docs/SOURCE_CHECKS.md.
+name: Verify rule sources
+
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 09:17 UTC, about 4-5 a.m. US Eastern; off the hour on purpose
+  workflow_dispatch:
+
+permissions:
+  contents: write   # push to the verification-log branch
+  issues: write     # open or update the one alert issue
+
+concurrency:
+  group: verify-sources
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      LOG_BRANCH: verification-log
+      ISSUE_TITLE: 'Rule source check: action needed'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore the last state from the log branch
+        run: |
+          if git fetch --depth=1 origin "$LOG_BRANCH" 2>/dev/null; then
+            mkdir -p verification
+            for f in latest.json snapshots.json CHANGELOG.md; do
+              git show "FETCH_HEAD:verification/$f" > "verification/$f" 2>/dev/null || rm -f "verification/$f"
+            done
+          else
+            echo "No $LOG_BRANCH branch yet: this is the first run."
+          fi
+
+      - name: Check every source
+        id: check
+        run: |
+          set +e
+          python3 scripts/verify_sources.py --max-age-days 180 > summary.md
+          code=$?
+          set -e
+          cat summary.md
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 0 = no missing quote, 1 = at least one missing quote, anything else = the script broke.
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+
+      - name: Commit the state to the log branch
+        run: |
+          set -e
+          tmp="$(mktemp -d)"
+          cp -r verification "$tmp/verification"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth=1 origin "$LOG_BRANCH" 2>/dev/null; then
+            git checkout -q -f -B "$LOG_BRANCH" FETCH_HEAD
+          else
+            git checkout -q --orphan "$LOG_BRANCH"
+            git rm -rq --cached . || true
+          fi
+          # Only the three state files go on the log branch.
+          mkdir -p verification
+          cp "$tmp"/verification/latest.json "$tmp"/verification/snapshots.json verification/
+          [ -f "$tmp/verification/CHANGELOG.md" ] && cp "$tmp/verification/CHANGELOG.md" verification/
+          git add -f verification/latest.json verification/snapshots.json
+          [ -f verification/CHANGELOG.md ] && git add -f verification/CHANGELOG.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -q -m "Source check $(date -u +%Y-%m-%d): exit ${{ steps.check.outputs.code }}"
+            git push origin "HEAD:$LOG_BRANCH"
+          fi
+
+      - name: Open, update or close the alert issue
+        run: |
+          set -e
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          number="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" \
+                    --json number,title --jq "[.[] | select(.title == \"$ISSUE_TITLE\")][0].number // empty")"
+          if [ "${{ steps.check.outputs.code }}" = "1" ]; then
+            {
+              echo "A stored quote was not found on its source page. The rule may have changed, or the page may have moved."
+              echo "Read the source, then correct the rule data by hand; the checker never edits it."
+              echo
+              echo "Run: $run_url"
+              echo
+              cat summary.md
+            } > body.md
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --repo "$GITHUB_REPOSITORY" --body-file body.md
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body-file body.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
+              --comment "The check on $(date -u +%Y-%m-%d) found every stored quote again. Run: $run_url"
+          fi

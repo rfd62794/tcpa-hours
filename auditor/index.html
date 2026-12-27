@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call log auditor</title>
+<meta name="claude:search" content="A call log auditor from RFD IT Services for call centers. Drop in a dialer export (CSV) and it lists every likely calling-hours, state holiday, attempt cap, do-not-call, opt-out and abandoned-call problem, with the rule cited and a dollar exposure range. The file is read in the browser tab and never uploaded. It opens on a made-up sample log; it is not legal advice and the rule table has not yet been reviewed by a lawyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#report">Skip to the report</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="brand">RFD IT Services</p>
+    <h1>Call log auditor</h1>
+    <p class="lede">Drop in a dialer export. Every outbound call is checked against calling hours, state holidays, attempt caps, your do-not-call list, opt-outs and the abandoned-call limit. Each flag cites its rule and counts toward a dollar exposure.</p>
+    <ul class="standing" aria-label="Standing of this tool">
+      <li>Not legal advice</li>
+      <li>Rule table last checked <span id="rules-date">&hellip;</span></li>
+      <li>Not yet reviewed by a lawyer</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="start" id="start" aria-labelledby="start-h">
+    <h2 class="visually-hidden" id="start-h">Choose a file</h2>
+    <div class="dropzone" id="dropzone">
+      <p class="dropzone-title">Drop your dialer export here</p>
+      <p class="dropzone-sub">A CSV with one row per call: a date and time, and a phone number. VICIdial, Convoso and Five9 exports are recognised; other layouts can be mapped by hand.</p>
+      <div class="dropzone-actions">
+        <label class="btn btn-primary" for="file-input">Choose a CSV file</label>
+        <input class="file-native" type="file" id="file-input" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values">
+        <button type="button" class="btn" id="sample-btn">Try it with a made-up sample log</button>
+      </div>
+    </div>
+    <aside class="privacy" aria-labelledby="privacy-h">
+      <h3 id="privacy-h">Where your file goes</h3>
+      <p><strong>Nowhere.</strong> The file is read in this browser tab and never uploaded. The checks run on your computer. Nothing from the file is sent over the network, and no rows are stored: close or reload the tab and they are gone.</p>
+    </aside>
+  </section>
+
+  <div class="alert" id="alert" role="alert" hidden>
+    <div>
+      <p class="alert-title" id="alert-title"></p>
+      <p class="alert-body" id="alert-body"></p>
+    </div>
+    <button type="button" class="btn btn-quiet" id="alert-close">Dismiss</button>
+  </div>
+
+  <section class="check" id="check" aria-labelledby="check-h" hidden>
+    <p class="eyebrow">Before the audit</p>
+    <h2 id="check-h" tabindex="-1">Check the reading</h2>
+    <p class="check-file"><span id="check-name"></span> <span class="muted" id="check-format"></span></p>
+    <form id="check-form" novalidate>
+      <div class="check-grid">
+        <fieldset class="field-group" id="mapping-fields">
+          <legend>Columns</legend>
+          <p class="hint">Which column of your file holds each thing. Change any that were guessed wrong.</p>
+          <div class="mapping" id="mapping"></div>
+        </fieldset>
+
+        <div class="check-side">
+          <div class="field">
+            <label for="export-tz">Export time zone <span class="req">required</span></label>
+            <select id="export-tz" required></select>
+            <p class="hint" id="export-tz-hint">Dialer exports print times as the clock read in the account's time zone. Every calling-hours check depends on this.</p>
+          </div>
+
+          <fieldset class="field-group" id="dial-mode">
+            <legend>How were these calls dialed?</legend>
+            <label class="radio" for="dial-auto"><input type="radio" name="dialing" id="dial-auto" value="auto"> Autodialed (predictive, power or progressive dialer)</label>
+            <label class="radio" for="dial-manual"><input type="radio" name="dialing" id="dial-manual" value="manual"> Hand-dialed by agents</label>
+            <label class="radio" for="dial-unknown"><input type="radio" name="dialing" id="dial-unknown" value="unknown" checked> Not sure</label>
+            <p class="hint">Some state rules cover only autodialed calls. With &ldquo;not sure&rdquo; those are reported as possible, not likely.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="dnc-file">Your do-not-call list <span class="opt">optional</span></label>
+            <input type="file" id="dnc-file" accept=".csv,.tsv,.txt,text/csv,text/plain">
+            <p class="hint" id="dnc-hint">A CSV of phone numbers, with the date added and source (internal, national, state) if you have them. It is read in this tab like the call log.</p>
+          </div>
+        </div>
+      </div>
+
+      <details class="dispo" id="dispo-details">
+        <summary>How call results were read <span class="muted" id="dispo-count"></span></summary>
+        <p class="hint">Each status code in your file and what the audit will treat it as. &ldquo;Dropped&rdquo; and &ldquo;asked not to be called&rdquo; drive the abandoned-call and opt-out checks, so those two matter most.</p>
+        <div class="table-scroll">
+          <table class="data" id="dispo-table">
+            <thead><tr><th scope="col">Status in file</th><th scope="col" class="num">Calls</th><th scope="col">Treated as</th></tr></thead>
+            <tbody id="dispo-body"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <p class="form-problem" id="check-problem" role="status"></p>
+      <div class="check-actions">
+        <button type="submit" class="btn btn-primary" id="run-btn">Run the audit</button>
+        <button type="button" class="btn btn-quiet" id="cancel-btn">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="progress" id="progress" aria-live="polite" hidden>
+    <div class="progress-bar" aria-hidden="true"><span></span></div>
+    <p id="progress-text">Working&hellip;</p>
+  </section>
+
+  <article class="report" id="report" aria-labelledby="report-h" hidden>
+    <header class="report-head">
+      <div>
+        <p class="eyebrow" id="report-kind">Audit report</p>
+        <h2 id="report-h" tabindex="-1">Report</h2>
+        <p class="report-sub" id="report-sub"></p>
+      </div>
+      <p class="sample-flag" id="sample-flag" hidden>Made-up sample data. Every number and call in this report is invented.</p>
+    </header>
+
+    <section class="block" aria-labelledby="summary-h">
+      <h3 class="block-h" id="summary-h"><span class="block-n">1</span>Summary</h3>
+      <div class="figures" id="figures"></div>
+      <p class="fineprint" id="exposure-note"></p>
+      <div class="table-scroll">
+        <table class="data" id="category-table">
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col" class="num">Likely</th>
+              <th scope="col" class="num">Possible</th>
+              <th scope="col" class="num">Notice</th>
+              <th scope="col">Rule cited</th>
+            </tr>
+          </thead>
+          <tbody id="category-body"></tbody>
+        </table>
+      </div>
+      <dl class="tiers">
+        <div><dt><span class="tier tier-likely">Likely violation</span></dt><dd>The rule is broken wherever the number could be, on what the file states.</dd></div>
+        <div><dt><span class="tier tier-possible">Possible</span></dt><dd>Broken for only some places the number could be, or it rests on an assumption.</dd></div>
+        <div><dt><span class="tier tier-notice">Notice</span></dt><dd>Not a violation on its face but worth a look. Never counted in exposure.</dd></div>
+      </dl>
+    </section>
+
+    <section class="block" aria-labelledby="notes-h" id="notes-block">
+      <h3 class="block-h" id="notes-h"><span class="block-n">2</span>Read this with the numbers</h3>
+      <ul class="notes" id="notes"></ul>
+      <details class="skipped" id="skipped" hidden>
+        <summary id="skipped-summary"></summary>
+        <ul id="skipped-list"></ul>
+      </details>
+    </section>
+
+    <section class="block" aria-labelledby="findings-h">
+      <h3 class="block-h" id="findings-h"><span class="block-n">3</span>Flagged calls</h3>
+      <div class="toolbar">
+        <div class="field">
+          <label for="filter-category">Check</label>
+          <select id="filter-category"></select>
+        </div>
+        <div class="field">
+          <label for="filter-tier">Tier</label>
+          <select id="filter-tier">
+            <option value="">All tiers</option>
+            <option value="likely">Likely</option>
+            <option value="possible">Possible</option>
+            <option value="notice">Notice</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-state">State</label>
+          <select id="filter-state"></select>
+        </div>
+        <div class="field field-grow">
+          <label for="filter-phone">Phone contains</label>
+          <input type="search" id="filter-phone" inputmode="numeric" autocomplete="off" placeholder="digits, e.g. 0190">
+        </div>
+        <label class="check-toggle" for="mask-toggle"><input type="checkbox" id="mask-toggle" checked> Mask numbers</label>
+      </div>
+      <p class="table-status" id="findings-status" role="status"></p>
+      <div class="table-scroll" id="findings-scroll" tabindex="0" role="region" aria-labelledby="findings-h">
+        <table class="data findings" id="findings-table">
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="time" id="sort-time">Local date and time</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="phone" id="sort-phone">Phone</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="state" id="sort-state">State</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="tier" id="sort-tier">Tier</button></th>
+              <th scope="col" aria-sort="none"><button type="button" class="sort" data-sort="category" id="sort-category">What happened</button></th>
+              <th scope="col">Rule cited</th>
+            </tr>
+          </thead>
+          <tbody id="findings-body"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="pager">
+        <button type="button" class="btn btn-quiet" id="page-prev">Previous</button>
+        <span id="page-label"></span>
+        <button type="button" class="btn btn-quiet" id="page-next">Next</button>
+      </div>
+      <p class="locked-line" id="locked-line" hidden></p>
+      <div class="copy-row" id="copy-row" hidden>
+        <button type="button" class="btn" id="copy-btn">Copy findings as CSV</button>
+        <span class="muted" id="copy-status" role="status"></span>
+      </div>
+      <div class="copy-fallback" id="copy-fallback" hidden>
+        <label for="copy-text">The browser refused clipboard access. Select the text below and copy it by hand.</label>
+        <textarea id="copy-text" rows="8" readonly spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="campaign-h" id="campaign-block">
+      <h3 class="block-h" id="campaign-h"><span class="block-n">4</span>Abandoned-call rate by campaign</h3>
+      <p class="hint" id="campaign-empty" hidden>No campaign went over the abandoned-call limit in this file.</p>
+      <div class="table-scroll" id="campaign-scroll">
+        <table class="data" id="campaign-table">
+          <thead>
+            <tr>
+              <th scope="col">Campaign</th>
+              <th scope="col">30-day period</th>
+              <th scope="col" class="num">Answered live</th>
+              <th scope="col" class="num">Dropped</th>
+              <th scope="col" class="num">Rate</th>
+              <th scope="col" class="num">Limit</th>
+              <th scope="col">Tier</th>
+              <th scope="col">Rule cited</th>
+            </tr>
+          </thead>
+          <tbody id="campaign-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="state-h">
+      <h3 class="block-h" id="state-h"><span class="block-n">5</span>By state</h3>
+      <p class="hint" id="state-empty" hidden>No flagged calls to break down.</p>
+      <div class="table-scroll">
+        <table class="data states" id="state-table">
+          <thead>
+            <tr><th scope="col">State</th><th scope="col" class="num">Likely</th><th scope="col" class="num">Possible</th><th scope="col" class="bar-col"><span class="visually-hidden">Share of flagged calls</span></th></tr>
+          </thead>
+          <tbody id="state-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </article>
+
+  <div class="after" id="after" hidden>
+    <section class="panel panel-full" aria-labelledby="full-h" id="full-panel">
+      <p class="eyebrow">Free sample and full report</p>
+      <h2 id="full-h">Full report</h2>
+      <p id="full-text">This free view shows the whole summary and the first 10 flagged calls for each check.</p>
+      <p><strong>Paid full reports are not open yet.</strong> The rule table behind these checks is awaiting a lawyer's review, and nothing is sold until that is done. This page takes no payment and collects nothing: no email address, no account, no file.</p>
+      <label class="check-toggle owner" for="owner-toggle"><input type="checkbox" id="owner-toggle"> Owner preview: show the full report</label>
+      <p class="hint">Unlocks every flagged call and the CSV copy in this tab only. Nothing is sent anywhere.</p>
+    </section>
+
+    <section class="panel panel-recheck" aria-labelledby="recheck-h" id="recheck-panel">
+      <p class="eyebrow">Preview</p>
+      <h2 id="recheck-h">Monthly re-check</h2>
+      <p>Load a later export and see which problems are new and which are the same numbers flagged for the same thing again. It uses the time zone, dial mode, call-result mapping and do-not-call list of the report above. This is a preview of a planned monthly service, not something on sale.</p>
+      <div class="recheck-actions">
+        <label class="btn" for="recheck-file">Choose a later CSV file</label>
+        <input class="file-native" type="file" id="recheck-file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values">
+        <button type="button" class="btn btn-quiet" id="recheck-sample-btn">Try it with a made-up later log</button>
+      </div>
+      <p class="form-problem" id="recheck-problem" role="status"></p>
+      <div id="recheck-result" hidden>
+        <p class="recheck-sub" id="recheck-sub"></p>
+        <div class="table-scroll">
+          <table class="data" id="recheck-table">
+            <thead>
+              <tr>
+                <th scope="col">Check</th>
+                <th scope="col" class="num">First file</th>
+                <th scope="col" class="num">Later file</th>
+                <th scope="col" class="num">Repeated</th>
+                <th scope="col" class="num">New</th>
+              </tr>
+            </thead>
+            <tbody id="recheck-body"></tbody>
+          </table>
+        </div>
+        <p class="fineprint">Counts are likely and possible findings. &ldquo;Repeated&rdquo; means the same phone number (or, for the abandoned-call rate, the same campaign) was flagged for the same check in the first file. Notices are left out.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h2>What is checked</h2>
+      <ul>
+        <li>Calling hours at the called place: the federal 8 a.m. to 9 p.m. window and stricter state windows, including states that bar Sunday calls.</li>
+        <li>State holidays in states that bar or shorten holiday calling.</li>
+        <li>State caps on attempts to one number.</li>
+        <li>Calls to numbers on the do-not-call list you supply, after the grace period.</li>
+        <li>Calls that kept coming after a do-not-call result in the log itself.</li>
+        <li>The abandoned-call rate per campaign over 30-day periods.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What is not checked</h2>
+      <ul>
+        <li>Consent. The file cannot show whether a person agreed to be called.</li>
+        <li>Existing business relationships and other exemptions that can make a flagged call lawful.</li>
+        <li>The National Do Not Call Registry itself. You supply your own do-not-call list; the registry is not looked up.</li>
+        <li>What was said on the call, caller ID, and anything else a call log does not record.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Standing</h2>
+      <p>This is not legal advice. A flag is a likely or possible violation on the face of the file, and exposure is arithmetic: flagged calls times the statutory range, as if every flagged call were found to be a violation. The rule table has not yet been reviewed by a lawyer.</p>
+      <p><a href="https://github.com/rfd62794/tcpa-hours/blob/main/SOURCES.md">Rule sources and when each was last checked</a></p>
+      <p class="muted">RFD IT Services. Built on public law only.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

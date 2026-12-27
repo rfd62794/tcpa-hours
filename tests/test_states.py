@@ -267,6 +267,32 @@ class TimezoneOnly(unittest.TestCase):
         self.assertIn("FL", {c.state for c in r.candidates})
 
 
+class DatedAndAddedRules(unittest.TestCase):
+    def local(self, y, m, d, h, mi=0, tz="America/New_York"):
+        return dt.datetime(y, m, d, h, mi, tzinfo=ZoneInfo(tz))
+
+    def allowed(self, when, **kw):
+        return can_call(when, find_next=False, **kw).allowed
+
+    def test_pennsylvania_uses_the_old_window_before_october_18(self):
+        self.assertTrue(self.allowed(self.local(2026, 9, 15, 20, 30), state="PA"))
+        self.assertTrue(self.allowed(self.local(2026, 9, 20, 13), state="PA"))  # Sunday
+        self.assertFalse(self.allowed(self.local(2026, 9, 7, 13), state="PA"))  # Labor Day
+        self.assertFalse(self.allowed(self.local(2026, 10, 20, 20, 30), state="PA"))
+
+    def test_south_dakota_bars_sunday_calls_by_hand_too(self):
+        sunday = self.local(2026, 12, 6, 13, tz="America/Chicago")
+        self.assertFalse(self.allowed(sunday, state="SD", autodialed=False))
+        saturday = self.local(2026, 12, 5, 13, tz="America/Chicago")
+        self.assertTrue(self.allowed(saturday, state="SD", autodialed=False))
+        self.assertFalse(self.allowed(saturday, state="SD", autodialed=True))
+
+    def test_south_carolina_recorded_calls_stop_at_7pm(self):
+        when = self.local(2026, 12, 7, 19, 30)
+        self.assertFalse(self.allowed(when, state="SC"))
+        self.assertTrue(self.allowed(when, state="SC", autodialed=False))
+
+
 class PennsylvaniaEffectiveDate(unittest.TestCase):
     """Act 47 of 2026 was approved July 20, 2026 and takes effect in 90 days."""
 
