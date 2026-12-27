@@ -27,6 +27,17 @@ US_JURISDICTIONS = frozenset(
     "PR VI GU MP AS".split()
 )
 
+# Newer area codes laid over an older one, so they cover the same places. The phone data lists
+# too few zones for these (or the wrong one, for 689), so each takes its zones from the older code.
+OVERLAYS = {
+    "364": "270",  # Kentucky, west
+    "448": "850",  # Florida panhandle
+    "458": "541",  # Oregon outside the Portland and Salem area
+    "689": "407",  # Florida, Orlando
+    "930": "812",  # Indiana, south
+    "986": "208",  # Idaho
+}
+
 # Military mail codes in the ZIP data: no fixed place, so no time zone.
 MILITARY = frozenset({"AA", "AE", "AP"})
 
@@ -67,6 +78,8 @@ def _npa_union() -> dict[str, tuple[frozenset[str], str]]:
         zones.setdefault(npa, set()).update(tzs)
         if state:
             states.setdefault(npa, state)
+    for new, old in OVERLAYS.items():
+        zones[new] = zones[old]
     return {npa: (frozenset(z), states.get(npa, "")) for npa, z in zones.items()}
 
 

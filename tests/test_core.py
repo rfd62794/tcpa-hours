@@ -126,6 +126,27 @@ class AreaCodes(unittest.TestCase):
         self.assertFalse(r.allowed)
         self.assertEqual(r.next_allowed, utc(2026, 11, 4, 16, 0))
 
+    def test_overlay_covers_the_same_zones_as_the_older_code(self):
+        want = {
+            "364": ("KY", {"America/Chicago", "America/New_York"}),
+            "448": ("FL", {"America/Chicago", "America/New_York"}),
+            "458": ("OR", {"America/Denver", "America/Los_Angeles"}),
+            "689": ("FL", {"America/New_York"}),
+            "930": ("IN", {"America/Chicago", "America/New_York"}),
+            "986": ("ID", {"America/Boise", "America/Denver", "America/Los_Angeles"}),
+        }
+        for npa, (state, zones) in want.items():
+            c, _ = from_phone(f"{npa}-555-0100")
+            self.assertEqual({x.state for x in c}, {state}, npa)
+            self.assertEqual({x.timezone for x in c}, zones, npa)
+
+    def test_overlay_is_closed_when_part_of_it_is(self):
+        # 15:30 UTC on a winter Wednesday is 10:30 Eastern but 9:30 Central; Kentucky opens at 10.
+        self.assertFalse(can_call(utc(2026, 11, 4, 15, 30), phone="364-555-0100").allowed)
+        self.assertTrue(can_call(utc(2026, 11, 4, 16, 30), phone="364-555-0100").allowed)
+        # 1:30 UTC is 8:30 p.m. in Orlando, after Florida's 8 p.m. close.
+        self.assertFalse(can_call(utc(2026, 11, 5, 1, 30), phone="689-555-0100").allowed)
+
     def test_use_exchange_narrows(self):
         # 208-245 is listed as Pacific (north Idaho) in libphonenumber.
         wide, _ = from_phone("208-245-0100")
