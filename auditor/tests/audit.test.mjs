@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { DATA } from '../engine/data.js';
 import { runAudit, auditText, createAudit, ENGINE_VERSION, CATEGORIES } from '../engine/audit.js';
 import { localParts } from '../engine/tz.js';
+import { candidatesFor } from '../engine/location.js';
+import { checkHours } from '../engine/hours.js';
 
 const EXTRAS = DATA.extras;
 const HOUR = 3600000;
@@ -19,6 +21,18 @@ function call(iso, phone = '3055550101', extra = {}) {
 }
 const audit = (calls, options = {}, dncList = []) =>
   runAudit({ calls, dncList, options: { exportTimezone: 'America/New_York', dialing: 'auto', ...options } });
+// The same engine on fixed damages data, so the arithmetic tests do not move when the rule
+// table is re-verified. PLAIN has no category map (the spec's plain rule); MAPPED has one.
+const DAMAGES = { per_call_low: 500, per_call_high: 1500, repeat_calls_required: 2, repeat_window_months: 12, citation: 'Test damages', source_url: 'https://example.test/damages', verified: true };
+const MAP = {
+  calling_hours: { confidence: 'likely' }, national_dnc: { confidence: 'likely' }, internal_dnc: { confidence: 'possible' },
+  revocation: { confidence: 'possible' }, abandonment: { confidence: 'possible' }, state_attempt_caps: { confidence: 'n/a' },
+};
+const engineWith = (extras) => createAudit({ data: { ...DATA, extras: { ...EXTRAS, ...extras } }, localParts, candidatesFor, checkHours });
+const PLAIN = engineWith({ damages: DAMAGES });
+const MAPPED = engineWith({ damages: { ...DAMAGES, category_map: MAP, subsection: { '227(c)(5)': { amount_wording: 'up to $500 in damages for each such violation' } } } });
+const auditWith = (engine, calls, options = {}, dncList = []) =>
+  engine.runAudit({ calls, dncList, options: { exportTimezone: 'America/New_York', dialing: 'auto', ...options } });
 const cats = (report, row) => report.findings.filter((f) => f.row === row).map((f) => `${f.category}:${f.tier}`);
 
 // ---------------------------------------------------------------- hours and holidays (real modules)
@@ -61,8 +75,8 @@ test('hours: a violation in only some of the places the number could be is possi
   const r = audit([c]);
   assert.deepEqual(cats(r, c.row), ['hours:possible']);
   assert.match(r.findings[0].message, /could also be in GA \(America\/New_York\)/);
-  assert.equal(r.summary.exposure.likelyCalls, 0);
-  assert.equal(r.summary.exposure.possibleCalls, 1);
+  assert.equal(r.summary.exposure.flaggedLikelyCalls, 0);
+  assert.equal(r.summary.exposure.flaggedPossibleCalls, 1);
   // two time zones: 8:30 a.m. Eastern is 7:30 a.m. Central
   const tz = call('2026-06-01T12:30:00Z', '2125550104', { state: 'IL' });
   const r2 = audit([tz]);
@@ -97,6 +111,19 @@ test('holiday: an Alabama number called on Christmas Day', () => {
   assert.match(f.message, /Christmas Day/);
   assert.match(f.message, /Alabama bars or shortens calling on holidays/);
   assert.equal(r.summary.byCategory.holiday.likely, 1);
+});
+
+test('a state column that agrees with the ZIP or area code does not add the state\'s other time zones', () => {
+  // 8:30 p.m. Eastern is 7:30 p.m. in the Florida panhandle. A Miami number with state FL is
+  // judged on Miami time; a toll-free number with only "FL" could be in either zone.
+  const miami = call('2026-06-02T00:30:00Z', '3055550107', { state: 'FL' });
+  const miamiZip = call('2026-06-02T00:30:00Z', '3055550108', { state: 'FL', zip: '33101' });
+  const stateOnly = call('2026-06-02T00:30:00Z', '8005550109', { state: 'FL' });
+  const r = audit([miami, miamiZip, stateOnly]);
+  assert.deepEqual(cats(r, miami.row), ['hours:likely']);
+  assert.deepEqual(cats(r, miamiZip.row), ['hours:likely']);
+  assert.deepEqual(cats(r, stateOnly.row), ['hours:possible']);
+  assert.ok(!/could also be/.test(r.findings.find((f) => f.row === miami.row).message));
 });
 
 test('inbound calls are never flagged; calls with no location are counted, not checked for hours', () => {
@@ -180,7 +207,13 @@ test('attempts, dnc and revocation are wired in; dnc and revocation are both rep
     call('2026-07-20T16:00:00Z', p), // long after the opt-out, and on the DNC list
   ];
   const dnc = [{ phone: p, addedMs: Date.parse('2026-06-01T16:00:00Z'), source: 'internal' }];
-  const r = audit(calls, {}, dnc);
+  const verifiedAll = engineWith({
+    damages: DAMAGES,
+    revocation: { ...EXTRAS.revocation, verified: true },
+    dnc: { ...EXTRAS.dnc, internal: { ...EXTRAS.dnc.internal, verified: true } },
+    attempt_caps: { ...EXTRAS.attempt_caps, FL: { ...EXTRAS.attempt_caps.FL, verified: true } },
+  });
+  const r = auditWith(verifiedAll, calls, {}, dnc);
   assert.deepEqual(cats(r, calls[2].row), []);
   assert.deepEqual(cats(r, calls[3].row), ['attempts:likely', 'revocation:notice']);
   assert.deepEqual(cats(r, calls[4].row), ['dnc:likely', 'revocation:likely']);
@@ -190,8 +223,25 @@ test('attempts, dnc and revocation are wired in; dnc and revocation are both rep
   assert.equal(ex.repeatLikelyCalls, 2);
   assert.equal(r.summary.byCategory.revocation.notice, 1);
   assert.deepEqual(r.summary.byState, { FL: { likely: 3, possible: 0 } });
-  for (const f of r.findings) assert.equal(f.verified, false); // draft entries in federal_extras.json
-  assert.ok(r.notes.some((n) => /not yet confirmed in an official source/.test(n) && n.includes(EXTRAS.revocation.citation)));
+  for (const f of r.findings) assert.equal(f.verified, true);
+  assert.ok(!r.notes.some((n) => /not yet confirmed in an official source/.test(n)));
+  // the real rule table gives the same findings, give or take the tier of unverified entries
+  const real = audit(calls, {}, dnc);
+  assert.deepEqual(real.findings.map((f) => `${f.row} ${f.category}`), r.findings.map((f) => `${f.row} ${f.category}`));
+  assert.equal(real.findings.find((f) => f.category === 'attempts').verified, EXTRAS.attempt_caps.FL.verified === true);
+});
+
+test('a finding that rests on an unconfirmed rule entry is capped at possible and named in the notes', () => {
+  const p = '3055550112';
+  const calls = [call('2026-06-01T16:00:00Z', p, { outcome: 'dnc_request' }), call('2026-07-20T16:00:00Z', p)];
+  const draft = engineWith({ damages: { ...DAMAGES, verified: false }, revocation: { ...EXTRAS.revocation, verified: false } });
+  const r = auditWith(draft, calls);
+  assert.deepEqual(r.findings.map((f) => [f.category, f.tier, f.verified]), [['revocation', 'possible', false]]);
+  assert.match(r.findings[0].message, /not yet confirmed in an official source/);
+  assert.ok(r.notes.some((n) => /rest on rule entries not yet confirmed/.test(n) && n.includes(EXTRAS.revocation.citation)));
+  assert.ok(r.notes.some((n) => /per-call dollar range .* is not yet confirmed/.test(n)));
+  assert.equal(r.summary.exposure.likelyCalls, 0);
+  assert.equal(r.summary.exposure.possibleCalls, 1);
 });
 
 test('business days use the real federal holiday calendar (Juneteenth 2026)', () => {
@@ -225,10 +275,8 @@ test('drop rate comes back in campaignFindings and the summary, with no dollar f
 // ---------------------------------------------------------------- exposure arithmetic
 
 test('exposure: distinct calls times the statutory range; repeat figures need 2+ likely calls in 12 months', () => {
-  const low = EXTRAS.damages.per_call_low;
-  const high = EXTRAS.damages.per_call_high;
-  assert.equal(EXTRAS.damages.repeat_calls_required, 2);
-  assert.equal(EXTRAS.damages.repeat_window_months, 12);
+  const low = DAMAGES.per_call_low;
+  const high = DAMAGES.per_call_high;
   const late = (iso, phone, extra) => call(iso, phone, extra); // all at 9:30 p.m. Eastern or later
   const calls = [
     // phone A: two likely calls 11 months apart -> both repeat
@@ -246,7 +294,7 @@ test('exposure: distinct calls times the statutory range; repeat figures need 2+
     // fine
     late('2025-06-10T18:00:00Z', '3055550126'),
   ];
-  const r = audit(calls);
+  const r = auditWith(PLAIN, calls);
   const ex = r.summary.exposure;
   assert.equal(ex.likelyCalls, 11);
   assert.equal(ex.low, 11 * low);
@@ -259,10 +307,60 @@ test('exposure: distinct calls times the statutory range; repeat figures need 2+
   assert.equal(ex.repeatHigh, 6 * high);
   assert.equal(ex.perCallLow, low);
   assert.equal(ex.perCallHigh, high);
-  assert.equal(ex.basis[0].citation, EXTRAS.damages.citation);
-  assert.equal(ex.basis[0].sourceUrl, EXTRAS.damages.source_url);
-  assert.equal(low, 500);
+  assert.equal(ex.basis[0].citation, DAMAGES.citation);
+  assert.equal(ex.basis[0].sourceUrl, DAMAGES.source_url);
   assert.equal(ex.low, 5500);
+  assert.equal(ex.high, 16500);
+  assert.equal(ex.repeatLow, 3000);
+  // the real rule table: same counts of flagged calls, figures still calls x range
+  const real = audit(calls).summary.exposure;
+  assert.equal(real.flaggedLikelyCalls, 11);
+  assert.equal(real.flaggedPossibleCalls, 1);
+  assert.equal(real.low, real.likelyCalls * EXTRAS.damages.per_call_low);
+  assert.equal(real.high, real.likelyCalls * EXTRAS.damages.per_call_high);
+  assert.equal(real.repeatHigh, real.repeatLikelyCalls * EXTRAS.damages.per_call_high);
+  assert.equal(real.basis[0].citation, EXTRAS.damages.citation);
+});
+
+test('exposure with a category map: state-law findings get no figure, contested categories count as possible', () => {
+  const p = '3055550131';
+  const calls = [
+    call('2026-06-02T00:30:00Z', '3055550132'), // 8:30 p.m.: Florida's window only -> no figure
+    call('2026-06-02T01:30:00Z', '3055550133'), // 9:30 p.m.: federal rule too -> likely
+    call('2026-06-01T14:00:00Z', p), call('2026-06-01T15:00:00Z', p), call('2026-06-01T16:00:00Z', p),
+    call('2026-06-01T17:00:00Z', p), // attempts likely -> no figure
+    call('2026-06-01T18:00:00Z', '3055550134', { outcome: 'dnc_request' }),
+    call('2026-07-20T18:00:00Z', '3055550134'), // revocation likely -> possible figure
+    call('2026-07-20T18:00:00Z', '3055550135'), // national DNC -> likely
+    call('2026-07-20T18:00:00Z', '3055550136'), // internal DNC -> possible figure
+    call('2026-12-25T17:00:00Z', '2055550137'), // Alabama holiday -> no figure
+  ];
+  const dnc = [
+    { phone: '3055550135', addedMs: Date.parse('2026-01-05T12:00:00Z'), source: 'national' },
+    { phone: '3055550136', addedMs: Date.parse('2026-01-05T12:00:00Z'), source: 'internal' },
+  ];
+  const r = auditWith(MAPPED, calls, {}, dnc);
+  const dollars = Object.fromEntries(r.findings.map((f) => [`${f.row}:${f.category}`, f.dollars]));
+  assert.deepEqual(dollars, {
+    [`${calls[0].row}:hours`]: null,
+    [`${calls[1].row}:hours`]: 'likely',
+    [`${calls[5].row}:attempts`]: null,
+    [`${calls[7].row}:revocation`]: 'possible',
+    [`${calls[8].row}:dnc`]: 'likely',
+    [`${calls[9].row}:dnc`]: 'possible',
+    [`${calls[10].row}:holiday`]: null,
+  });
+  for (const f of r.findings) if (f.category !== 'revocation' || f.verified) assert.ok(['likely', 'possible'].includes(f.tier));
+  const ex = r.summary.exposure;
+  assert.deepEqual([ex.likelyCalls, ex.low, ex.high], [2, 1000, 3000]);
+  assert.deepEqual([ex.possibleCalls, ex.possibleLow, ex.possibleHigh], [2, 1000, 3000]);
+  assert.equal(ex.flaggedLikelyCalls + ex.flaggedPossibleCalls, 7);
+  assert.equal(ex.repeatLikelyCalls, 0);
+  assert.ok(r.notes.some((n) => /Not every flagged call has a dollar figure/.test(n) && n.includes('up to $500')));
+  // without the map every likely call is in the figure
+  const plain = auditWith(PLAIN, calls, {}, dnc).summary.exposure;
+  assert.equal(plain.likelyCalls, plain.flaggedLikelyCalls);
+  assert.equal(plain.possibleCalls, plain.flaggedPossibleCalls);
 });
 
 test('exposure: a call with a likely and a possible finding counts once, as likely; notices never count', () => {
@@ -272,7 +370,7 @@ test('exposure: a call with a likely and a possible finding counts once, as like
     call('2026-06-02T01:30:00Z', p), // hours likely + revocation notice
     call('2026-06-02T14:00:00Z', p), // revocation notice only
   ];
-  const r = audit(calls, {}, [{ phone: p, addedMs: null, source: null }]); // + dnc possible on all three
+  const r = auditWith(PLAIN, calls, {}, [{ phone: p, addedMs: null, source: null }]); // + dnc possible on all three
   const ex = r.summary.exposure;
   assert.equal(ex.likelyCalls, 1);
   assert.equal(ex.possibleCalls, 2);
@@ -300,6 +398,7 @@ test('report shape: meta, summary keys, engine version from one constant', () =>
   assert.deepEqual(Object.keys(r.summary.exposure), [
     'likelyCalls', 'low', 'high', 'possibleCalls', 'possibleLow', 'possibleHigh',
     'repeatLikelyCalls', 'repeatLow', 'repeatHigh', 'perCallLow', 'perCallHigh', 'basis',
+    'flaggedLikelyCalls', 'flaggedPossibleCalls', 'byCategoryMap', // additions to the spec shape
   ]);
   JSON.stringify(r); // serialisable
 });
@@ -330,10 +429,13 @@ test('notes: the caveats that apply to this file, and only those', () => {
 
   const manual = audit([call('2026-06-01T14:00:00Z')], { dialing: 'manual' });
   assert.ok(has(manual, /dialed manually/));
-  const undated = audit([call('2026-06-01T14:00:00Z')], {}, [{ phone: '3055550101', addedMs: null, source: null }]);
+  const undated = auditWith(PLAIN, [call('2026-06-01T14:00:00Z')], {}, [{ phone: '3055550101', addedMs: null, source: null }]);
   assert.ok(has(undated, /do-not-call entries have no date/));
   assert.ok(has(undated, /Dollar exposure is arithmetic/));
-  assert.ok(has(undated, /per-call dollar range .* is not yet confirmed/));
+  const withParse = runAudit({ calls: [call('2026-06-01T14:00:00Z')], options: { timeWarnings: 1, parseNotes: ['1 row(s) have a wall-clock time that does not exist'] } });
+  assert.ok(has(withParse, /wall-clock time that does not exist/));
+  assert.ok(!has(withParse, /daylight-saving change \(a clock time/));
+  assert.ok(has(runAudit({ calls: [call('2026-06-01T14:00:00Z')], options: { timeWarnings: 1 } }), /daylight-saving change \(a clock time/));
   const empty = audit([]);
   assert.ok(has(empty, /No usable calls/));
   assert.deepEqual(empty.meta.dateRange, { fromMs: null, toMs: null });
@@ -390,8 +492,9 @@ test('auditText: a made-up VICIdial export end to end', () => {
   assert.equal(r.campaignFindings.length, 1); // 1 drop of 3 live + dropped: over 3%, tiny sample
   assert.equal(r.campaignFindings[0].tier, 'possible');
   assert.equal(r.campaignFindings[0].answeredLive, 2);
-  assert.equal(r.summary.exposure.likelyCalls, 5);
-  assert.equal(r.summary.exposure.low, 5 * EXTRAS.damages.per_call_low);
+  assert.equal(r.summary.exposure.flaggedLikelyCalls, 5);
+  assert.equal(r.summary.exposure.low, r.summary.exposure.likelyCalls * EXTRAS.damages.per_call_low);
+  for (const f of r.findings) assert.ok(f.citation && f.sourceUrl && f.message, JSON.stringify(f));
   assert.equal(r.summary.byCategory.revocation.notice, 1);
   assert.deepEqual(r.summary.byState, { FL: { likely: 2, possible: 0 }, NY: { likely: 3, possible: 0 } });
   assert.equal(r.meta.dispositions.NA.outcome, 'no_answer');
@@ -454,7 +557,9 @@ test('200,000 calls audit in a few seconds with the real modules', () => {
   console.log(`    200,000 calls: ${Math.round(ms)} ms, ${r.findings.length} findings, ${r.campaignFindings.length} campaign findings`);
   assert.equal(r.meta.callsAudited, 200000);
   assert.ok(r.findings.length > 1000);
-  for (const c of ['hours', 'attempts', 'dnc', 'revocation']) assert.ok(r.summary.byCategory[c].likely + r.summary.byCategory[c].possible > 0, c);
+  for (const c of ['hours', 'attempts', 'dnc', 'revocation']) {
+    assert.ok(r.summary.byCategory[c].likely + r.summary.byCategory[c].possible + r.summary.byCategory[c].notice > 0, c);
+  }
   assert.ok(r.campaignFindings.length > 0);
   // at most one finding per category per call
   const seen = new Set();

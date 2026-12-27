@@ -416,6 +416,12 @@ function startPage() {
     return [node];
   }
 
+  // The rule has its own column, so the copy of it inside the sentence is dropped on screen.
+  function shortMessage(f) {
+    const msg = f.message || '';
+    return f.citation ? msg.split(` (${f.citation})`).join('') : msg;
+  }
+
   // ------------------------------------------------------------ check-the-reading step
 
   function fillZones() {
@@ -714,11 +720,11 @@ function startPage() {
     for (const f of slice) {
       const lt = localOf(f, report.meta.exportTimezone);
       frag.append(h('tr', null,
-        h('td', { class: 'mono' }, `${lt.date}, ${lt.time}`, h('span', { class: 'tz' }, lt.abbr)),
+        h('td', { class: 'mono when' }, h('span', { class: 'when-date' }, lt.date), h('span', { class: 'when-time' }, lt.time, h('span', { class: 'tz' }, lt.abbr))),
         h('td', { class: 'mono' }, showPhone(f.phone)),
         h('td', null, f.state || '\u2014'),
         h('td', null, h('span', { class: `tier tier-${f.tier}` }, TIER_LABEL[f.tier] || f.tier)),
-        h('td', { class: 'what' }, h('span', { class: 'what-cat' }, CATEGORY_LABEL[f.category] || f.category), h('span', { class: 'what-msg' }, f.message || '')),
+        h('td', { class: 'what' }, h('span', { class: 'what-cat' }, CATEGORY_LABEL[f.category] || f.category), h('span', { class: 'what-msg' }, shortMessage(f))),
         h('td', { class: 'cite' }, citeNode(f.citation, f.sourceUrl, f.verified)),
       ));
     }
@@ -778,7 +784,8 @@ function startPage() {
       ? (() => {
         const a = dayIn(meta.dateRange.fromMs, meta.exportTimezone);
         const b = dayIn(meta.dateRange.toMs, meta.exportTimezone);
-        return a === b ? a : `${a} to ${b}`;
+        if (a === b) return a;
+        return a.slice(-4) === b.slice(-4) ? `${a.slice(0, -6)} to ${b}` : `${a} to ${b}`;
       })()
       : 'No dates';
     const figure = (label, value, sub) => h('div', { class: 'figure' }, h('p', { class: 'figure-label' }, label), h('p', { class: 'figure-value' }, value), h('p', { class: 'figure-sub' }, sub));
@@ -791,7 +798,7 @@ function startPage() {
           : (flagLikely ? `None of the ${plural(flagLikely, 'call')} flagged likely carries a per-call figure in the rule table` : 'No call was flagged as a likely violation')),
       figure('Flagged calls', fmtInt(flagged), `${fmtInt(flagLikely)} likely, ${fmtInt(flagPossible)} possible only`),
       figure('Calls checked', fmtInt(meta.callsAudited), `${fmtInt(meta.outbound)} outbound, ${fmtInt(meta.inbound)} inbound${meta.skipped && meta.skipped.length ? `, ${plural(meta.skipped.length, 'row')} left out` : ''}`),
-      figure('Date range', range, `Times read as ${String(meta.exportTimezone || '').replace(/_/g, ' ')}`),
+      figure('Dates of calls', range, `Times read as ${String(meta.exportTimezone || '').replace(/_/g, ' ')}`),
     );
 
     const note = $('exposure-note');
@@ -830,7 +837,7 @@ function startPage() {
         if (i) citeCell.append('; ');
         citeCell.append(...citeNode(citation, info.url, info.verified));
       });
-      if (list.length > 3) citeCell.append(h('span', { class: 'cite-more' }, ` and ${plural(list.length - 3, 'other rule')}`));
+      if (list.length > 3) citeCell.append(h('span', { class: 'cite-more' }, `; and ${plural(list.length - 3, 'other rule')}`));
       body.append(h('tr', null, h('th', { scope: 'row' }, CATEGORY_LABEL[cat]), cell(c.likely, 'n-likely'), cell(c.possible, 'n-possible'), cell(c.notice, ''), citeCell));
     }
   }
@@ -870,7 +877,7 @@ function startPage() {
       h('td', { class: `num n-${f.tier}` }, pct(f.rate)),
       h('td', { class: 'num' }, pct(f.limit)),
       h('td', null, h('span', { class: `tier tier-${f.tier}` }, TIER_LABEL[f.tier] || f.tier)),
-      h('td', { class: 'cite' }, citeNode(f.citation, f.sourceUrl, f.verified), f.message ? h('div', { class: 'what-msg' }, f.message) : null),
+      h('td', { class: 'cite' }, citeNode(f.citation, f.sourceUrl, f.verified), f.message ? h('div', { class: 'what-msg' }, shortMessage(f)) : null),
     )));
   }
 

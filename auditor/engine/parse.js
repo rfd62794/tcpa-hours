@@ -264,6 +264,8 @@ const RE_TIME_COMPACT = /^(\d{1,2})\s*([AaPp])\.?\s*[Mm]\.?$/; // "9 PM"
 const RE_DMY_NAME = /^(?:[A-Za-z]{3,9},?\s+)?(\d{1,2})[\s-]+([A-Za-z]{3,9})\.?,?[\s-]+(\d{4}|\d{2})(?:,?\s+(.+))?$/; // Tue, 03 Mar 2026 14:05:22
 const RE_MDY_NAME = /^(?:[A-Za-z]{3,9},?\s+)?([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})(?:,?\s+(?:at\s+)?(.+))?$/; // Mar 3, 2026 2:05 PM
 const RE_DIGITS = /^\d+$/;
+// Epoch values are accepted for 2000-2040 only; a wider window would swallow more 10-digit phones.
+const EPOCH_MAX_MS = 2208988800000;
 const RE_EXCEL = /^\d{5}(?:\.\d+)?$/;
 
 /** Parse a time of day. Returns { ok, hh, mm, ss, offsetMin (number|null) } or { ok:false, reason }. */
@@ -358,13 +360,13 @@ export function parseTimestampParts(raw, dayFirst = false) {
     }
     if (n === 9 || n === 10) {
       const ms = +s * 1000;
-      if (ms >= 946684800000 && ms < 4102444800000) return { ok: true, epochMs: ms };
-      return { ok: false, reason: 'epoch time outside 2000-2100' };
+      if (ms >= 946684800000 && ms < EPOCH_MAX_MS) return { ok: true, epochMs: ms };
+      return { ok: false, reason: 'epoch time outside 2000-2040' };
     }
     if (n === 13) {
       const ms = +s;
-      if (ms >= 946684800000 && ms < 4102444800000) return { ok: true, epochMs: ms };
-      return { ok: false, reason: 'epoch time outside 2000-2100' };
+      if (ms >= 946684800000 && ms < EPOCH_MAX_MS) return { ok: true, epochMs: ms };
+      return { ok: false, reason: 'epoch time outside 2000-2040' };
     }
     if (n === 5) return { ok: false, reason: 'looks like an Excel serial date; export the column as text' };
     if (n === 8 && (s.startsWith('19') || s.startsWith('20'))) {
@@ -673,6 +675,11 @@ const HEADER_NAMES = {
   leadId: ['lead id', 'leadid', 'lead', 'contact id', 'customer id', 'record id', 'vendor lead code', 'number1 id'],
 };
 
+// Phone headers that name the called end of a call (as opposed to "the customer's number").
+// Only with one of these does the calling-party column take over on inbound rows.
+const DIRECTIONAL_PHONE = new Set(['dnis', 'to', 'to number', 'called number', 'destination', 'destination number', 'dst',
+  'callee', 'called party', 'called', 'to phone', 'to phone number']);
+
 function findHeader(norm, names, taken) {
   for (const name of names) {
     for (let i = 0; i < norm.length; i++) {
@@ -768,8 +775,7 @@ export function guessMapping(headers, sampleRows = []) {
   if (tsIdx === undefined && !haveSamples) {
     tsIdx = tsCandidates.find((i) => !['date', 'time', 'day', 'call time'].includes(norm[i]) || !tsCandidates.some((j) => j !== i));
   }
-  if (tsIdx !== undefined) assign('timestamp', tsIdx);
-  else {
+  const tryPair = () => {
     const dateNames = HEADER_NAMES.date;
     const timeNames = HEADER_NAMES.time;
     let dIdx = null;
@@ -785,7 +791,17 @@ export function guessMapping(headers, sampleRows = []) {
     if (dIdx !== null && tIdx !== null) {
       assign('date', dIdx);
       assign('time', tIdx);
+      return true;
     }
+    return false;
+  };
+  if (tsIdx !== undefined) assign('timestamp', tsIdx);
+  else if (!tryPair() && haveSamples) {
+    // A header that plainly names a timestamp is trusted even when most sample cells are junk;
+    // the rows that cannot be read are then skipped one by one with a reason.
+    const loose = tsCandidates.find((i) => !['date', 'time', 'day', 'call time'].includes(norm[i]) &&
+      kinds.get(i) !== 'date' && kinds.get(i) !== 'time' && (kinds.get(i) === 'empty' || fraction(samples(i), isFullTs) >= 0.2));
+    if (loose !== undefined) assign('timestamp', loose);
   }
 
   // ---- phone --------------------------------------------------------------------------------
@@ -799,6 +815,13 @@ export function guessMapping(headers, sampleRows = []) {
   for (const name of HEADER_NAMES.fromPhone) {
     const i = norm.indexOf(name);
     if (i !== -1 && !taken.has(i) && i !== toIdx && phoneOk(i)) { fromIdx = i; break; }
+  }
+  if (toIdx === null && haveSamples) {
+    // same idea for a column plainly named as the phone whose samples are mostly damaged
+    for (const name of HEADER_NAMES.phone) {
+      const i = norm.indexOf(name);
+      if (i !== -1 && !taken.has(i) && i !== fromIdx && fraction(samples(i), isPhone) >= 0.2) { toIdx = i; break; }
+    }
   }
   if (toIdx !== null) assign('phone', toIdx);
 
@@ -902,9 +925,11 @@ export function guessMapping(headers, sampleRows = []) {
     // only a caller-ID style column exists: nothing tells us whom was called
     notes.push(`"${headers[fromIdx]}" looks like the calling number, not the number called; no called-number column was found.`);
   } else if (fromIdx !== null) {
-    if (columns.direction !== null) {
+    if (columns.direction !== null && DIRECTIONAL_PHONE.has(norm[columns.phone])) {
       inboundPhone = fromIdx;
       notes.push(`Outbound rows use "${headers[columns.phone]}" (the number called); inbound rows use "${headers[fromIdx]}" (the caller).`);
+    } else if (columns.direction !== null) {
+      notes.push(`Using "${headers[columns.phone]}" as the consumer's number on every row; "${headers[fromIdx]}" is taken to be your caller ID.`);
     } else {
       notes.push(`Using "${headers[columns.phone]}" as the number called; "${headers[fromIdx]}" is taken to be your caller ID. With no direction column every row counts as outbound.`);
     }
@@ -932,7 +957,7 @@ export function guessMapping(headers, sampleRows = []) {
 // normalizeCalls
 // ---------------------------------------------------------------------------------------------
 
-const SYSTEM_AGENTS = new Set(['VDAD', 'VDCL', 'VDAC', 'NONE', 'N/A', 'NA', 'NULL', '-', '[NONE]', '[DELETED]', 'SYSTEM', 'AUTO']);
+const SYSTEM_AGENTS = new Set(['VDAD', 'VDCL', 'VDAC', 'NONE', 'N/A', 'NA', 'NULL', '-', '[NONE]', '[DELETED]', 'SYSTEM', 'SYSTEM USER', 'AUTO']);
 
 function cell(row, idx) {
   if (idx === null || idx === undefined) return null;

@@ -408,7 +408,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   padding: 10px 0;
 }
 .dispo[open] { padding-bottom: 16px; }
-.dispo select { min-height: 34px; padding: 3px 8px; min-width: 190px; }
+.dispo select { min-height: 34px; padding: 3px 8px; min-width: 190px; max-width: 340px; }
+#dispo-table { max-width: 760px; }
+.what-msg { color: var(--ink-2); font-size: 14px; }
 .form-problem { color: var(--likely); font-weight: 500; margin: 16px 0 0; min-height: 0; }
 .form-problem:empty { display: none; }
 .check-actions { margin-top: 18px; }
@@ -548,10 +550,15 @@ table.data tbody th { font-weight: 600; }
 #category-table { min-width: 620px; }
 #campaign-table { min-width: 820px; }
 #recheck-table { min-width: 480px; }
-.findings { min-width: 940px; }
+.findings { min-width: 900px; }
 .findings td.what { min-width: 300px; }
 .findings .what-cat { font-weight: 600; display: block; }
 .findings .what-msg { color: var(--ink-2); font-size: 14px; }
+.findings .when span { display: block; }
+.findings .when-date { font-weight: 500; }
+.findings td.cite { min-width: 200px; max-width: 280px; }
+.figure:last-child .figure-value { font-size: 22px; line-height: 1.2; }
+.findings .when .tz { display: inline; }
 .findings .tz { color: var(--ink-3); font-size: 12px; margin-left: 4px; }
 
 .sort {

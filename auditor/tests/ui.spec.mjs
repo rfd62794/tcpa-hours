@@ -152,7 +152,7 @@ for (const width of [1280, 390]) {
   await page.fill('#filter-phone', '');
   await page.waitForTimeout(300);
   await page.click('#sort-time');
-  const times = await page.evaluate(() => [...document.querySelectorAll('#findings-body tr')].map((tr) => Date.parse(tr.cells[0].childNodes[0].textContent.replace(/a\.m\./, 'AM').replace(/p\.m\./, 'PM'))));
+  const times = await page.evaluate(() => [...document.querySelectorAll('#findings-body tr')].map((tr) => Date.parse((tr.cells[0].children[0].textContent + ' ' + tr.cells[0].children[1].childNodes[0].textContent).replace(/a\.m\./, 'AM').replace(/p\.m\./, 'PM'))));
   check(times.every((t, i) => i === 0 || t >= times[i - 1] - 4 * 3600e3), 'sorting by time orders the rows');
   check((await page.locator('#findings-table th[aria-sort="ascending"]').count()) === 1, 'sorted column is announced');
 

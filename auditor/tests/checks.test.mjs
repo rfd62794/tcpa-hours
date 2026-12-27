@@ -208,6 +208,19 @@ test('attempts: unanswered calls do not count toward or break a "completed" cap'
   assert.equal(checkAttempts(edge, ctx({ dialing: 'auto' })).length, 0);
 });
 
+test('attempts: a cap with an effective date cannot be broken before it; an exemption the log cannot show is named', () => {
+  const extras = { ...EXTRAS, attempt_caps: { GA: { max_calls: 3, window_hours: 24, autodialed_only: false, counts: 'attempts', citation: 'Test cap', source_url: 'https://example.test/cap', effective: '2026-06-02', ebr_exempt: true } } };
+  const c = ctx({ extras });
+  const early = [0, 1, 2, 3].map((h) => call(Date.parse('2026-06-01T12:00:00Z') + h * HOUR, '4045550101'));
+  assert.equal(checkAttempts(early, c).length, 0);
+  // three calls the evening before count toward a 4th placed on the effective date
+  const across = [20, 21, 22, 25].map((h) => call(Date.parse('2026-06-01T00:00:00Z') + h * HOUR, '4045550102'));
+  const f = checkAttempts(across, c);
+  assert.deepEqual(f.map((x) => x.row), [across[3].row]);
+  assert.match(f[0].message, /Georgia exempts callers that have an established business relationship/);
+  assert.equal(f[0].citation, 'Test cap');
+});
+
 test('attempts: no caps in the data means no findings', () => {
   const calls = [0, 1, 2, 3].map((h) => call(T0 + h * HOUR));
   assert.deepEqual(checkAttempts(calls, ctx({ extras: { ...EXTRAS, attempt_caps: {} } })), []);
@@ -217,24 +230,48 @@ test('attempts: no caps in the data means no findings', () => {
 
 const added = (iso) => Date.parse(iso);
 
-test('dnc national: calendar-day grace, flagged only after entry date + grace_days', () => {
-  assert.equal(EXTRAS.dnc.national.grace_days, 31);
+test('dnc national: possible while a compliant registry copy might lack the number, likely after that', () => {
+  const grace = EXTRAS.dnc.national.grace_days;
+  assert.equal(grace, 31);
   const list = [{ phone: '3055550110', addedMs: added('2026-06-01T00:00:00Z'), source: 'national' }];
   const calls = [
-    call('2026-05-20T15:00:00Z', '3055550110'), // before the entry
-    call('2026-06-20T15:00:00Z', '3055550110'), // inside the grace period
-    call('2026-07-02T23:59:00Z', '3055550110'), // day 31: still inside
-    call('2026-07-03T00:01:00Z', '3055550110'), // day 32: flagged
+    call('2026-05-20T15:00:00Z', '3055550110'), // before the entry: nothing
+    call('2026-06-01T15:00:00Z', '3055550110'), // the entry's own date: nothing (order unknowable)
+    call('2026-06-02T15:00:00Z', '3055550110'), // 1 day after: possible
+    call('2026-07-02T23:59:00Z', '3055550110'), // day 31: still possible
+    call('2026-07-03T00:01:00Z', '3055550110'), // day 32: likely
   ];
   const f = checkDnc(calls, list, ctx());
-  assert.equal(f.length, 1);
-  assert.equal(f[0].row, calls[3].row);
-  assert.equal(f[0].tier, 'likely');
-  assert.equal(f[0].category, 'dnc');
-  assert.equal(f[0].citation, EXTRAS.dnc.national.citation);
-  assert.equal(f[0].sourceUrl, EXTRAS.dnc.national.source_url);
-  assert.match(f[0].message, /Called 32 days after this number was added to the National Do Not Call Registry on Mon Jun 1, 2026; the rule allows 31 days/);
-  assert.equal(f[0].state, 'FL');
+  assert.deepEqual(f.map((x) => [x.row, x.tier]), [[calls[2].row, 'possible'], [calls[3].row, 'possible'], [calls[4].row, 'likely']]);
+  assert.equal(f[2].category, 'dnc');
+  assert.equal(f[2].source, 'national');
+  assert.equal(f[2].citation, EXTRAS.dnc.national.citation);
+  assert.equal(f[2].sourceUrl, EXTRAS.dnc.national.source_url);
+  assert.match(f[2].message, /Called 32 days after this number was added to the National Do Not Call Registry on Mon Jun 1, 2026; a copy of the registry no more than 31 days old/);
+  assert.match(f[0].message, /Called 1 day after .* might not have had the number yet/);
+  assert.equal(f[2].state, 'FL');
+});
+
+test('dnc internal: requests from before the business-day rule took effect use the earlier calendar-day period', () => {
+  const extras = { ...EXTRAS, dnc: { ...EXTRAS.dnc, internal: { ...EXTRAS.dnc.internal, business_days: 10, previous_days: 30, effective: '2025-04-11' } } };
+  const c = ctx({ extras });
+  const p = '3055550119';
+  // Request Mon Mar 3, 2025: old deadline Apr 2 (30 days). Calls before the change:
+  const before = [call('2025-03-20T15:00:00Z', p), call('2025-04-02T15:00:00Z', p), call('2025-04-03T15:00:00Z', p)];
+  const f = checkDnc(before, [{ phone: p, addedMs: added('2025-03-03T12:00:00Z'), source: 'internal' }], c);
+  assert.deepEqual(f.map((x) => [x.row, x.tier]), [[before[2].row, 'likely']]);
+  assert.match(f[0].message, /Called 31 days after .* allowed 30 days to stop calling/);
+  // Request Tue Apr 1, 2025: new deadline Apr 15 (10 business days), old deadline May 1.
+  const q = '3055550129';
+  const across = [call('2025-04-10T15:00:00Z', q), call('2025-04-15T15:00:00Z', q), call('2025-04-16T15:00:00Z', q), call('2025-05-01T15:00:00Z', q), call('2025-05-02T15:00:00Z', q)];
+  const g = checkDnc(across, [{ phone: q, addedMs: added('2025-04-01T12:00:00Z'), source: 'internal' }], c);
+  assert.deepEqual(g.map((x) => [x.row, x.tier]), [[across[2].row, 'possible'], [across[3].row, 'possible'], [across[4].row, 'likely']]);
+  assert.match(g[0].message, /before the 10 business days limit took effect on Fri Apr 11, 2025/);
+  // A request on or after the effective date: business days only.
+  const r = '3055550139';
+  const after = [call('2025-04-28T15:00:00Z', r), call('2025-04-29T15:00:00Z', r)];
+  const h = checkDnc(after, [{ phone: r, addedMs: added('2025-04-14T12:00:00Z'), source: 'internal' }], c);
+  assert.deepEqual(h.map((x) => [x.row, x.tier]), [[after[1].row, 'likely']]);
 });
 
 test('dnc internal: business-day grace', () => {
@@ -247,6 +284,7 @@ test('dnc internal: business-day grace', () => {
   const f = checkDnc(calls, list, ctx());
   assert.deepEqual(f.map((x) => x.row), [calls[1].row]);
   assert.equal(f[0].tier, 'likely');
+  assert.equal(f[0].source, 'internal');
   assert.equal(f[0].citation, EXTRAS.dnc.internal.citation);
   assert.match(f[0].message, /Called 11 business days after .* your internal do-not-call list .* allows 10 business days/);
   // a federal holiday in the span pushes the deadline a day
@@ -302,12 +340,12 @@ test('dnc: dates are local dates in the export time zone; no location falls back
   const list = [{ phone: '8005550118', addedMs: added('2026-06-02T02:00:00Z'), source: 'national' }];
   const calls = [call('2026-07-03T03:00:00Z', '8005550118'), call('2026-07-03T06:00:00Z', '8005550118')];
   const f = checkDnc(calls, list, ctx({ exportTimezone: 'EST5' }));
-  assert.deepEqual(f.map((x) => x.row), [calls[1].row]);
-  assert.equal(f[0].state, null);
-  assert.equal(f[0].timezone, 'EST5');
-  assert.equal(f[0].localTime, '2026-07-03T01:00');
-  // in UTC both calls are on Jul 3 = day 31 after Jun 2: neither is flagged
-  assert.equal(checkDnc(calls, list, ctx({ exportTimezone: 'UTC' })).length, 0);
+  assert.deepEqual(f.map((x) => x.tier), ['possible', 'likely']);
+  assert.equal(f[1].state, null);
+  assert.equal(f[1].timezone, 'EST5');
+  assert.equal(f[1].localTime, '2026-07-03T01:00');
+  // in UTC both calls are on Jul 3 = day 31 after Jun 2: both still inside the 31 days
+  assert.deepEqual(checkDnc(calls, list, ctx({ exportTimezone: 'UTC' })).map((x) => x.tier), ['possible', 'possible']);
 });
 
 // ---------------------------------------------------------------- revocation
@@ -399,6 +437,20 @@ test('revocation: day 0 is the local date in the export time zone', () => {
   const calls = [call('2026-06-02T02:00:00Z', p, { outcome: 'dnc_request' }), call('2026-06-16T12:00:00Z', p)];
   assert.equal(checkRevocation(calls, ctx({ exportTimezone: 'UTC' }))[0].tier, 'notice');
   assert.equal(checkRevocation(calls, ctx({ exportTimezone: 'EST5' }))[0].tier, 'likely');
+});
+
+test('revocation: a call over the allowance but before the limit began is possible', () => {
+  const extras = { ...EXTRAS, revocation: { ...EXTRAS.revocation, business_days: 10, history: [{ from: '2025-04-11' }, { from: '2026-11-25' }] } };
+  const p = '3055550128';
+  const calls = [
+    call('2025-03-03T15:00:00Z', p, { outcome: 'dnc_request' }),
+    call('2025-03-10T15:00:00Z', p), // inside
+    call('2025-04-01T15:00:00Z', p), // over, before the limit began
+    call('2025-04-11T15:00:00Z', p), // over, on the day it began
+  ];
+  const f = checkRevocation(calls, ctx({ extras }));
+  assert.deepEqual(f.map((x) => x.tier), ['notice', 'possible', 'likely']);
+  assert.match(f[1].message, /took effect on Fri Apr 11, 2025, after this call/);
 });
 
 test('revocation: no opt-outs, no findings', () => {
