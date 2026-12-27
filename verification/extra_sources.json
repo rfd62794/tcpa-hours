@@ -4,5 +4,11 @@
  ],
  "rules/states.json#states/OK": [
   "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66258"
+ ],
+ "rules/states.json#states/SD": [
+  "https://sdlegislature.gov/api/Statutes/37-30-28.html"
+ ],
+ "rules/states.json#states/SC": [
+  "https://www.scstatehouse.gov/code/t16c017.php"
  ]
 }

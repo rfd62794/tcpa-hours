@@ -20,6 +20,15 @@ function toMs(s) {
 const spans = (list) => (list || []).map(([a, b]) => [toMs(a), toMs(b)]);
 const week = (spec) => DATA.weekdays.map((day) => spans((spec || {})[day]));
 
+function earlier(obj) {
+  const { previous, effective, ...base } = obj;
+  const { before, ...changes } = previous;
+  return { ...base, ...changes };
+}
+
+function dateKey(y, m, d) { return y * 10000 + m * 100 + d; }
+function isoKey(iso) { return dateKey(+iso.slice(0, 4), +iso.slice(5, 7), +iso.slice(8, 10)); }
+
 function compileRule(obj) {
   return Object.freeze({
     jurisdiction: obj.jurisdiction,
@@ -37,6 +46,10 @@ function compileRule(obj) {
     autodialerWindows: obj.autodialer_windows && Object.keys(obj.autodialer_windows).length
       ? week(obj.autodialer_windows) : null,
     alsoCheckTimezone: obj.also_check_timezone || null,
+    disputed: obj.disputed || null,
+    // The rule as it stood before `previousBefore` (a date key), for calls made earlier.
+    previousBefore: obj.previous ? isoKey(obj.previous.before) : 0,
+    previous: obj.previous ? compileRule(earlier(obj)) : null,
   });
 }
 
@@ -71,9 +84,6 @@ export function rulesFor(state, autodialed = true) {
 
 const H = DATA.holidays;
 export const HOLIDAY_YEARS = Object.freeze([H.years[0], H.years[1]]);
-const dateKey = (y, m, d) => y * 10000 + m * 100 + d;
-const isoKey = (iso) => dateKey(+iso.slice(0, 4), +iso.slice(5, 7), +iso.slice(8, 10));
-
 const FEDERAL_DAYS = new Set(H.federal.map(isoKey));
 // state -> Map(dateKey -> [label, local-only flag, label when local days are left out])
 const STATE_DAYS = new Map();
@@ -100,6 +110,18 @@ export function holidayName(y, m, d, state, localHolidays = true) {
     return localHolidays ? hit[0] : hit[2];
   }
   return FEDERAL_DAYS.has(key) ? H.federalLabel : null;
+}
+
+// A finding rests on a disputed reading when the whole state rule is disputed, or only the
+// disputed part of it (the autodialer window, or just its later start) was missed.
+function disputeFor(rule, clock, onlyAuto) {
+  const d = rule.disputed;
+  if (!d) return null;
+  if (d.scope === 'all') return d.note;
+  if (!onlyAuto) return null;
+  if (d.scope === 'autodialer') return d.note;
+  const first = rule.autodialerWindows && rule.autodialerWindows[clock.weekday][0];
+  return first && clock.msOfDay < first[0] ? d.note : null;
 }
 
 // ---- the check --------------------------------------------------------------------------
@@ -138,6 +160,7 @@ function violation(kind, rule, local, name, reason, dependsOnAutodialer, fixedZo
     ruleName: rule.name,
     verified: rule.verified,
     fixedZone,                              // set when the miss is in the rule's fixed zone
+    disputed: null,                         // why this finding rests on a disputed reading
   };
 }
 
@@ -152,7 +175,8 @@ export function evaluateCandidate(tsMs, cand, { autodialed = true, localHolidays
   let holidayKnown = false;
   let holidayLabel = null;
   for (let r = 0; r < rules.length; r++) {
-    const rule = rules[r];
+    let rule = rules[r];
+    if (rule.previous !== null && dateKey(local.y, local.m, local.d) < rule.previousBefore) rule = rule.previous;
     const needsHoliday = rule.holidayWindows !== null || rule.holidaysBanned;
     if (needsHoliday && !holidayKnown) {
       holidayLabel = holidayName(local.y, local.m, local.d, cand.state, localHolidays);
@@ -182,8 +206,10 @@ export function evaluateCandidate(tsMs, cand, { autodialed = true, localHolidays
       const reason = fixedZone === null
         ? `${DAY_NAMES[missed.weekday]} ${hhmm(missed)} local time in ${where} is outside the calling hours of ${what}`
         : `${DAY_NAMES[missed.weekday]} ${hhmm(missed)} in ${fixedZone} is outside the calling hours of ${what}, which names a fixed standard time`;
-      out.push(violation(onlyHoliday ? 'holiday' : 'hours', rule, local,
-        onlyHoliday ? holidayLabel : null, reason, onlyAuto, fixedZone));
+      const found = violation(onlyHoliday ? 'holiday' : 'hours', rule, local,
+        onlyHoliday ? holidayLabel : null, reason, onlyAuto, fixedZone);
+      found.disputed = disputeFor(rule, missed, onlyAuto);
+      out.push(found);
     }
     if (rule.holidaysBanned && todayIsHoliday) {
       const where = `${cand.state || '??'} (${cand.timezone}, from ${cand.source})`;

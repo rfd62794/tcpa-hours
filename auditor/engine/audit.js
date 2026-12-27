@@ -132,7 +132,7 @@ export function createAudit(deps) {
           candTouched = true;
           const localOnly = kind === 'holiday' && localOnlyDays.has(`${v.jurisdiction}|${String(v.localTime || '').slice(0, 10)}`);
           const dialAssumed = v.autodialerOnly && mode === 'unknown';
-          const holds = !dialAssumed && !localOnly;
+          const holds = !dialAssumed && !localOnly && !v.disputed;
           if (holds) candHolds = true;
           if (holds && v.jurisdiction === 'US') candFederal = true;
           const score = (holds ? 2 : 0) + (v.jurisdiction !== 'US' ? 1 : 0);
@@ -169,6 +169,7 @@ export function createAudit(deps) {
       if (best.localOnly) {
         message += ' This day is a legal holiday only in some counties or parishes of the state, and the file cannot show which one the number is in.';
       }
+      if (v.disputed) message += ` ${v.disputed}`;
       if (best.dialAssumed) {
         message += ' This rule covers autodialed calls only and the file does not say how the call was dialed.';
       }
@@ -372,6 +373,7 @@ export function createAudit(deps) {
     let unknownMode = 0;
     let optOutRows = 0;
 
+    const unconfirmedStates = new Set();
     for (const call of calls) {
       if (call.tsMs < fromMs) fromMs = call.tsMs;
       if (call.tsMs > toMs) toMs = call.tsMs;
@@ -387,6 +389,10 @@ export function createAudit(deps) {
       if (cands.length === 0) {
         noLocation += 1;
         continue;
+      }
+      for (const c of cands) {
+        const rec = c.state && data.states && data.states[c.state];
+        if (rec && rec.independently_confirmed === false) unconfirmedStates.add(c.state);
       }
       const result = deps.checkHours(
         call.tsMs,
@@ -457,18 +463,22 @@ export function createAudit(deps) {
     };
 
     const parseNotes = Array.isArray(options.parseNotes) ? options.parseNotes : null;
-    const notes = buildNotes({ meta, findings, campaignFindings, summary, dncList, unknownMode, optOutRows, calls, parseNotes });
+    const notes = buildNotes({ meta, findings, campaignFindings, summary, dncList, unknownMode, optOutRows, calls, parseNotes, unconfirmedStates });
     return { meta, findings, campaignFindings, summary, notes };
   }
 
   // ------------------------------------------------------------ notes
 
-  function buildNotes({ meta, findings, campaignFindings, summary, dncList, unknownMode, optOutRows, calls, parseNotes }) {
+  function buildNotes({ meta, findings, campaignFindings, summary, dncList, unknownMode, optOutRows, calls, parseNotes, unconfirmedStates }) {
     const notes = [];
     if (calls.length === 0) {
       notes.push('No usable calls were found in the file, so nothing was checked.');
     }
 
+    if (unconfirmedStates.size > 0) {
+      const names = [...unconfirmedStates].sort().map((s) => stateName(s) || s).join(', ');
+      notes.push(`This file has calls to states whose rule has not been confirmed by a second, independent reading of the law: ${names}. A clean result there is less certain.`);
+    }
     // Unverified rule entries that findings (or the dollar figures) rest on.
     const unverified = new Map();
     for (const f of findings) if (f.verified === false) unverified.set(f.citation, (unverified.get(f.citation) || 0) + 1);

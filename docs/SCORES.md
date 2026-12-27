@@ -19,3 +19,19 @@ bugs and measure misses; they are not a marketing claim.
 
 Once a fix is made from a set's detail, that set is no longer unseen. A final claim needs a new
 set.
+
+## After fixes made from set A's detail (these sets are no longer unseen)
+
+Dated Pennsylvania rule, South Dakota's Sunday and 9-to-9 rule, South Carolina's recorded-message
+limit, and disputed readings shown as possible.
+
+| Set | Planted | Caught likely | Caught possible | Missed | False likely | False possible |
+|---|---|---|---|---|---|---|
+| A | 180 | 177 | 3 | 0 | 0 | 5 |
+| B | 122 | 121 | 1 | 0 | 0 | 14 |
+
+## Statute text re-read without the rule table
+
+Two passes of blind readers over all 52 jurisdictions: 37 matched, 9 not confirmed (AR, GA, HI,
+IL, MS, NH, NM, PR, TN), 6 differed (CA and ME on time-zone wording only; MI and OK shown as
+possible; SC's extra limit added and shown as possible; SD added).

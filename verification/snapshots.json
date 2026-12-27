@@ -147,6 +147,20 @@
    "status": "quote_found",
    "unreachable_streak": 0
   },
+  "rules/states.json#states/SC": {
+   "checked_at": "2026-12-27T04:44:13Z",
+   "last_ok": "2026-12-27T04:44:13Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/SD": {
+   "checked_at": "2026-12-27T04:44:13Z",
+   "last_ok": "2026-12-27T04:44:13Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
   "rules/states.json#states/UT": {
    "checked_at": "2026-12-27T00:11:37Z",
    "last_ok": "2026-12-27T00:11:37Z",
@@ -333,6 +347,42 @@
    "last_error": null,
    "last_http_status": 200,
    "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://sdlegislature.gov/api/Statutes/37-30-28.html": {
+   "first_seen": "2026-12-27T04:44:13Z",
+   "hash": "text:84bff98bfd398caca4fc651246eb202f2cac924c0a3f620121a77088bcd3b86f",
+   "history": [
+    {
+     "hash": "text:84bff98bfd398caca4fc651246eb202f2cac924c0a3f620121a77088bcd3b86f",
+     "method": "html",
+     "seen": "2026-12-27T04:44:13Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T04:44:13Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://sdlegislature.gov/api/Statutes/37-30A-3.html": {
+   "first_seen": "2026-12-27T04:44:13Z",
+   "hash": "text:d4f2849a9c33841e43227ad12e779b4e6d9631544a1866a64011b97743b079c3",
+   "history": [
+    {
+     "hash": "text:d4f2849a9c33841e43227ad12e779b4e6d9631544a1866a64011b97743b079c3",
+     "method": "html",
+     "seen": "2026-12-27T04:44:13Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T04:44:13Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
    "recent_changes": [],
    "volatile": false
   },
@@ -524,6 +574,42 @@
    "last_error": null,
    "last_http_status": 200,
    "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.scstatehouse.gov/code/t16c017.php": {
+   "first_seen": "2026-12-27T04:44:13Z",
+   "hash": "text:7ddfd60482f32de9ec39c2bbdebe099555110a17a5d3169e2ccb9992dbb45c51",
+   "history": [
+    {
+     "hash": "text:7ddfd60482f32de9ec39c2bbdebe099555110a17a5d3169e2ccb9992dbb45c51",
+     "method": "html",
+     "seen": "2026-12-27T04:44:13Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T04:44:13Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.scstatehouse.gov/code/t37c021.php": {
+   "first_seen": "2026-12-27T04:44:13Z",
+   "hash": "text:439d31e92440757634e2d733cad87e0464e516ff3d5eeb097738a1acdcde467f",
+   "history": [
+    {
+     "hash": "text:439d31e92440757634e2d733cad87e0464e516ff3d5eeb097738a1acdcde467f",
+     "method": "html",
+     "seen": "2026-12-27T04:44:13Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T04:44:13Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
    "recent_changes": [],
    "volatile": false
   }

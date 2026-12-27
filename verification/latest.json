@@ -1,14 +1,14 @@
 {
- "checked_at": "2026-12-27T00:11:37Z",
- "scope": "partial run: --only-hosts apps.legislature.ky.gov,le.utah.gov,legis.la.gov,malegislature.gov,mgaleg.maryland.gov,oklegislature.gov,statutes.capitol.texas.gov,webserver.rilegislature.gov,www.ecfr.gov,www.federalregister.gov,www.govinfo.gov,www.law.cornell.edu,www.leg.state.fl.us,www.oregonlegislature.gov,www.palegis.us",
- "records_checked": 22,
+ "checked_at": "2026-12-27T04:44:13Z",
+ "scope": "partial run: --only SD,SC",
+ "records_checked": 24,
  "counts": {
   "quote_missing": 1,
   "unreachable": 1,
   "pdf_unparsed": 0,
   "changed": 0,
   "no_quote": 3,
-  "quote_found": 17,
+  "quote_found": 19,
   "unchanged": 0
  },
  "quote_missing": [
@@ -18,8 +18,7 @@
   "rules/states.json#states/OK"
  ],
  "changelog_lines": [
-  "- first run (partial: only some records were checked): 22 records (quote_missing 1, unreachable 1, no_quote 3, quote_found 17)",
-  "- **QUOTE MISSING** on first check: MD (Md. Code, Com. Law § 14-4502(c)(1)-(2) (Stop the Spam Calls Act of 2023)) https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=14-4502&enactments=false - 1 of 2 quote parts found on the page"
+  "- first check of new records (partial: only some records were checked): 2 records (quote_found 2)"
  ],
  "records": [
   {
@@ -654,7 +653,67 @@
    "unreachable_streak": 0,
    "previous_status": null,
    "missing_since": null
+  },
+  {
+   "id": "rules/states.json#states/SC",
+   "jurisdiction": "SC",
+   "file": "rules/states.json",
+   "path": "states/SC",
+   "citation": "S.C. Code Ann. §§ 37-21-30, 16-17-446(C)(3)",
+   "source_url": "https://www.scstatehouse.gov/code/t37c021.php",
+   "extra_urls": [
+    "https://www.scstatehouse.gov/code/t16c017.php"
+   ],
+   "verified_in_data": true,
+   "retrieved": "2026-12-27",
+   "status": "quote_found",
+   "reason": "first successful check of this page",
+   "http_status": 200,
+   "final_url": "https://www.scstatehouse.gov/code/t37c021",
+   "text_hash": "multi:8e45692c0b75d7a8fb063f183d207a09c7737725e105efa7298b9af662312488",
+   "extracted_with": "html",
+   "page_changed": false,
+   "volatile_page": false,
+   "matched_fraction": 1.0,
+   "match_level": "tolerant",
+   "parts_total": 2,
+   "parts_found": 2,
+   "missing_parts": [],
+   "checked_at": "2026-12-27T04:44:13Z",
+   "unreachable_streak": 0,
+   "previous_status": null,
+   "missing_since": null
+  },
+  {
+   "id": "rules/states.json#states/SD",
+   "jurisdiction": "SD",
+   "file": "rules/states.json",
+   "path": "states/SD",
+   "citation": "S.D. Codified Laws §§ 37-30A-3(2), 37-30-28",
+   "source_url": "https://sdlegislature.gov/api/Statutes/37-30A-3.html",
+   "extra_urls": [
+    "https://sdlegislature.gov/api/Statutes/37-30-28.html"
+   ],
+   "verified_in_data": true,
+   "retrieved": "2026-12-27",
+   "status": "quote_found",
+   "reason": "first successful check of this page",
+   "http_status": 200,
+   "final_url": null,
+   "text_hash": "multi:c5bfd55805170c28d9cedc053f418bb7d392b2ee814d539bee69f23e3460699d",
+   "extracted_with": "html",
+   "page_changed": false,
+   "volatile_page": false,
+   "matched_fraction": 1.0,
+   "match_level": "exact",
+   "parts_total": 2,
+   "parts_found": 2,
+   "missing_parts": [],
+   "checked_at": "2026-12-27T04:44:13Z",
+   "unreachable_streak": 0,
+   "previous_status": null,
+   "missing_since": null
   }
  ],
- "note": "PARTIAL: the last run checked only some records (partial run: --only-hosts apps.legislature.ky.gov,le.utah.gov,legis.la.gov,malegislature.gov,mgaleg.maryland.gov,oklegislature.gov,statutes.capitol.texas.gov,webserver.rilegislature.gov,www.ecfr.gov,www.federalregister.gov,www.govinfo.gov,www.law.cornell.edu,www.leg.state.fl.us,www.oregonlegislature.gov,www.palegis.us). Records it did not check keep their earlier result, or are absent if never checked."
+ "note": "PARTIAL: the last run checked only some records (partial run: --only SD,SC). Records it did not check keep their earlier result, or are absent if never checked."
 }

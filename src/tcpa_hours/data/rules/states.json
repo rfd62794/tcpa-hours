@@ -91,7 +91,8 @@
       "notes": "Confirmed 2026-12-03 on the Arkansas Attorney General's Do Not Call/Telemarketing page (modified 2024-11-16): it gives only the FTC 8 a.m.-9 p.m. rule, and its 'Arkansas Law' section has no hours. Act 677 of 2019 (spoofing/robocall penalties) adds none. § 4-99-405(3) makes the FTC rule state-enforceable (read via FindLaw 2026-11-04). Federal 8am-9pm applies.",
       "jurisdiction": "AR",
       "name": "Arkansas",
-      "retrieved": "2026-12-03"
+      "retrieved": "2026-12-03",
+      "independently_confirmed": false
     },
     {
       "has_state_hours": false,
@@ -452,7 +453,8 @@
       "jurisdiction": "GA",
       "name": "Georgia",
       "retrieved": "2026-12-03",
-      "autodialer_only": true
+      "autodialer_only": true,
+      "independently_confirmed": false
     },
     {
       "has_state_hours": true,
@@ -513,7 +515,8 @@
       "notes": "Same window as federal. § 481P-3(5) bars ringing more than 10 times; (6) bars repeated/continuous annoying calls (no numeric cap). Chapter 481P exemptions not reviewed.",
       "jurisdiction": "HI",
       "name": "Hawaii",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-11-04",
+      "independently_confirmed": false
     },
     {
       "has_state_hours": false,
@@ -654,7 +657,8 @@
             "21:00"
           ]
         ]
-      }
+      },
+      "independently_confirmed": false
     },
     {
       "has_state_hours": true,
@@ -1086,7 +1090,11 @@
       "notes": "Criminal 'malicious use' statute: requires malice and intent to harass/annoy/disturb peace, so its reach to ordinary telemarketing is debatable, but compliance vendors uniformly treat it as a 9am-9pm curfew. The Michigan Home Solicitation Sales Act telephone provisions (MCL 445.111-445.111e) contain no hours. Time measured when received (called party's local). The hours sit in a criminal statute about calls made to harass; applied here anyway as the cautious choice.",
       "jurisdiction": "MI",
       "name": "Michigan",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-11-04",
+      "disputed": {
+        "scope": "all",
+        "note": "Michigan's 9 a.m. to 9 p.m. window comes from a harassment statute (MCL 750.540e). Two independent readings of Michigan's telemarketing statutes found no state calling hours."
+      }
     },
     {
       "has_state_hours": true,
@@ -1265,7 +1273,8 @@
       "jurisdiction": "MS",
       "name": "Mississippi",
       "retrieved": "2026-11-04",
-      "also_check_timezone": "Etc/GMT+6"
+      "also_check_timezone": "Etc/GMT+6",
+      "independently_confirmed": false
     },
     {
       "has_state_hours": true,
@@ -1534,7 +1543,8 @@
       "notes": "Read the full RSA 359-E on the official General Court site: no time-of-day or day-of-week restriction. RSA 359-E:8, II requires certain telemarketers to comply with the FTC Telemarketing Sales Rule (16 C.F.R. part 310) for calls within NH, which itself carries the 8am-9pm window (16 CFR 310.4(c)) - i.e., federal hours by incorporation, nothing stricter.",
       "jurisdiction": "NH",
       "name": "New Hampshire",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-11-04",
+      "independently_confirmed": false
     },
     {
       "has_state_hours": true,
@@ -1656,7 +1666,8 @@
       "notes": "Existing statutory text confirmed on official nmlegis.gov in 2020 HB 78 (which amended other parts of 57-12-22 but left (B)(5) unchanged); current text also matches Justia 2021. No Sunday/holiday rule. 'Telephone solicitation' (57-12-22(D)(4)) excludes calls with prior express invitation/permission, established business relationship, political/poll calls, and licensed real estate brokers. Statute does not specify whose time zone; assume called party's.",
       "jurisdiction": "NM",
       "name": "New Mexico",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-11-04",
+      "independently_confirmed": false
     },
     {
       "has_state_hours": true,
@@ -1901,6 +1912,10 @@
             "20:00"
           ]
         ]
+      },
+      "disputed": {
+        "scope": "autodialer_start",
+        "note": "Oklahoma's 9 a.m. start for autodialed calls (15 O.S. § 755.1) has not been confirmed by an independent reading."
       }
     },
     {
@@ -2019,7 +2034,56 @@
       "jurisdiction": "PA",
       "name": "Pennsylvania",
       "retrieved": "2026-11-04",
-      "effective": "2026-10-18"
+      "effective": "2026-10-18",
+      "previous": {
+        "before": "2026-10-18",
+        "citation": "73 P.S. § 2245(a)(1) (before Act 47 of 2026)",
+        "windows": {
+          "mon": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "sat": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ],
+          "sun": [
+            [
+              "08:00",
+              "21:00"
+            ]
+          ]
+        },
+        "holidays_banned": true
+      }
     },
     {
       "has_state_hours": true,
@@ -2080,7 +2144,8 @@
       "notes": "Read the act on the official OGP (Oficina de Gerencia y Presupuesto) legal library. Original 2003 text; later amendments not checked. No Sunday/holiday rule. Art. 7 exemptions shown relate to recordkeeping (Art. 6), not necessarily the hours rule. 'A una residencia' - mobile coverage unclear.",
       "jurisdiction": "PR",
       "name": "Puerto Rico",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-11-04",
+      "independently_confirmed": false
     },
     {
       "has_state_hours": true,
@@ -2140,10 +2205,10 @@
     },
     {
       "has_state_hours": true,
-      "citation": "S.C. Code Ann. § 37-21-30",
+      "citation": "S.C. Code Ann. §§ 37-21-30, 16-17-446(C)(3)",
       "source_url": "https://www.scstatehouse.gov/code/t37c021.php",
       "source_type": "statute",
-      "quote": "A telephone solicitor may not initiate, or cause to be initiated, a telephone solicitation at any time other than between 8:00 a.m. and 9:00 p.m. local time at the consumer's location unless the telephone solicitor has obtained the prior written consent of the consumer.",
+      "quote": "A telephone solicitor may not initiate, or cause to be initiated, a telephone solicitation at any time other than between 8:00 a.m. and 9:00 p.m. local time at the consumer's location unless the telephone solicitor has obtained the prior written consent of the consumer. | \"are prohibited after seven p.m. or before eight a.m.\"",
       "windows": {
         "mon": [
           [
@@ -2197,15 +2262,113 @@
       "notes": "Same as federal; prior written consent waives. No Sunday/religious holiday rule found in current code (contrary to some recollections). 'Telephone solicitation' (37-21-20(6)) excludes EBR, prior express written permission, personal relationship, Title 38 insurance licensees, TCPA-compliant political calls; the text says those exclusions do not apply for § 37-21-70 but is silent re § 37-21-30 - treat EBR calls as possibly outside the hours rule. Quote assembled from three fetched fragments.",
       "jurisdiction": "SC",
       "name": "South Carolina",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-12-27",
+      "autodialer_windows": {
+        "mon": [
+          [
+            "08:00",
+            "19:00"
+          ]
+        ],
+        "tue": [
+          [
+            "08:00",
+            "19:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "19:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "19:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "19:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "19:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "19:00"
+          ]
+        ]
+      },
+      "disputed": {
+        "scope": "autodialer",
+        "note": "South Carolina's 7 p.m. limit on recorded-message calls (S.C. Code § 16-17-446(C)(3)) may not be enforceable: the code page cites Cahaly v. LaRosa (4th Cir. 2015) on the section's validity."
+      }
     },
     {
       "has_state_hours": true,
-      "citation": "S.D. Codified Laws § 37-30-28",
-      "source_url": "https://sdlegislature.gov/api/Statutes/37-30-28.html",
+      "citation": "S.D. Codified Laws §§ 37-30A-3(2), 37-30-28",
+      "source_url": "https://sdlegislature.gov/api/Statutes/37-30A-3.html",
       "source_type": "statute",
-      "quote": "No person may use an automated telephone dialing system to make a telephone solicitation to any telephone number in the state except weekdays between 9 a.m. and 9 p.m., according to the time in this state.",
+      "quote": "37-30A-3(2): \"Place unsolicited consumer telephone communications to any residence which will be received before 9 a.m. or after 9 p.m. at the consumer's local time or place any unsolicited consumer telephone communications on Sunday\"; 37-30-28: \"except weekdays between 9 a.m. and 9 p.m., according to the time in this state\"",
       "windows": {
+        "mon": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "tue": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "wed": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "thu": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "fri": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sat": [
+          [
+            "09:00",
+            "21:00"
+          ]
+        ],
+        "sun": []
+      },
+      "holidays_banned": false,
+      "holiday_list_basis": "",
+      "emergency_banned": false,
+      "frequency_cap": null,
+      "applies_to": "Unsolicited consumer telephone communications (37-30A-3); automated dialing is further limited to weekdays (37-30-28).",
+      "verified": true,
+      "notes": "Added 37-30A-3(2) on 2026-12-27 after two independent readings; the earlier record held only the autodialer statute. 37-30A excludes express request, existing debt or contract, existing business relationship and some others (37-30A-1, 37-30A-8); exemptions are not modeled.",
+      "jurisdiction": "SD",
+      "name": "South Dakota",
+      "retrieved": "2026-12-27",
+      "autodialer_only": false,
+      "autodialer_windows": {
         "mon": [
           [
             "09:00",
@@ -2238,18 +2401,7 @@
         ],
         "sat": [],
         "sun": []
-      },
-      "holidays_banned": false,
-      "holiday_list_basis": "",
-      "emergency_banned": false,
-      "frequency_cap": null,
-      "applies_to": "ONLY telephone solicitations made with an automated telephone dialing system. Non-ATDS calls: federal baseline only.",
-      "verified": true,
-      "notes": "'Weekdays' only: no ATDS solicitations Saturday or Sunday. Time is 'according to the time in this state' (SD spans Central and Mountain zones; use the called number's local time). Device must disconnect within 20 seconds. Class 2 misdemeanor. Source SL 1991, ch 322, § 7. Definitions/exemptions in 37-30-21 et seq. not checked.",
-      "jurisdiction": "SD",
-      "name": "South Dakota",
-      "retrieved": "2026-11-04",
-      "autodialer_only": true
+      }
     },
     {
       "has_state_hours": true,
@@ -2310,7 +2462,8 @@
       "notes": "Same as federal. Rule read on official tn.gov (TPUC); statute text read via LegiScan copy of Pub. Ch. 126 (SB 868/HB 805, eff. July 1, 2023), not the official code site. Exclusions from 'telephone solicitation' include prior express invitation/permission, existing customers, certain tax-exempt orgs, isolated calls.",
       "jurisdiction": "TN",
       "name": "Tennessee",
-      "retrieved": "2026-11-04"
+      "retrieved": "2026-11-04",
+      "independently_confirmed": false
     },
     {
       "has_state_hours": true,

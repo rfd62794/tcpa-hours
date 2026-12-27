@@ -82,7 +82,7 @@ can review it or swap it.
   holidays, 8 to 8), MS (no Sundays, 8 to 8), PA (no Sundays or holidays, 9 to 7, since
   Oct 2026; sources differ on Oct 18 vs Oct 19, see below), RI (weekdays 9 to 6, Saturday 10 to 5, no Sundays or holidays), TX (Sunday
   noon to 9, other days 9 to 9), UT (no Sundays or holidays); for autodialed calls only,
-  NE (Sundays and holidays 1 to 9), SD (weekdays only, 9 to 9), ME (weekdays 9 to 5)
+  NE (Sundays and holidays 1 to 9), SD (autodialed calls weekdays only), ME (weekdays 9 to 5)
 - **Emergency bans:** LA, NY
 - **Same as federal or nothing extra:** the rest
 
@@ -133,7 +133,8 @@ recheck any row before you rely on it.
 - Frequency caps are reported in `notes` but not enforced, because they depend on your call log.
 - Do Not Call lists, consent records, reassigned numbers and caller ID rules are out of scope.
 - Debt collection calls follow different rules (FDCPA / Reg F) and are not covered.
-- Calling-hour rules are not versioned by date yet; a rule applies to every `at` you pass.
+- Only Pennsylvania's rule is versioned by date (its October 18, 2026 change). Every other rule
+  applies to every `at` you pass.
   (Holiday entries do carry start dates, such as Utah's Good Friday from May 2026.)
 
 ## Location data
