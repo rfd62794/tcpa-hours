@@ -35,3 +35,15 @@ limit, and disputed readings shown as possible.
 Two passes of blind readers over all 52 jurisdictions: 37 matched, 9 not confirmed (AR, GA, HI,
 IL, MS, NH, NM, PR, TN), 6 differed (CA and ME on time-zone wording only; MI and OK shown as
 possible; SC's extra limit added and shown as possible; SD added).
+
+## Set C: unseen, scored once at bdd40ed (2026-12-27)
+
+3 logs, 8,368 rows, made by an agent with no access to this repository.
+
+| Planted | Caught likely | Caught possible | Missed | False likely | False possible |
+|---|---|---|---|---|---|
+| 168 | 155 | 4 | 9 | 0 | 13 |
+
+All 9 misses: Washington (RCW 80.36.390) and Connecticut (§ 42-288a) bar further calls at once after
+a request to stop; the tool applied only the federal 10 business days. False "possible": 8 disputed
+Oklahoma and South Carolina readings, 5 national do-not-call calls within 31 days (deliberate).
