@@ -62,6 +62,24 @@ export function createAudit(deps) {
   const isFederalHoliday = (y, m, d) => federalHolidays.has(`${y}-${pad2(m)}-${pad2(d)}`);
   const stateName = (code) => (data.states && data.states[code] && data.states[code].name) || null;
 
+  /**
+   * A candidate that comes only from the row's state column says nothing more than "this
+   * state", in every time zone the state has. When the ZIP code or area code already puts
+   * the number in that same state, they pin the time zone and the state-only candidates
+   * are dropped. Without this, a Florida row with a Miami ZIP would be judged against
+   * Pensacola time as well. Candidates in other states are always kept.
+   */
+  function isRedundant(cand, all) {
+    if (cand.source !== 'state') return false;
+    for (const o of all) if (o !== cand && o.source !== 'state' && o.state === cand.state) return true;
+    return false;
+  }
+  function refineCandidates(cands) {
+    if (cands.length < 2) return cands;
+    const out = cands.filter((c) => !isRedundant(c, cands));
+    return out.length === cands.length ? cands : out;
+  }
+
   /** Is the hours rule of a jurisdiction confirmed in an official source? */
   function hoursRuleVerified(v) {
     if (typeof v.verified === 'boolean') return v.verified;
@@ -83,22 +101,29 @@ export function createAudit(deps) {
    * rule, then the first candidate.
    */
   function hoursFindings(call, result, mode, out) {
-    const per = result.perCandidate || [];
+    let per = result.perCandidate || [];
+    if (per.length > 1) {
+      const all = per.map((pc) => pc.candidate);
+      per = per.filter((pc) => !isRedundant(pc.candidate, all));
+    }
     if (per.length === 0) return;
     for (const kind of ['hours', 'holiday']) {
       let holding = 0;
+      let federalHolding = 0;
       let touched = 0;
       let best = null;
       let bestScore = -1;
       const clear = [];
       for (const pc of per) {
         let candHolds = false;
+        let candFederal = false;
         let candTouched = false;
         for (const v of pc.violations) {
           if (v.kind !== kind) continue;
           candTouched = true;
           const holds = !(v.autodialerOnly && mode === 'unknown');
           if (holds) candHolds = true;
+          if (holds && v.jurisdiction === 'US') candFederal = true;
           const score = (holds ? 2 : 0) + (v.jurisdiction !== 'US' ? 1 : 0);
           if (score > bestScore) {
             bestScore = score;
@@ -106,6 +131,7 @@ export function createAudit(deps) {
           }
         }
         if (candHolds) holding += 1;
+        if (candFederal) federalHolding += 1;
         if (candTouched) touched += 1;
         else clear.push(pc.candidate);
       }
@@ -151,6 +177,8 @@ export function createAudit(deps) {
         sourceUrl: v.sourceUrl || '',
         message,
         verified: hoursRuleVerified(v),
+        // Was the federal rule itself broken? (all candidates / some / none)
+        federal: kind !== 'hours' || federalHolding === 0 ? null : federalHolding === per.length ? 'likely' : 'possible',
       });
     }
   }
@@ -174,13 +202,56 @@ export function createAudit(deps) {
   }
 
   /**
+   * Which dollar column, if any, a finding belongs in: 'likely', 'possible' or null.
+   *
+   * With no `damages.category_map` in the rule data this is simply the finding's tier
+   * (notices excluded), which is the spec's plain rule. When the data has the map, each
+   * category's `confidence` there caps the finding, and categories the federal per-call
+   * amounts do not reach get no dollar figure:
+   *
+   *   hours       calling_hours, but only as far as the federal rule itself was broken.
+   *               A call that breaks only a stricter state window is a state-law finding.
+   *   holiday     state law: no figure.
+   *   attempts    state_attempt_caps.
+   *   dnc         national_dnc or internal_dnc by the entry's source; state lists: no figure.
+   *   revocation  revocation.
+   */
+  const TIER_RANK = { likely: 2, possible: 1 };
+  const weaker = (a, b) => (!a || !b ? null : TIER_RANK[a] <= TIER_RANK[b] ? a : b);
+  const categoryMap = extras.damages && extras.damages.category_map ? extras.damages.category_map : null;
+  const confidence = (key) => {
+    const c = categoryMap[key] && categoryMap[key].confidence;
+    return c === 'likely' || c === 'possible' ? c : null;
+  };
+  function dollarTier(f) {
+    const tier = f.tier === 'likely' || f.tier === 'possible' ? f.tier : null;
+    if (!tier || !extras.damages) return null;
+    if (!categoryMap) return tier;
+    switch (f.category) {
+      case 'hours':
+        return weaker(weaker(tier, f.federal), confidence('calling_hours'));
+      case 'attempts':
+        return weaker(tier, confidence('state_attempt_caps'));
+      case 'dnc':
+        return f.source === 'state' ? null : weaker(tier, confidence(f.source === 'national' ? 'national_dnc' : 'internal_dnc'));
+      case 'revocation':
+        return weaker(tier, confidence('revocation'));
+      default:
+        return null;
+    }
+  }
+
+  /**
    * Exposure is arithmetic on the statutory per-call range (extras.damages):
    *
-   *   likelyCalls        distinct calls (rows) with at least one likely finding
-   *   possibleCalls      distinct calls with at least one possible finding and no likely one
-   *   repeatLikelyCalls  likely calls to phones that got `repeat_calls_required` or more
-   *                      likely calls inside some `repeat_window_months` span; each call
-   *                      that sits in such a span is counted
+   *   likelyCalls        distinct calls (rows) with at least one finding whose dollar
+   *                      column (see dollarTier) is likely
+   *   possibleCalls      distinct calls with a possible-dollar finding and no likely one
+   *   repeatLikelyCalls  likelyCalls restricted to phones that got `repeat_calls_required`
+   *                      or more of them inside some `repeat_window_months` span; every
+   *                      call that sits in such a span is counted
+   *   flaggedLikelyCalls / flaggedPossibleCalls   distinct calls by finding tier alone,
+   *                      whether or not a dollar figure attaches
    *
    * Notices and drop-rate findings are never counted.
    */
@@ -191,15 +262,21 @@ export function createAudit(deps) {
     const need = dmg.repeat_calls_required || 2;
     const months = dmg.repeat_window_months || 12;
 
-    const likely = new Map(); // row -> finding (first likely one)
+    const likely = new Map(); // row -> finding (first likely-dollar one)
     const possible = new Set();
+    const flaggedLikely = new Set();
+    const flaggedPossible = new Set();
     for (const f of findings) {
-      if (f.tier === 'likely') {
+      if (f.tier === 'likely') flaggedLikely.add(f.row);
+      else if (f.tier === 'possible') flaggedPossible.add(f.row);
+      if (f.dollars === 'likely') {
         if (!likely.has(f.row)) likely.set(f.row, f);
-      } else if (f.tier === 'possible') possible.add(f.row);
+      } else if (f.dollars === 'possible') possible.add(f.row);
     }
     let possibleCalls = 0;
     for (const row of possible) if (!likely.has(row)) possibleCalls += 1;
+    let flaggedPossibleCalls = 0;
+    for (const row of flaggedPossible) if (!flaggedLikely.has(row)) flaggedPossibleCalls += 1;
 
     const byPhone = new Map();
     for (const f of likely.values()) {
@@ -235,6 +312,9 @@ export function createAudit(deps) {
       perCallLow: low,
       perCallHigh: high,
       basis: dmg.citation ? [{ citation: dmg.citation, sourceUrl: dmg.source_url || '', verified: dmg.verified === true }] : [],
+      flaggedLikelyCalls: flaggedLikely.size,
+      flaggedPossibleCalls,
+      byCategoryMap: !!categoryMap,
     };
   }
 
@@ -258,7 +338,7 @@ export function createAudit(deps) {
       const key = `${call.phone}|${call.zip || ''}|${call.state || ''}`;
       let c = candByKey.get(key);
       if (c === undefined) {
-        c = deps.candidatesFor({ phone: call.phone, zip: call.zip || null, state: call.state || null }) || [];
+        c = refineCandidates(deps.candidatesFor({ phone: call.phone, zip: call.zip || null, state: call.state || null }) || []);
         candByKey.set(key, c);
       }
       return c;
@@ -329,6 +409,19 @@ export function createAudit(deps) {
 
     findings.sort((a, b) => a.row - b.row || CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category]);
 
+    // A finding that rests on a rule entry nobody has confirmed in an official source rests
+    // on an assumption: it is capped at possible.
+    for (const f of findings.concat(campaignFindings)) {
+      if (f.verified === false && f.tier === 'likely') {
+        f.tier = 'possible';
+        f.message += ' The rule entry behind this finding is not yet confirmed in an official source.';
+      }
+    }
+    for (const f of findings) {
+      f.dollars = dollarTier(f);
+      delete f.federal;
+    }
+
     const summary = summarize(findings, campaignFindings);
     summary.exposure = exposure(findings);
 
@@ -376,6 +469,18 @@ export function createAudit(deps) {
     }
     if (ex.likelyCalls > 0 || ex.possibleCalls > 0) {
       notes.push('Dollar exposure is arithmetic, flagged calls times the statutory per-call range. It is not a prediction of what a court or regulator would award.');
+    }
+    const noDollar = ex.flaggedLikelyCalls + ex.flaggedPossibleCalls - ex.likelyCalls - ex.possibleCalls;
+    if (ex.byCategoryMap && (noDollar > 0 || ex.flaggedLikelyCalls !== ex.likelyCalls)) {
+      const sub = (extras.damages && extras.damages.subsection) || {};
+      const wording = Object.keys(sub).filter((k) => sub[k] && sub[k].amount_wording).map((k) => `${k}: "${sub[k].amount_wording}"`).join('; ');
+      notes.push(
+        `Not every flagged call has a dollar figure. The per-call range is the federal one (${ex.basis.length ? ex.basis[0].citation : 'see the rule table'}` +
+          `${wording ? '; ' + wording : ''}). Findings under state law only (a state calling window stricter than the federal one, state holidays, ` +
+          'state attempt caps) carry no figure because state remedies are not in the rule table, and categories where a private claim is contested ' +
+          `(internal do-not-call requests, calls after an opt-out) are counted as possible, not likely. ` +
+          `${ex.flaggedLikelyCalls} calls have a likely finding; ${ex.likelyCalls} of them are in the likely dollar figure.`,
+      );
     }
 
     if (meta.dialing === 'unknown' && unknownMode > 0) {

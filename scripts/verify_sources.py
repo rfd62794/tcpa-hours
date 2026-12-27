@@ -1015,7 +1015,7 @@ def _read_json(path, default):
         return default
 
 
-def update_snapshots(snapshots, pages, entries, now):
+def update_snapshots(snapshots, pages, entries, now, partial=False):
     """Fold this run into the snapshot store. Returns change-log lines."""
     lines = []
     urls = snapshots.setdefault("urls", {})
@@ -1100,8 +1100,11 @@ def update_snapshots(snapshots, pages, entries, now):
         for entry in entries:
             if entry["previous_status"] is None:
                 counts[entry["status"]] = counts.get(entry["status"], 0) + 1
+        label = "first run" if first_run else "first check of new records"
+        if partial:
+            label += " (partial: only some records were checked)"
         lines.insert(0, "- %s: %d records (%s)" % (
-            "first run" if first_run else "first check of new records", baseline,
+            label, baseline,
             ", ".join("%s %d" % (s, counts[s]) for s in STATUSES if s in counts)))
     return lines
 
@@ -1160,7 +1163,7 @@ def run(records, fetcher, state_dir, now=None, write=True, max_workers=MAX_WORKE
     pages = fetch_all([u for urls in record_urls.values() for u in urls], fetcher, max_workers,
                       use_external_pdf)
     entries = [evaluate(r, [pages[u] for u in record_urls[r["id"]]], snapshots, now) for r in records]
-    lines = update_snapshots(snapshots, pages, entries, now)
+    lines = update_snapshots(snapshots, pages, entries, now, partial)
     counts = {status: 0 for status in STATUSES}
     for entry in entries:
         counts[entry["status"]] += 1

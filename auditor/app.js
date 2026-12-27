@@ -121,6 +121,7 @@ async function exec(op, args, progress, pause) {
     });
     report.meta.dncEntries = dncList.length;
     report.meta.headers = parsed.headers || [];
+    for (const n of norm.notes || []) if (!report.notes.includes(n)) report.notes.push(n);
     if (!args.keep) slots.delete(args.slot);
     return report;
   }
@@ -767,7 +768,11 @@ function startPage() {
     const { report } = state.primary;
     const { meta, summary } = report;
     const ex = summary.exposure || {};
-    const flagged = (ex.likelyCalls || 0) + (ex.possibleCalls || 0);
+    // The engine counts flagged calls and dollar-bearing calls separately: state-law-only
+    // findings and contested claims carry no likely dollar figure.
+    const flagLikely = ex.flaggedLikelyCalls != null ? ex.flaggedLikelyCalls : (ex.likelyCalls || 0);
+    const flagPossible = ex.flaggedPossibleCalls != null ? ex.flaggedPossibleCalls : (ex.possibleCalls || 0);
+    const flagged = flagLikely + flagPossible;
     const perCall = `${fmtUsd(ex.perCallLow)} to ${fmtUsd(ex.perCallHigh)}`;
     const range = meta.dateRange && meta.dateRange.fromMs != null
       ? (() => {
@@ -779,8 +784,12 @@ function startPage() {
     const figure = (label, value, sub) => h('div', { class: 'figure' }, h('p', { class: 'figure-label' }, label), h('p', { class: 'figure-value' }, value), h('p', { class: 'figure-sub' }, sub));
     $('figures').replaceChildren(
       figure('Exposure, likely violations', ex.likelyCalls ? `${fmtUsd(ex.low)} to ${fmtUsd(ex.high)}` : '$0',
-        ex.likelyCalls ? `${plural(ex.likelyCalls, 'call')} flagged likely, at ${perCall} a call` : 'No call was flagged as a likely violation'),
-      figure('Flagged calls', fmtInt(flagged), `${fmtInt(ex.likelyCalls)} likely, ${fmtInt(ex.possibleCalls)} possible only`),
+        ex.likelyCalls
+          ? (ex.likelyCalls === flagLikely
+            ? `${plural(ex.likelyCalls, 'call')} flagged likely, at ${perCall} a call`
+            : `${fmtInt(ex.likelyCalls)} of the ${plural(flagLikely, 'call')} flagged likely carry a per-call figure, at ${perCall} a call`)
+          : (flagLikely ? `None of the ${plural(flagLikely, 'call')} flagged likely carries a per-call figure in the rule table` : 'No call was flagged as a likely violation')),
+      figure('Flagged calls', fmtInt(flagged), `${fmtInt(flagLikely)} likely, ${fmtInt(flagPossible)} possible only`),
       figure('Calls checked', fmtInt(meta.callsAudited), `${fmtInt(meta.outbound)} outbound, ${fmtInt(meta.inbound)} inbound${meta.skipped && meta.skipped.length ? `, ${plural(meta.skipped.length, 'row')} left out` : ''}`),
       figure('Date range', range, `Times read as ${String(meta.exportTimezone || '').replace(/_/g, ' ')}`),
     );
@@ -788,16 +797,16 @@ function startPage() {
     const note = $('exposure-note');
     note.replaceChildren('Exposure if every flagged call were found to be a violation: ');
     const basis = (ex.basis || []).filter((b) => b && b.citation);
-    note.append(`calls flagged likely, times the statutory range of ${perCall} a call`);
+    note.append(`${ex.likelyCalls === flagLikely ? 'calls flagged likely' : 'the flagged calls that carry a per-call figure'}, times the statutory range of ${perCall} a call`);
     if (basis.length) {
       note.append(' (');
       basis.forEach((b, i) => { if (i) note.append('; '); note.append(...citeNode(b.citation, b.sourceUrl)); });
       note.append(')');
     }
     note.append('. ');
-    if (ex.possibleCalls) note.append(`Calls flagged possible only would add ${fmtUsd(ex.possibleLow)} to ${fmtUsd(ex.possibleHigh)} on the same arithmetic. `);
+    if (ex.possibleCalls) note.append(`${plural(ex.possibleCalls, 'more flagged call')} ${ex.possibleCalls === 1 ? 'rests' : 'rest'} on a less certain footing (a possible finding, or a claim that is contested); on the same arithmetic ${ex.possibleCalls === 1 ? 'it' : 'they'} would add ${fmtUsd(ex.possibleLow)} to ${fmtUsd(ex.possibleHigh)}. `);
     if (ex.repeatLikelyCalls) note.append(`${plural(ex.repeatLikelyCalls, 'likely call')} went to numbers flagged more than once within 12 months (${fmtUsd(ex.repeatLow)} to ${fmtUsd(ex.repeatHigh)} of the total). `);
-    note.append('This is arithmetic, not a prediction of any outcome, and not legal advice. Abandoned-call findings carry no per-call figure.');
+    note.append('This is arithmetic, not a prediction of any outcome, and not legal advice. Abandoned-call findings carry no per-call figure; the notes below say which others do not.');
 
     // one row per check, with the rules actually cited by its findings
     const cites = {};
@@ -843,7 +852,7 @@ function startPage() {
       }
       $('skipped-summary').textContent = `${plural(skipped.length, 'row')} left out, and why`;
       $('skipped-list').replaceChildren(...[...byReason.entries()].sort((a, b) => b[1].n - a[1].n)
-        .map(([reason, e]) => h('li', null, `${reason}: ${plural(e.n, 'row')} (file row${e.rows.length === 1 ? '' : 's'} ${e.rows.map((r) => r + 1).join(', ')}${e.n > e.rows.length ? ', and more' : ''})`)));
+        .map(([reason, e]) => h('li', null, `${reason}: ${plural(e.n, 'row')} (row${e.rows.length === 1 ? '' : 's'} ${e.rows.join(', ')}${e.n > e.rows.length ? ', and more' : ''})`)));
     }
   }
 
@@ -983,12 +992,12 @@ function startPage() {
   }
   function findingsCsv() {
     const { report } = state.primary;
-    const lines = ['local_date,local_time,time_zone,phone,state,check,tier,rule_cited,source_url,what_happened,file_row'];
+    const lines = ['local_date,local_time,time_zone,phone,state,check,tier,rule_cited,source_url,what_happened,row'];
     for (const f of state.filtered) {
       const lt = localOf(f, report.meta.exportTimezone);
       const phone = state.mask ? `xxx-xxx-${String(f.phone).slice(-4)}` : f.phone;
       lines.push([lt.iso, lt.hm, lt.zone, phone, f.state || '', CATEGORY_LABEL[f.category] || f.category,
-        f.tier === 'likely' ? 'likely violation' : f.tier, f.citation || '', f.sourceUrl || '', f.message || '', f.row + 1].map(csvCell).join(','));
+        f.tier === 'likely' ? 'likely violation' : f.tier, f.citation || '', f.sourceUrl || '', f.message || '', f.row].map(csvCell).join(','));
     }
     return `${lines.join('\r\n')}\r\n`;
   }

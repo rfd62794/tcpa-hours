@@ -1,0 +1,531 @@
+{
+ "records": {
+  "holidays.json#states/LA": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": null,
+   "missing_since": null,
+   "status": "no_quote",
+   "unreachable_streak": 0
+  },
+  "holidays.json#states/RI": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": null,
+   "missing_since": null,
+   "status": "no_quote",
+   "unreachable_streak": 0
+  },
+  "holidays.json#states/UT": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": null,
+   "missing_since": null,
+   "status": "no_quote",
+   "unreachable_streak": 0
+  },
+  "rules/federal.json#": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#abandonment": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#attempt_caps/FL": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#attempt_caps/MD": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#attempt_caps/OK": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#attempt_caps/OR": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#damages": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#dnc/internal": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#dnc/national": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/federal_extras.json#revocation": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/FL": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/KY": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/MA": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/MD": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": null,
+   "missing_since": "2026-12-27T00:11:37Z",
+   "status": "quote_missing",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/OK": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": null,
+   "missing_since": null,
+   "status": "unreachable",
+   "unreachable_streak": 1
+  },
+  "rules/states.json#states/OR": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/PA": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/RI": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  },
+  "rules/states.json#states/UT": {
+   "checked_at": "2026-12-27T00:11:37Z",
+   "last_ok": "2026-12-27T00:11:37Z",
+   "missing_since": null,
+   "status": "quote_found",
+   "unreachable_streak": 0
+  }
+ },
+ "urls": {
+  "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:4b2d0bd3665fb6de23eea1c04fe3087e674c861194ea433371f1dd8487d1da57",
+   "history": [
+    {
+     "hash": "text:4b2d0bd3665fb6de23eea1c04fe3087e674c861194ea433371f1dd8487d1da57",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48885": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:48776822d81b3c15962e10dbf50426280dadb730a51d38025eac9eb182a8992b",
+   "history": [
+    {
+     "hash": "text:48776822d81b3c15962e10dbf50426280dadb730a51d38025eac9eb182a8992b",
+     "method": "builtin",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://le.utah.gov/Session/2026/bills/enrolled/HB0309.pdf": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:8449fd53b2e01fc88ef05afc6a2ee1f404e999693696a6ff44ca1149522a4f99",
+   "history": [
+    {
+     "hash": "text:8449fd53b2e01fc88ef05afc6a2ee1f404e999693696a6ff44ca1149522a4f99",
+     "method": "builtin",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://le.utah.gov/Session/2026/bills/enrolled/SB0193.pdf": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:cdf0e642a1904df6cc8e76c97b55071879bc8a11a96d604f9bcfc155a1add71b",
+   "history": [
+    {
+     "hash": "text:cdf0e642a1904df6cc8e76c97b55071879bc8a11a96d604f9bcfc155a1add71b",
+     "method": "builtin",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://le.utah.gov/xcode/Title13/Chapter25A/C13-25a-S103_2022050420220504.html": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:489ceb09dc0f649fa3c5bc5c1e0245bc544cdf9f18f82f1a2be8f1c1b077a403",
+   "history": [
+    {
+     "hash": "text:489ceb09dc0f649fa3c5bc5c1e0245bc544cdf9f18f82f1a2be8f1c1b077a403",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://le.utah.gov/xcode/Title63G/Chapter1/C63G-1-S301_2026050620260506.pdf": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:7e967470da8707fd12eca6012c13f81408eaf12582f825af0267317ba5bb3467",
+   "history": [
+    {
+     "hash": "text:7e967470da8707fd12eca6012c13f81408eaf12582f825af0267317ba5bb3467",
+     "method": "builtin",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://legis.la.gov/Legis/Law.aspx?d=74097": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:c95ad1fe5cedfee150f5c99da42797ac859bca518844fcef01b6e0a1b3ec89f7",
+   "history": [
+    {
+     "hash": "text:c95ad1fe5cedfee150f5c99da42797ac859bca518844fcef01b6e0a1b3ec89f7",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter159C/Section3": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:35f052b43187a13a51524361c9921ed6767bc425d1441d6481403fba7ccef74d",
+   "history": [
+    {
+     "hash": "text:35f052b43187a13a51524361c9921ed6767bc425d1441d6481403fba7ccef74d",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=14-4502&enactments=false": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:d6bc4b051963740e2b132fceb3d3350d5b6c5401fcb8ada873ddbbe407466dac",
+   "history": [
+    {
+     "hash": "text:d6bc4b051963740e2b132fceb3d3350d5b6c5401fcb8ada873ddbbe407466dac",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://oklegislature.gov/cf_pdf/2021-22%20ENR/hB/HB3168%20ENR.PDF": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:c015e973a6c5c4712975308c28496a5801995ddd166e9c066d9e51efce3a8e43",
+   "history": [
+    {
+     "hash": "text:c015e973a6c5c4712975308c28496a5801995ddd166e9c066d9e51efce3a8e43",
+     "method": "builtin",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://webserver.rilegislature.gov/Statutes/TITLE25/25-1/25-1-1.htm": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:dc159df44da5c51248e9832729deb637b6af1888a03a9ff189dc83db1754f0ef",
+   "history": [
+    {
+     "hash": "text:dc159df44da5c51248e9832729deb637b6af1888a03a9ff189dc83db1754f0ef",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://webserver.rilegislature.gov/Statutes/TITLE5/5-61/5-61-2.htm": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:e63ea34210c44f4f76abf4d5023f33003b0414659a84549fd4388d585e0fa1ac",
+   "history": [
+    {
+     "hash": "text:e63ea34210c44f4f76abf4d5023f33003b0414659a84549fd4388d585e0fa1ac",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://webserver.rilegislature.gov/Statutes/TITLE5/5-61/5-61-3.6.htm": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:81abbcd97d6a0de9cc00e88dbb81614d5a55918af6096045860e6bd351295532",
+   "history": [
+    {
+     "hash": "text:81abbcd97d6a0de9cc00e88dbb81614d5a55918af6096045860e6bd351295532",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.ecfr.gov/api/versioner/v1/full/2026-12-18/title-47.xml?part=64&section=64.1200": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:1fadfae5bc1ee0376a2a8a56e5ac094e07d8341511fdbb3e8211c44ddab74594",
+   "history": [
+    {
+     "hash": "text:1fadfae5bc1ee0376a2a8a56e5ac094e07d8341511fdbb3e8211c44ddab74594",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.govinfo.gov/content/pkg/CFR-2021-title47-vol3/pdf/CFR-2021-title47-vol3-sec64-1200.pdf": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:04fa478652a810a93abf145512f84836a3e5366b9d7d564fd7d2c20f63c53209",
+   "history": [
+    {
+     "hash": "text:04fa478652a810a93abf145512f84836a3e5366b9d7d564fd7d2c20f63c53209",
+     "method": "builtin",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.govinfo.gov/content/pkg/USCODE-2024-title47/html/USCODE-2024-title47-chap5-subchapII-partI-sec227.htm": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:11b4c1b18f682a965ceedc1ebc14ece80e3c7865eeb3a7f9c125e5c5c48aaa67",
+   "history": [
+    {
+     "hash": "text:11b4c1b18f682a965ceedc1ebc14ece80e3c7865eeb3a7f9c125e5c5c48aaa67",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:4b2d0bd3665fb6de23eea1c04fe3087e674c861194ea433371f1dd8487d1da57",
+   "history": [
+    {
+     "hash": "text:4b2d0bd3665fb6de23eea1c04fe3087e674c861194ea433371f1dd8487d1da57",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2025orlaw0580.pdf": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:c0f465488c29dfd57950880c2f9418da05d3be55c8f1919ab5bd5bd26971dc5e",
+   "history": [
+    {
+     "hash": "text:c0f465488c29dfd57950880c2f9418da05d3be55c8f1919ab5bd5bd26971dc5e",
+     "method": "builtin",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.oregonlegislature.gov/bills_laws/ors/ors646.html": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:24911d77da910b8cc6046c7af64fb5fe5baea0d35932fd5973fc2efb22e59703",
+   "history": [
+    {
+     "hash": "text:24911d77da910b8cc6046c7af64fb5fe5baea0d35932fd5973fc2efb22e59703",
+     "method": "html",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "html",
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66258": {
+   "first_seen": null,
+   "hash": null,
+   "history": [],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": "URLError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)",
+   "last_http_status": null,
+   "recent_changes": [],
+   "volatile": false
+  },
+  "https://www.palegis.us/legislation/bills/text/PDF/2025/0/SB0992/PN1649": {
+   "first_seen": "2026-12-27T00:11:37Z",
+   "hash": "text:c54b6ee7ed4d1fb88beed04015811054cf5b6e3c4d2afc16ff67b71e8c2b8a1a",
+   "history": [
+    {
+     "hash": "text:c54b6ee7ed4d1fb88beed04015811054cf5b6e3c4d2afc16ff67b71e8c2b8a1a",
+     "method": "builtin",
+     "seen": "2026-12-27T00:11:37Z"
+    }
+   ],
+   "last_changed": null,
+   "last_checked": "2026-12-27T00:11:37Z",
+   "last_error": null,
+   "last_http_status": 200,
+   "method": "builtin",
+   "recent_changes": [],
+   "volatile": false
+  }
+ }
+}

@@ -229,6 +229,7 @@ main { padding-top: 28px; padding-bottom: 56px; }
 }
 .dropzone-sub { color: var(--ink-2); max-width: 58ch; margin-bottom: 18px; }
 .dropzone-actions, .recheck-actions, .check-actions {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -288,9 +289,13 @@ main { padding-top: 28px; padding-bottom: 56px; }
 /* A native file input that stays reachable by keyboard but shows as its label button. */
 .file-native {
   position: absolute;
+  left: 0; top: 0;
   width: 1px; height: 1px;
+  min-height: 0;
+  padding: 0; border: 0;
   opacity: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 .file-native:focus-visible + .btn,
 label.btn:has(+ .file-native:focus-visible) {
