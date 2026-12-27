@@ -142,7 +142,9 @@ Phone prefixes come from Google's libphonenumber (Apache 2.0) and ZIP codes from
 package's data (MIT, last updated Oct 2021). Both are bundled; see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Area codes do not prove where someone lives,
 and ZIP data ages, which is why every signal is treated as a candidate rather than an answer.
-Rebuild the files with `scripts/build_location_data.py`.
+Six newer area codes (364, 448, 458, 689, 930 and 986) take their zones from the older code they
+overlay, because the phone data lists too few zones for them, or the wrong one. Rebuild the files with
+`scripts/build_location_data.py`.
 
 ## Development
 
