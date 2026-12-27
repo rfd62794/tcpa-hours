@@ -982,7 +982,7 @@ function startPage() {
   $('page-prev').addEventListener('click', () => { state.page = Math.max(0, state.page - 1); renderFindings(); $('findings-scroll').scrollIntoView({ block: 'nearest' }); });
   $('page-next').addEventListener('click', () => { state.page += 1; renderFindings(); $('findings-scroll').scrollIntoView({ block: 'nearest' }); });
   $('mask-toggle').addEventListener('change', (ev) => { state.mask = ev.target.checked; if (state.primary) renderFindings(); });
-  $('owner-toggle').addEventListener('change', (ev) => {
+  $('owner-toggle')?.addEventListener('change', (ev) => {
     state.unlocked = ev.target.checked;
     if (!state.primary) return;
     computeRows();
