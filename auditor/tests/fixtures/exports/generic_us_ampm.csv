@@ -1,0 +1,6 @@
+Agent,Customer Number,Caller ID,Start Time,Direction,Dial Mode,Outcome,Duration (s),ST
+Pat,305.555.0161,8005550170,3/2/26 8:05 am,OUT,Predictive,No Answer,0,fl
+Pat,(212) 555-0162,8005550170,03/02/2026 09:10 PM,Outbound,Preview,"Sale, upgraded ""Gold"" plan",300,NY
+Lee,404-555-0163,8005550170,3/2/2026 12:00:05 AM,IN,,Remove from list,22,Georgia
+Lee,7135550164,8005550170,3/2/2026 12:30 PM,Manual,Manual,"Left note:
+line two",10,TX

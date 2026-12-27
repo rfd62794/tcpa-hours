@@ -214,3 +214,62 @@ export function makeSample() {
 
   return { csvText, dncText, exportTimezone: EXPORT_TZ };
 }
+
+// A second, later made-up log for the monthly re-check preview: one working week
+// (Mon 14 to Fri 18 Dec 2026). Some of the first log's problems come back for the same
+// numbers; a few are new.
+export function makeLaterSample() {
+  const rand = rng(20261214);
+  const rows = [];
+  const add = (date, time, phone, status, campaign) => {
+    const place = PLACE_BY_AREA[phone.slice(0, 3)];
+    const camp = CAMPAIGNS.find((c) => c.id === campaign);
+    const handled = status === 'SALE' || status === 'NI' || status === 'CALLBK' || status === 'DNC';
+    const length = handled ? 30 + Math.floor(rand() * 420) : status === 'A' ? 18 + Math.floor(rand() * 25) : status === 'DROP' ? 3 : 0;
+    const user = handled ? AGENTS[Math.floor(rand() * AGENTS.length)] : 'VDAD';
+    rows.push({
+      sort: `${date} ${time}`,
+      line: [`${date} ${time}`, phone, '1', status, campaign, camp.list, String(length), user, leadIdOf(phone), place[1], place[2]].join(','),
+    });
+  };
+  const live = { INS_EAST: 0, HOME_CENTRAL: 0, SOLAR_WEST: 0 };
+  for (const date of ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18']) {
+    for (const camp of CAMPAIGNS) {
+      const deck = [];
+      for (const area of camp.areas) for (let s = 0; s < 80; s += 1) deck.push(phoneOf(area, s));
+      for (let i = deck.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(rand() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      for (let k = 0; k < 45; k += 1) {
+        const phone = deck[k];
+        const behind = PLACE_BY_AREA[phone.slice(0, 3)][3];
+        const exportMin = 600 + Math.floor(rand() * 405) + behind * 60;
+        const time = `${pad(Math.floor(exportMin / 60))}:${pad(exportMin % 60)}:${pad(Math.floor(rand() * 60))}`;
+        const r = rand();
+        let status = r < 0.38 ? 'NA' : r < 0.6 ? 'A' : r < 0.65 ? 'B' : r < 0.86 ? 'NI' : r < 0.95 ? 'CALLBK' : 'SALE';
+        if (status === 'NI' || status === 'CALLBK' || status === 'SALE') {
+          live[camp.id] += 1;
+          if (camp.id === 'SOLAR_WEST' && live[camp.id] % 12 === 0) status = 'DROP';
+        }
+        add(date, time, phone, status, camp.id);
+      }
+    }
+  }
+  // Repeated from the first log: same numbers, same kind of problem.
+  add('2026-12-15', '21:18:09', phoneOf('212', 90), 'NA', 'INS_EAST');
+  add('2026-12-16', '20:27:44', phoneOf('305', 90), 'A', 'INS_EAST');
+  for (const t of ['10:12:10', '11:40:42', '13:22:05', '15:01:30']) add('2026-12-16', t, phoneOf('305', 95), 'NA', 'INS_EAST');
+  add('2026-12-15', '13:31:20', phoneOf('404', 91), 'NA', 'INS_EAST');
+  add('2026-12-17', '14:44:51', phoneOf('206', 93), 'A', 'SOLAR_WEST');
+  add('2026-12-14', '13:52:16', phoneOf('303', 90), 'NA', 'SOLAR_WEST');
+  add('2026-12-18', '14:09:37', phoneOf('602', 91), 'NA', 'SOLAR_WEST');
+  // New in this log.
+  add('2026-12-14', '21:33:25', phoneOf('404', 96), 'NA', 'INS_EAST');
+  add('2026-12-17', '08:38:02', phoneOf('214', 96), 'NA', 'HOME_CENTRAL');
+  add('2026-12-18', '10:36:48', phoneOf('206', 96), 'A', 'SOLAR_WEST');
+  for (const t of ['10:20:11', '11:55:40', '13:35:09', '15:12:13']) add('2026-12-17', t, phoneOf('405', 96), 'NA', 'HOME_CENTRAL');
+  rows.sort((a, b) => (a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0));
+  const header = 'call_date,phone_number,phone_code,status,campaign_id,list_id,length_in_sec,user,lead_id,state,postal_code';
+  return { csvText: `${header}\n${rows.map((r) => r.line).join('\n')}\n`, exportTimezone: EXPORT_TZ };
+}

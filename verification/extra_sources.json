@@ -1,0 +1,8 @@
+{
+ "rules/states.json#states/RI": [
+  "https://webserver.rilegislature.gov/Statutes/TITLE5/5-61/5-61-3.6.htm"
+ ],
+ "rules/states.json#states/OK": [
+  "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66258"
+ ]
+}

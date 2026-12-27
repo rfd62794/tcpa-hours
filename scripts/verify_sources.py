@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import html.parser
 import json
@@ -193,13 +194,39 @@ def split_quote(quote):
 
 
 class PageText:
-    """Fetched text prepared once for the three match levels."""
+    """Fetched text prepared once for the match levels.
 
-    def __init__(self, text):
+    ``numbered_lines`` is set for PDF text, where bill printings carry a line
+    number at the start of every line ("after 7 9 p.m." is "after 7 p.m." with
+    line 9 starting in the middle).
+    """
+
+    def __init__(self, text, numbered_lines=False):
         self.text = normalise(text)
         self.lower = self.text.lower()
         self.squashed = squash(self.text)
         self.loose = squash_loose(self.text)
+        self.numbered_lines = numbered_lines
+
+
+_GAP_PLAIN = r"(?:[^a-z0-9]|\[[^\]\[]{0,300}\])*"
+_GAP_NUMBERED = r"(?:[^a-z0-9]|\[[^\]\[]{0,300}\]|(?<=\s)\d{1,2}(?=\s))*"
+
+
+def gapped_match(fragment, page):
+    """True when the fragment's words appear in order with only punctuation,
+    bracketed text (a bill's struck-out words, an editor's note) or, in PDFs,
+    stray line numbers between them. Every word and number of the fragment must
+    still be there, so "8 p.m." never matches a page that says "9 p.m."."""
+    words = re.findall(r"[a-z0-9]+", normalise(fragment).lower())
+    if len(words) < 4:
+        return False
+    gap = _GAP_NUMBERED if page.numbered_lines else _GAP_PLAIN
+    pattern = r"(?<![a-z0-9])" + gap.join(re.escape(w) for w in words) + r"(?![a-z0-9])"
+    try:
+        return re.search(pattern, page.lower) is not None
+    except re.error:
+        return False
 
 
 def _shingle_score(fragment, page):
@@ -218,7 +245,7 @@ def match_quote(quote, page):
               "match_level": None, "missing_parts": []}
     if not fragments:
         return result
-    order = ["exact", "tolerant", "loose"]
+    order = ["exact", "tolerant", "loose", "gapped"]
     worst = 0
     weight_total = 0.0
     weight_found = 0.0
@@ -231,6 +258,8 @@ def match_quote(quote, page):
             level = 1
         elif len(squash_loose(frag)) >= MIN_FRAGMENT and squash_loose(frag) in page.loose:
             level = 2
+        elif gapped_match(frag, page):
+            level = 3
         else:
             level = None
         if level is None:
@@ -442,8 +471,10 @@ def _content_stream_text(data, fonts):
         pos = m.end()
         if tok[:1] == b"(":
             raw, pos = _pdf_literal(data, m.start())
-            (out if in_array else stack).append(_decode_pdf_string(raw, cmap)) if in_array \
-                else stack.append(("s", raw))
+            if in_array:
+                out.append(_decode_pdf_string(raw, cmap))
+            else:
+                stack.append(("s", raw))
         elif tok[:1] == b"<" and tok != b"<<":
             hexdigits = re.sub(rb"\s", b"", tok[1:-1]).decode()
             raw = bytes.fromhex(hexdigits + ("0" if len(hexdigits) % 2 else ""))
@@ -571,32 +602,49 @@ def looks_like_prose(text):
     return alpha / len(words) > 0.6 and common / len(words) > 0.08
 
 
-def pdf_to_text(data, use_external=True):
-    """Return (text, method). method is "pdftotext", "builtin" or "" (unreadable)."""
-    if use_external and shutil.which("pdftotext"):
+def _pdftotext(data):
+    """Text from the optional ``pdftotext`` program, or "" if it is absent or fails."""
+    if not shutil.which("pdftotext"):
+        return ""
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as handle:
+            handle.write(data)
+            tmp = handle.name
         try:
-            with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as handle:
-                handle.write(data)
-                tmp = handle.name
-            try:
-                done = subprocess.run(["pdftotext", "-q", "-enc", "UTF-8", tmp, "-"],
-                                      capture_output=True, timeout=180)
-            finally:
-                os.unlink(tmp)
-            text = normalise(done.stdout.decode("utf-8", "replace"))
-            # Words broken across lines: "tele- phone" -> "telephone" is handled by the
-            # tolerant match only when the hyphen is the only difference, so join here.
-            if done.returncode == 0 and looks_like_prose(text):
-                return text, "pdftotext"
-        except (OSError, subprocess.SubprocessError):
-            pass
+            done = subprocess.run(["pdftotext", "-q", "-enc", "UTF-8", tmp, "-"],
+                                  capture_output=True, timeout=180)
+        finally:
+            os.unlink(tmp)
+        text = normalise(done.stdout.decode("utf-8", "replace"))
+        if done.returncode == 0 and looks_like_prose(text):
+            return text
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return ""
+
+
+def pdf_to_text(data, use_external=True):
+    """Return (text, method, second_reading).
+
+    The built-in reader goes first, so the text (and its hash) is the same on
+    every machine. Where the ``pdftotext`` program happens to be installed, its
+    output is used when the built-in reader fails, and otherwise kept as a
+    second reading that the quote may also be found in: two readers disagree
+    about spacing and reading order often enough that one alone would raise
+    false alarms. method is "builtin", "pdftotext" or "" (unreadable).
+    """
     try:
         text = pdf_to_text_builtin(data)
     except Exception:
         text = ""
-    if looks_like_prose(text):
-        return text, "builtin"
-    return "", ""
+    if not looks_like_prose(text):
+        text = ""
+    external = _pdftotext(data) if use_external else ""
+    if text:
+        return text, "builtin", external
+    if external:
+        return external, "pdftotext", ""
+    return "", "", ""
 
 
 _BOT_MARKERS = (
@@ -628,10 +676,10 @@ def extract(body, content_type, url, use_external_pdf=True):
     ctype = (content_type or "").lower()
     is_pdf = body[:1024].lstrip().startswith(b"%PDF") or "application/pdf" in ctype
     if is_pdf:
-        text, method = pdf_to_text(body, use_external_pdf)
+        text, method, second = pdf_to_text(body, use_external_pdf)
         if not text:
             return {"kind": "pdf", "text": "", "method": "", "problem": "pdf_unparsed"}
-        return {"kind": "pdf", "text": text, "method": method, "problem": None}
+        return {"kind": "pdf", "text": text, "method": method, "problem": None, "second_reading": second}
     decoded = decode_bytes(body, content_type)
     stripped = decoded.lstrip()
     if "json" in ctype or (stripped[:1] in "{[" and "<html" not in stripped[:2000].lower()):
@@ -655,6 +703,32 @@ def extract(body, content_type, url, use_external_pdf=True):
 # Fetching
 # --------------------------------------------------------------------------
 
+def decompress(body, encoding):
+    """Undo gzip or deflate transfer compression; other bodies pass through."""
+    encoding = (encoding or "").lower()
+    if "gzip" in encoding or body[:2] == b"\x1f\x8b":
+        return gzip.decompress(body)
+    if "deflate" in encoding:
+        try:
+            return zlib.decompress(body)
+        except zlib.error:
+            return zlib.decompress(body, -zlib.MAX_WBITS)
+    return body
+
+
+class _RedirectRecorder(urllib.request.HTTPRedirectHandler):
+    """Follows redirects as usual and remembers where each one pointed."""
+
+    def __init__(self):
+        self.local = threading.local()
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        chain = getattr(self.local, "chain", None)
+        if chain is not None:
+            chain.append(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class Fetcher:
     """Polite HTTP: one request per host at a time, a pause between requests
     to the same host, a small retry budget and a cap on total concurrency."""
@@ -665,7 +739,10 @@ class Fetcher:
         self.retries = retries
         self.host_delay = host_delay
         self.sleep = sleep
-        self.opener = opener or urllib.request.build_opener()
+        self._redirects = _RedirectRecorder()
+        # Proxy settings and the CA bundle come from the environment as usual;
+        # certificate checks are never switched off.
+        self.opener = opener or urllib.request.build_opener(self._redirects)
         self._locks = {}
         self._last = {}
         self._guard = threading.Lock()
@@ -675,34 +752,55 @@ class Fetcher:
             return self._locks.setdefault(host, threading.Lock())
 
     def fetch(self, url):
-        """Return {"status", "content_type", "body", "error", "attempts"}."""
+        """Return {"status", "content_type", "body", "error", "attempts", "final_url"}.
+
+        A plain-http URL that cannot be reached at all is tried once more over
+        https on the same host (some networks carry only https); the result
+        says so in ``final_url``.
+        """
+        result = self._fetch(url)
+        if result["status"] is None and result["error"] and url.lower().startswith("http://"):
+            secure = "https://" + url[len("http://"):]
+            again = self._fetch(secure)
+            if not again["error"]:
+                again["attempts"] += result["attempts"]
+                return again
+        return result
+
+    def _fetch(self, url):
         host = urllib.parse.urlsplit(url).netloc.lower()
-        result = {"status": None, "content_type": "", "body": b"", "error": None, "attempts": 0}
+        result = {"status": None, "content_type": "", "body": b"", "error": None, "attempts": 0,
+                  "final_url": url}
         with self._host_lock(host):
             for attempt in range(self.retries + 1):
+                self._redirects.local.chain = chain = []
                 wait = self.host_delay - (time.monotonic() - self._last.get(host, -1e9))
                 if wait > 0:
                     self.sleep(wait)
                 result["attempts"] = attempt + 1
+                result["error"] = None  # a retry that succeeds must not keep the earlier error
                 retry = False
                 try:
                     request = urllib.request.Request(url, headers={
                         "User-Agent": USER_AGENT,
-                        "Accept": "text/html,application/xhtml+xml,application/pdf,application/json;q=0.9,*/*;q=0.5",
+                        "Accept": "text/html,application/xhtml+xml,application/xml,text/xml,application/pdf,"
+                                  "application/json;q=0.9,*/*;q=0.8",
                         "Accept-Language": "en-US,en;q=0.8",
+                        "Accept-Encoding": "gzip, deflate",  # some official APIs refuse without it
                     })
                     with self.opener.open(request, timeout=self.timeout) as response:
                         result["status"] = getattr(response, "status", None) or response.getcode()
+                        result["final_url"] = response.geturl() or url
                         result["content_type"] = response.headers.get("Content-Type", "")
                         body = response.read(MAX_BYTES + 1)
                         if len(body) > MAX_BYTES:
                             result["error"] = "response larger than %d MB" % (MAX_BYTES // 1048576)
-                        result["body"] = body[:MAX_BYTES]
-                        if not result["error"]:
-                            result["error"] = None
+                        result["body"] = decompress(body[:MAX_BYTES],
+                                                    response.headers.get("Content-Encoding", ""))
                 except urllib.error.HTTPError as exc:
                     result["status"] = exc.code
                     result["error"] = "HTTP %s" % exc.code
+                    result["body"] = b""
                     retry = exc.code in (408, 425, 429, 500, 502, 503, 504)
                 except Exception as exc:  # URLError, timeout, TLS, connection reset, ...
                     reason = getattr(exc, "reason", exc)
@@ -711,6 +809,11 @@ class Fetcher:
                     retry = True
                 finally:
                     self._last[host] = time.monotonic()
+                if result["error"] and chain:
+                    result["final_url"] = chain[-1]
+                    if "redirected to" not in result["error"]:
+                        result["error"] = ("%s (after redirect to %s)" % (
+                            result["error"], urllib.parse.urlsplit(chain[-1]).netloc))[:300]
                 if not retry:
                     break
                 if attempt < self.retries:
@@ -735,7 +838,7 @@ class FixtureFetcher:
         entry = self.index.get(url)
         if entry is None:
             return {"status": None, "content_type": "", "body": b"", "attempts": 1,
-                    "error": "no fixture for this URL"}
+                    "error": "no fixture for this URL", "final_url": url}
         if isinstance(entry, str):
             entry = {"file": entry}
         status = entry.get("status", 200)
@@ -750,14 +853,16 @@ class FixtureFetcher:
         ctype = entry.get("content_type")
         if not ctype:
             ctype = "application/pdf" if str(entry.get("file", "")).lower().endswith(".pdf") else "text/html"
-        return {"status": status, "content_type": ctype, "body": body, "error": error, "attempts": 1}
+        return {"status": status, "content_type": ctype, "body": body, "error": error, "attempts": 1,
+                "final_url": entry.get("final_url", url)}
 
 
 def fetch_all(urls, fetcher, max_workers=MAX_WORKERS, use_external_pdf=True):
     """Fetch and extract each distinct URL once. Returns {url: page dict}."""
     def one(url):
         got = fetcher.fetch(url)
-        page = {"url": url, "http_status": got["status"], "error": got["error"], "kind": None,
+        page = {"url": url, "final_url": got.get("final_url") or url,
+                "http_status": got["status"], "error": got["error"], "kind": None,
                 "text": "", "text_hash": None, "method": "", "problem": None, "bytes": len(got["body"])}
         if got["error"]:
             page["problem"] = "unreachable"
@@ -778,6 +883,7 @@ def fetch_all(urls, fetcher, max_workers=MAX_WORKERS, use_external_pdf=True):
             page["error"] = info["problem"]
         else:
             page["text"] = info["text"]
+            page["second_reading"] = info.get("second_reading") or ""
             page["text_hash"] = "text:" + hashlib.sha256(info["text"].encode("utf-8")).hexdigest()
         return page
 
@@ -801,6 +907,20 @@ def _combined_hash(pages):
     return "multi:" + hashlib.sha256("|".join(hashes).encode()).hexdigest()
 
 
+def _hash_method(page):
+    """How a page's hash was made: the text extractor used, or "bytes"."""
+    if (page.get("text_hash") or "").startswith("bytes:"):
+        return "bytes"
+    return page.get("method") or ""
+
+
+def _same_method(snap, page):
+    """False when the stored hash came from a different extractor (say pdftotext
+    on one machine, the built-in PDF reader on another): the two hashes cannot be
+    compared, so the page is re-baselined instead of being called changed."""
+    return snap.get("method") in (None, _hash_method(page))
+
+
 def evaluate(record, pages, snapshots, now):
     """Status for one record given its fetched page(s) and the last snapshot."""
     primary = pages[0]
@@ -818,6 +938,7 @@ def evaluate(record, pages, snapshots, now):
         "status": None,
         "reason": None,
         "http_status": primary["http_status"],
+        "final_url": primary["final_url"] if primary["final_url"] != primary["url"] else None,
         "text_hash": _combined_hash(pages),
         "extracted_with": primary["method"] or None,
         "page_changed": False,
@@ -832,7 +953,8 @@ def evaluate(record, pages, snapshots, now):
     # Has any of this record's pages changed since the last successful read?
     for page in pages:
         snap = snapshots.get("urls", {}).get(page["url"], {})
-        if page["text_hash"] and snap.get("hash") and snap["hash"] != page["text_hash"]:
+        if page["text_hash"] and snap.get("hash") and snap["hash"] != page["text_hash"] \
+                and _same_method(snap, page):
             entry["page_changed"] = True
         if snap.get("volatile"):
             entry["volatile_page"] = True
@@ -854,7 +976,8 @@ def evaluate(record, pages, snapshots, now):
                            else "record's quote is empty")
         return entry
 
-    combined = PageText(" ".join(p["text"] for p in readable))
+    combined = PageText(" ".join(p["text"] + " " + p.get("second_reading", "") for p in readable),
+                        numbered_lines=any(p["kind"] == "pdf" for p in readable))
     found = match_quote(record["quote"], combined)
     for key in ("matched_fraction", "match_level", "parts_found", "missing_parts"):
         entry[key] = found[key]
@@ -907,11 +1030,20 @@ def update_snapshots(snapshots, pages, entries, now):
             snap["last_error"] = page["error"]
             continue
         snap["last_error"] = None
-        if snap["hash"] is None:
+        method = _hash_method(page)
+        if snap["hash"] is None or not _same_method(snap, page):
+            if snap["hash"] is not None:
+                lines.append("- page is now read with a different extractor (%s -> %s), so its hash "
+                             "was re-baselined; this is not a text change: %s" % (
+                                 snap.get("method"), method, url))
+            else:
+                snap["first_seen"] = now
             snap["hash"] = page["text_hash"]
-            snap["first_seen"] = now
-            snap["history"].append({"hash": page["text_hash"], "seen": now})
+            snap["method"] = method
+            snap["history"] = (snap["history"] + [{"hash": page["text_hash"], "seen": now,
+                                                   "method": method}])[-HISTORY_LIMIT:]
             continue
+        snap["method"] = method
         changed = snap["hash"] != page["text_hash"]
         snap["recent_changes"] = (snap.get("recent_changes", []) + [changed])[-VOLATILE_WINDOW:]
         was_volatile = snap.get("volatile", False)
@@ -920,7 +1052,8 @@ def update_snapshots(snapshots, pages, entries, now):
             old = snap["hash"]
             snap["hash"] = page["text_hash"]
             snap["last_changed"] = now
-            snap["history"] = (snap["history"] + [{"hash": page["text_hash"], "seen": now}])[-HISTORY_LIMIT:]
+            snap["history"] = (snap["history"] + [{"hash": page["text_hash"], "seen": now,
+                                                   "method": method}])[-HISTORY_LIMIT:]
             if snap["volatile"] and not was_volatile:
                 lines.append("- page now changes on most checks (dynamic content); further hash-only "
                              "changes for it are not logged: %s" % url)
@@ -950,7 +1083,17 @@ def update_snapshots(snapshots, pages, entries, now):
                 lines.append("- status %s -> %s: %s `%s`%s" % (
                     old_status, new_status, entry["jurisdiction"], entry["id"],
                     " - " + entry["reason"] if entry["reason"] else ""))
+        elif new_status == "quote_missing":
+            lines.append("- **QUOTE STILL MISSING** (since %s): %s (%s) %s - %s" % (
+                (prev.get("missing_since") or prev.get("checked_at") or "?")[:10], entry["jurisdiction"],
+                entry["citation"], entry["source_url"], entry["reason"]))
+        missing_since = None
+        if new_status == "quote_missing":
+            missing_since = prev.get("missing_since") if old_status == "quote_missing" else None
+            missing_since = missing_since or now
+        entry["missing_since"] = missing_since
         records[entry["id"]] = {"status": new_status, "checked_at": now, "unreachable_streak": streak,
+                                "missing_since": missing_since,
                                 "last_ok": now if new_status in calm else prev.get("last_ok")}
     if baseline:
         counts = {}
@@ -999,7 +1142,7 @@ def stale_records(records, max_age_days, today):
 # --------------------------------------------------------------------------
 
 def run(records, fetcher, state_dir, now=None, write=True, max_workers=MAX_WORKERS,
-        use_external_pdf=True, partial=False):
+        use_external_pdf=True, partial=False, scope=None):
     """Check ``records`` and (optionally) write state. Returns the report dict."""
     now = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     state_dir = Path(state_dir)
@@ -1023,6 +1166,7 @@ def run(records, fetcher, state_dir, now=None, write=True, max_workers=MAX_WORKE
         counts[entry["status"]] += 1
     report = {
         "checked_at": now,
+        "scope": scope or ("partial" if partial else "full"),
         "records_checked": len(entries),
         "counts": counts,
         "quote_missing": [e["id"] for e in entries if e["status"] == "quote_missing"],
@@ -1046,7 +1190,9 @@ def run(records, fetcher, state_dir, now=None, write=True, max_workers=MAX_WORKE
             latest = dict(report, records=all_entries, counts=all_counts, records_checked=len(all_entries),
                           quote_missing=[e["id"] for e in all_entries if e.get("status") == "quote_missing"],
                           unreachable=[e["id"] for e in all_entries if e.get("status") == "unreachable"],
-                          note="last run was partial (--only); other records keep their earlier check")
+                          note="PARTIAL: the last run checked only some records (%s). Records it did "
+                               "not check keep their earlier result, or are absent if never checked."
+                               % (scope or "partial"))
         (state_dir / "latest.json").write_text(json.dumps(latest, indent=1, ensure_ascii=False) + "\n",
                                                encoding="utf-8")
         (state_dir / "snapshots.json").write_text(
@@ -1059,7 +1205,7 @@ def format_summary(report, stale=None, max_age_days=None):
     """Markdown table: readable in a terminal and in a GitHub issue."""
     out = []
     if report is not None:
-        out.append("Rule source check, %s" % report["checked_at"])
+        out.append("Rule source check, %s (%s)" % (report["checked_at"], report.get("scope", "full")))
         out.append("")
         out.append("| Status | Records |")
         out.append("|---|---|")
@@ -1105,6 +1251,9 @@ def format_summary(report, stale=None, max_age_days=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--only", help="comma-separated jurisdictions to check, e.g. FL,TX (US = federal)")
+    parser.add_argument("--only-hosts", metavar="HOSTS",
+                        help="comma-separated host names; check only records whose source_url is on one "
+                             "(for machines that can reach only some sites)")
     parser.add_argument("--offline-fixtures", metavar="DIR",
                         help="read pages from DIR (see FixtureFetcher) instead of the network")
     parser.add_argument("--json", action="store_true", help="print the full report as JSON")
@@ -1131,6 +1280,15 @@ def main(argv=None):
             print("warning: no records for %s" % ", ".join(sorted(unknown)), file=sys.stderr)
         records = [r for r in records if r["jurisdiction"].upper() in wanted]
 
+    scope = []
+    if args.only:
+        scope.append("--only " + args.only)
+    if args.only_hosts:
+        hosts = {x.strip().lower() for x in args.only_hosts.split(",") if x.strip()}
+        records = [r for r in records if urllib.parse.urlsplit(r["source_url"]).netloc.lower() in hosts]
+        scope.append("--only-hosts " + ",".join(sorted(hosts)))
+    scope = "partial run: " + " ".join(scope) if scope else "full run"
+
     stale = None
     if args.max_age_days is not None:
         stale = stale_records(records, args.max_age_days, dt.datetime.now(dt.timezone.utc).date())
@@ -1142,7 +1300,8 @@ def main(argv=None):
         else:
             fetcher = Fetcher(timeout=args.timeout, host_delay=args.host_delay)
         report = run(records, fetcher, args.state_dir, write=not args.no_write, max_workers=args.workers,
-                     use_external_pdf=not args.no_pdftotext, partial=bool(args.only))
+                     use_external_pdf=not args.no_pdftotext, partial=bool(args.only or args.only_hosts),
+                     scope=scope)
 
     if args.json:
         payload = dict(report or {})
