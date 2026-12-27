@@ -52,3 +52,18 @@ After adding the two rules (164 likely, 4 possible, 0 missed, 0 false likely, 13
 is no longer unseen. Set B now shows 3 "false likely" Washington calls: its maker labelled them
 under the federal 10 business days only. RCW 80.36.390(7)(c) was read on the official page and
 bars them, so the label, not the flag, is taken to be wrong.
+
+## Stop-calling rules in other states (2026-12-27)
+
+A blind sweep found more statutes barring a later call after a stop request. Added, as "possible"
+because they name no processing time: AZ, AK, DE, FL, KY, MI, MO, OR, SC, VA, WV. Pennsylvania is
+left out: the official site refused the re-check. Rescored (sets no longer unseen):
+
+| Set | Planted | Caught likely | Caught possible | Missed | False likely | False possible |
+|---|---|---|---|---|---|---|
+| A | 180 | 177 | 3 | 0 | 0 | 5 |
+| B | 122 | 121 | 1 | 0 | 3 | 22 |
+| C | 168 | 164 | 4 | 0 | 0 | 17 |
+
+The new false "possible" flags are calls inside the federal 10 business days that the set makers
+labelled under federal law only. Whether these statutes allow that delay is a question for the lawyer.

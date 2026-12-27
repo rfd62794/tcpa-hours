@@ -17,7 +17,9 @@ import {
   NO_CAMPAIGN,
 } from '../engine/checks.js';
 
-const EXTRAS = DATA.extras;
+// Only WA and CT here, so the federal-allowance tests can use any other state.
+const { WA: WA_OPT, CT: CT_OPT, FL: FL_OPT } = DATA.extras.state_opt_out;
+const EXTRAS = { ...DATA.extras, state_opt_out: { WA: WA_OPT, CT: CT_OPT } };
 const HOUR = 3600000;
 const DAY = 86400000;
 const FL = { state: 'FL', timezone: 'UTC', source: 'area_code' };
@@ -588,4 +590,7 @@ test('revocation: a state that bars further calls at once makes a same-week call
   assert.deepEqual(tiers([WA, GA]), ['possible']);
   assert.deepEqual(tiers([WA], 'in'), ['possible']);
   assert.deepEqual(tiers([GA]), ['notice']);
+  // a statute that names no processing time is only ever possible
+  const fl = checkRevocation(calls([FL]), ctx({ extras: { ...EXTRAS, state_opt_out: { FL: FL_OPT } } }));
+  assert.deepEqual(fl.map((f) => f.tier), ['possible']);
 });

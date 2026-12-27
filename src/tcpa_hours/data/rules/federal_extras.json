@@ -235,7 +235,8 @@
       "quote": "The telephone solicitor shall not make any additional telephone solicitation of the called party at any telephone number that the called party has requested be removed from the solicitor's telephone lists for a period of at least one year",
       "years": 1,
       "verified": true,
-      "retrieved": "2026-12-27"
+      "retrieved": "2026-12-27",
+      "explicit_timing": true
     },
     "CT": {
       "citation": "Conn. Gen. Stat. § 42-288a(g)(3)",
@@ -243,7 +244,107 @@
       "quote": "refrain from making any additional telephonic sales calls to such consumer at any telephone number associated with such consumer",
       "years": null,
       "verified": true,
-      "retrieved": "2026-12-27"
+      "retrieved": "2026-12-27",
+      "explicit_timing": true
+    },
+    "AZ": {
+      "citation": "A.R.S. 44-1278(B)(2)",
+      "source_url": "https://www.azleg.gov/ars/44/01278.htm",
+      "quote": "Initiate an outbound telephone call to a person if that person has previously stated a desire not to receive outbound telephone calls made by or on behalf of the seller whose goods or services are being offered.",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "AK": {
+      "citation": "AS 45.50.475(a)(3)",
+      "source_url": "http://www.akleg.gov/basis/statutes.asp?media=print&secStart=45.50.475&secEnd=45.50.475",
+      "quote": "engages in the telephone solicitation of a customer who has previously communicated to the telephone solicitor, or to the business enterprise or charitable organization for which the person is calling, the customer's desire not to receive telephone solicitations to that number",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "DE": {
+      "citation": "6 Del. C. 2507A(a)(3)",
+      "source_url": "https://delcode.delaware.gov/title6/c025a/index.html",
+      "quote": "Wilfully call or contact any customer by telephone for any purpose connected with or related to the sale or advertising of merchandise for 10 years after having been directed, orally or in writing, by the customer or any person acting on behalf of the customer with said customer's authorization, to cease and desist from said calls or contacts.",
+      "years": 10,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "FL": {
+      "citation": "Fla. Stat. 501.059(5)",
+      "source_url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.059.html",
+      "quote": "A telephone solicitor or other person may not initiate an outbound telephone call, text message, or voicemail transmission to a consumer, business, or donor or potential donor who has previously communicated to the telephone solicitor or other person that he or she does not wish to receive an outbound telephone call, text message, or voicemail transmission",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "KY": {
+      "citation": "KRS 367.46955(14)",
+      "source_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48885",
+      "quote": "Initiating a telephone solicitation call to a person, when that person has stated previously that he or she does not wish to receive solicitation calls from that seller",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "MI": {
+      "citation": "MCL 445.111c(1)(g)",
+      "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-445-111c",
+      "quote": "Make a telephone solicitation to a consumer in this state who has requested that he or she not receive calls from the organization or other person on whose behalf the telephone solicitation is made.",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "MO": {
+      "citation": "RSMo 407.1076(4)",
+      "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=407.1076",
+      "quote": "Knowingly and willfully initiate a telemarketing call to a consumer, or transfer or make available to others for telemarketing purposes a consumer's telephone number when that consumer has stated previously that he or she does not wish to receive solicitation calls by or on behalf of the seller unless such request has been rescinded",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "OR": {
+      "citation": "ORS 646.563(1)(a)",
+      "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors646.html",
+      "quote": "During a telephone solicitation, the called or texted party states a desire not to be called or texted again and the person making the telephone solicitation makes a subsequent telephone solicitation of the called or texted party at that number.",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "SC": {
+      "citation": "S.C. Code 37-21-70(A)",
+      "source_url": "https://www.scstatehouse.gov/code/t37c021.php",
+      "quote": "A person may not initiate, or cause to be initiated, a telephone solicitation directed to a telephone number when a person at that telephone number previously stated a desire not to be contacted again by or on behalf of the person on whose behalf the telephone solicitation is being made.",
+      "years": 5,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "VA": {
+      "citation": "Va. Code 59.1-514(A)",
+      "source_url": "https://law.lis.virginia.gov/vacode/title59.1/chapter51/section59.1-514/",
+      "quote": "No telephone solicitor shall initiate, or cause to be initiated, a telephone solicitation to a telephone number when a person at such telephone number previously has stated that he does not wish to receive a telephone solicitation made by or on behalf of the person on whose behalf the telephone solicitation is being made.",
+      "years": 10,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
+    },
+    "WV": {
+      "citation": "W. Va. Code 46A-6F-601(a)(3)",
+      "source_url": "https://code.wvlegislature.gov/46A-6F-601/",
+      "quote": "Initiate an outbound telephone call to a person when that person previously has stated that he or she does not wish to receive an outbound telephone call made by or on behalf of the telemarketer whose goods or services are being offered",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27",
+      "explicit_timing": false
     }
   }
 }

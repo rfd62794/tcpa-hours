@@ -484,9 +484,10 @@ export function checkDnc(calls, dncList, ctx) {
  * business-day limit began. A call over the allowance but dated before that is capped at
  * tier possible and says so.
  *
- * Some states (extras.state_opt_out) bar any further sales call at once. There a call inside the
- * federal allowance is likely when every place the number could be has such a rule, possible when
- * only some do or the request came on an inbound call.
+ * Some states (extras.state_opt_out) bar a later sales call with no grace period. A call inside the
+ * federal allowance is then flagged: likely only when every place the number could be has a rule
+ * that says so for the next call (explicit_timing) and the request came on an outbound call,
+ * possible otherwise.
  */
 export function checkRevocation(calls, ctx) {
   const findings = [];
@@ -528,17 +529,20 @@ export function checkRevocation(calls, ctx) {
     const asked = `asked not to be called on ${formatDay(info.day)} (row ${req.row}, ${how} marked "${req.dispoRaw || 'do not call'}")`;
     const early = over && startDay !== null && callDay < startDay;
     const stateRules = ctx.extras.state_opt_out || {};
+    const inForce = (r) => (!r.from || callDay >= isoDayNumber(r.from)) && (!r.years || callDay <= info.day + 365 * r.years);
     const cands = ctx.candidatesOf(call) || [];
     const barred = cands.filter((c) => {
       const r = stateRules[c.state];
-      return r && (!r.years || callDay <= info.day + 365 * r.years);
+      return r && inForce(r);
     });
     if (!over && barred.length > 0) {
       const state = barred[0].state;
       const entry = stateRules[state];
-      const sure = barred.length === cands.length && req.direction !== 'in';
+      const explicit = barred.every((c) => stateRules[c.state].explicit_timing);
+      const sure = explicit && barred.length === cands.length && req.direction !== 'in';
       let text = `Called ${n === 0 ? 'the same day' : plural(n, 'business day') + ' after'} this number ${asked}. ` +
         `${nameOf(ctx, state)} bars any further sales call once a person asks (${entry.citation}).`;
+      if (!explicit) text += ' The statute states no time to process a request, so whether a short delay is allowed is a legal question.';
       if (barred.length < cands.length) text += ' The number could also be in a state without that rule.';
       if (req.direction === 'in') text += ' The request came on an inbound call, and the rule speaks of requests made during a sales call.';
       findings.push(baseFinding(call, 'revocation', sure ? 'likely' : 'possible', placeOf(call, ctx, state), entry, text));

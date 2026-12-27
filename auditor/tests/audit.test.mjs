@@ -230,14 +230,14 @@ test('attempts, dnc and revocation are wired in; dnc and revocation are both rep
   });
   const r = auditWith(verifiedAll, calls, {}, dnc);
   assert.deepEqual(cats(r, calls[2].row), []);
-  assert.deepEqual(cats(r, calls[3].row), ['attempts:likely', 'revocation:notice']);
+  assert.deepEqual(cats(r, calls[3].row), ['attempts:likely', 'revocation:possible']); // Florida bars the next call
   assert.deepEqual(cats(r, calls[4].row), ['dnc:likely', 'revocation:likely']);
   const ex = r.summary.exposure;
   assert.equal(ex.likelyCalls, 2); // two distinct calls, though three likely findings
   assert.equal(ex.possibleCalls, 0);
   assert.equal(ex.repeatLikelyCalls, 2);
-  assert.equal(r.summary.byCategory.revocation.notice, 1);
-  assert.deepEqual(r.summary.byState, { FL: { likely: 3, possible: 0 } });
+  assert.equal(r.summary.byCategory.revocation.possible, 1);
+  assert.deepEqual(r.summary.byState, { FL: { likely: 3, possible: 1 } });
   for (const f of r.findings) assert.equal(f.verified, true);
   assert.ok(!r.notes.some((n) => /not yet confirmed in an official source/.test(n)));
   // the real rule table gives the same findings, give or take the tier of unverified entries
@@ -268,7 +268,8 @@ test('business days use the real federal holiday calendar (Juneteenth 2026)', ()
     call('2026-06-24T15:00:00Z', p),
   ];
   const r = audit(calls);
-  assert.deepEqual(r.findings.map((f) => f.tier), ['notice', 'likely']);
+  // inside the federal allowance, but Florida's statute bars the next call: possible
+  assert.deepEqual(r.findings.map((f) => f.tier), ['possible', 'likely']);
 });
 
 test('drop rate comes back in campaignFindings and the summary, with no dollar figure', () => {
