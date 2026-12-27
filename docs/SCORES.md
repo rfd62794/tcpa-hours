@@ -47,3 +47,8 @@ possible; SC's extra limit added and shown as possible; SD added).
 All 9 misses: Washington (RCW 80.36.390) and Connecticut (§ 42-288a) bar further calls at once after
 a request to stop; the tool applied only the federal 10 business days. False "possible": 8 disputed
 Oklahoma and South Carolina readings, 5 national do-not-call calls within 31 days (deliberate).
+
+After adding the two rules (164 likely, 4 possible, 0 missed, 0 false likely, 13 false possible), set C
+is no longer unseen. Set B now shows 3 "false likely" Washington calls: its maker labelled them
+under the federal 10 business days only. RCW 80.36.390(7)(c) was read on the official page and
+bars them, so the label, not the flag, is taken to be wrong.

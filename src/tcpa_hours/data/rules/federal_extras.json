@@ -227,5 +227,23 @@
       "verified": false,
       "notes": "NOT verified in this pass: www.mainelegislature.org is refused by this machine's network policy on 2026-12-27 and no other reachable official host carries Maine statutes. Values and the unverified_quote are copied from the existing states.json record (read there on 2026-11-04 by another agent), not re-read. As recorded, the cap applies only to an 'automated telephone calling device' (dialing plus recorded message), counts completed calls, and is per telephone number per 8-hour period. Keep any Maine cap finding at 'possible' until re-read."
     }
+  },
+  "state_opt_out": {
+    "WA": {
+      "citation": "RCW 80.36.390(7)(c)",
+      "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=80.36.390",
+      "quote": "The telephone solicitor shall not make any additional telephone solicitation of the called party at any telephone number that the called party has requested be removed from the solicitor's telephone lists for a period of at least one year",
+      "years": 1,
+      "verified": true,
+      "retrieved": "2026-12-27"
+    },
+    "CT": {
+      "citation": "Conn. Gen. Stat. § 42-288a(g)(3)",
+      "source_url": "https://www.cga.ct.gov/current/pub/chap_743m.htm",
+      "quote": "refrain from making any additional telephonic sales calls to such consumer at any telephone number associated with such consumer",
+      "years": null,
+      "verified": true,
+      "retrieved": "2026-12-27"
+    }
   }
 }

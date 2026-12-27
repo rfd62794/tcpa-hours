@@ -576,3 +576,16 @@ test('every finding has a citation, a source URL and a message', () => {
     assert.ok(['likely', 'possible', 'notice'].includes(f.tier));
   }
 });
+
+test('revocation: a state that bars further calls at once makes a same-week call likely', () => {
+  const WA = { state: 'WA', timezone: 'UTC', source: 'zip' };
+  const calls = (cands, direction = 'out') => [
+    call('2026-06-01T15:00:00Z', '3605550125', { outcome: 'dnc_request', direction, cands }),
+    call('2026-06-02T15:00:00Z', '3605550125', { cands }),
+  ];
+  const tiers = (cands, direction) => checkRevocation(calls(cands, direction), ctx()).map((f) => f.tier);
+  assert.deepEqual(tiers([WA]), ['likely']);
+  assert.deepEqual(tiers([WA, GA]), ['possible']);
+  assert.deepEqual(tiers([WA], 'in'), ['possible']);
+  assert.deepEqual(tiers([GA]), ['notice']);
+});
